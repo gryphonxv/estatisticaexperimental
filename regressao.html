@@ -1,0 +1,2765 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOS Estatística Experimental - Regressão Polinomial (DIC e DBC)</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Fira+Code:wght@400;600&family=Inter:wght@400;600;800&display=swap');
+  :root {
+    --bg-cafe: #1a1615;
+    --bg-ponto: #382e2c;
+    --header-grad-1: #2b1d1d;
+    --header-grad-2: #4a1515;
+    --subtitulo-cor: #ffc9c9;
+    --painel-bg: #251f1e;
+    --painel-borda: #f59f00;
+    --painel-titulo: #ffd43b;
+    --papel-caderno: #fdfbf7;
+    --linha-caderno: #d0e0f0;
+    --margem-caderno: #f28b82;
+    --tinta-azul: #1a3c6e;
+    --tinta-vermelha: #c92a2a;
+    --destaque-amarelo: #fff3bf;
+    --anta-box: #fff0f6;
+    --anta-borda: #e64980;
+    --anta-texto: #862e9c;
+    --accent-panic: #ff5722;
+    --accent-sombra: #b83208;
+    --text-light: #f1f3f5;
+  }
+@media (max-width: 768px) {
+    .grid-2col { grid-template-columns: 1fr; }
+    .custom-grid-meta { grid-template-columns: 1fr; }
+    .caderno { padding: 16px 10px 24px 26px; background-size: 100% 24px; }
+    .caderno::before { left: 16px; }
+    .enunciado-box { padding: 12px; }
+    .simulado-painel { padding: 10px; }
+    th, td { border-width: 1px; }
+  }
+  body.tema-verde {
+    --bg-cafe: #0f1b15;
+    --bg-ponto: #203b2e;
+    --header-grad-1: #132a1e;
+    --header-grad-2: #1e5631;
+    --subtitulo-cor: #b2f2bb;
+    --painel-bg: #13231b;
+    --painel-borda: #40c057;
+    --painel-titulo: #8ce99a;
+    --accent-panic: #2f9e44;
+    --accent-sombra: #1b5e20;
+  }
+
+  body.tema-amarelo {
+    --bg-cafe: #1d190e;
+    --bg-ponto: #3b3218;
+    --header-grad-1: #2b220a;
+    --header-grad-2: #664d03;
+    --subtitulo-cor: #ffec99;
+    --painel-bg: #241e0d;
+    --painel-borda: #fcc419;
+    --painel-titulo: #ffe066;
+    --accent-panic: #e67700;
+    --accent-sombra: #9c4d00;
+  }
+
+  body.tema-vermelho {
+    --bg-cafe: #1a1615;
+    --bg-ponto: #382e2c;
+    --header-grad-1: #2b1d1d;
+    --header-grad-2: #4a1515;
+    --subtitulo-cor: #ffc9c9;
+    --painel-bg: #251f1e;
+    --painel-borda: #ff5722;
+    --painel-titulo: #ffd43b;
+    --accent-panic: #ff5722;
+    --accent-sombra: #b83208;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-cafe);
+    background-image: radial-gradient(var(--bg-ponto) 1px, transparent 1px);
+    background-size: 20px 20px;
+    color: var(--text-light);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    transition: background-color 0.25s ease;
+  }
+
+  .triagem-overlay {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .triagem-card {
+    background: var(--painel-bg);
+    border: 3px dashed var(--accent-panic);
+    border-radius: 14px;
+    max-width: 540px;
+    width: 100%;
+    padding: 32px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+    text-align: center;
+  }
+
+  .triagem-card h1 {
+    font-family: 'Comic Neue', cursive;
+    font-size: 1.9rem;
+    color: #fff;
+    margin-top: 0;
+    margin-bottom: 8px;
+  }
+
+  .triagem-card p {
+    color: #ced4da;
+    font-size: 0.95rem;
+    margin-bottom: 24px;
+  }
+
+  .form-group {
+    text-align: left;
+    margin-bottom: 18px;
+  }
+
+  .form-group label {
+    display: block;
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+    color: var(--subtitulo-cor);
+  }
+
+  .form-group input,
+  .form-group select {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 2px solid #495057;
+    background: #141110;
+    color: #fff;
+    font-family: 'Fira Code', monospace;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus {
+    border-color: var(--accent-panic);
+  }
+
+  .btn-entrar {
+    width: 100%;
+    justify-content: center;
+    background: var(--accent-panic);
+    color: #fff;
+    box-shadow: 0 4px 0 var(--accent-sombra);
+    font-size: 1.05rem;
+    padding: 14px;
+    margin-top: 10px;
+  }
+
+  header {
+    background: linear-gradient(135deg, var(--header-grad-1) 0%, var(--header-grad-2) 100%);
+    border-bottom: 4px dashed var(--accent-panic);
+    padding: 20px;
+    text-align: center;
+  }
+
+  .status-bar {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.85rem;
+    margin-bottom: 10px;
+  }
+
+  .badge-panic {
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px solid var(--accent-panic);
+    padding: 4px 12px;
+    border-radius: 20px;
+    color: var(--subtitulo-cor);
+  }
+
+  header h1 {
+    font-family: 'Comic Neue', cursive;
+    font-size: 2rem;
+    margin: 5px 0;
+    color: #fff;
+    text-shadow: 2px 2px 0px #000;
+  }
+
+  .subtitle {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--subtitulo-cor);
+    max-width: 780px;
+    margin: 0 auto;
+    background: rgba(0, 0, 0, 0.32);
+    padding: 10px 16px;
+    border-radius: 8px;
+  }
+
+  .divida-box {
+    max-width: 780px;
+    margin: 12px auto 0;
+    background: #3b0b0b;
+    border: 2px solid #ff6b6b;
+    color: #ffe3e3;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.9rem;
+  }
+
+  .container {
+    max-width: 980px;
+    margin: 25px auto;
+    padding: 0 15px 60px;
+  }
+
+  .controls {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+  }
+
+  button {
+    font-family: 'Inter', sans-serif;
+    font-weight: 800;
+    font-size: 0.88rem;
+    padding: 11px 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.1s, box-shadow 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  button:active {
+    transform: scale(0.97);
+  }
+
+  .btn-original {
+    background: #339af0;
+    color: #fff;
+    box-shadow: 0 4px 0 #1864ab;
+  }
+
+  .btn-random {
+    background: var(--accent-panic);
+    color: #fff;
+    box-shadow: 0 4px 0 var(--accent-sombra);
+  }
+
+  .btn-simulado {
+    background: #9c36b5;
+    color: #fff;
+    box-shadow: 0 4px 0 #5f3dc4;
+  }
+
+  .btn-custom {
+    background: #f59f00;
+    color: #1a1615;
+    box-shadow: 0 4px 0 #b87700;
+  }
+
+  .btn-toggle {
+    background: #40c057;
+    color: #fff;
+    box-shadow: 0 4px 0 #2b8a3e;
+  }
+
+  .btn-pdf {
+    background: #e64980;
+    color: #fff;
+    box-shadow: 0 4px 0 #a61e4d;
+  }
+
+  .btn-reset {
+    background: #868e96;
+    color: #fff;
+    box-shadow: 0 4px 0 #495057;
+  }
+
+  /* PAINEL PERSONALIZAR E SALVAR */
+  .editor-custom-box {
+    background: var(--painel-bg);
+    border: 2px solid var(--painel-borda);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 24px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  }
+
+  .editor-custom-box h3 {
+    margin: 0 0 12px 0;
+    font-family: 'Comic Neue', cursive;
+    font-size: 1.35rem;
+    color: var(--painel-titulo);
+  }
+
+  .salvas-barra {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+    background: #171312;
+    padding: 10px 12px;
+    border-radius: 8px;
+    margin-bottom: 14px;
+    border: 1px solid #3c3331;
+  }
+
+  .salvas-barra select {
+    flex: 1;
+    min-width: 200px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1.5px solid #5c4f4c;
+    background: #251f1e;
+    color: #fff;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.85rem;
+  }
+
+  .custom-grid-meta {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .custom-field label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--subtitulo-cor);
+    margin-bottom: 4px;
+  }
+
+  .custom-field input {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1.5px solid #495057;
+    background: #141110;
+    color: #fff;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.88rem;
+  }
+
+.custom-matriz-table input {
+    width: 100%;
+    min-width: 0;
+    padding: 4px 2px;
+    border-radius: 4px;
+    border: 1.5px solid #adb5bd;
+    font-family: 'Fira Code', monospace;
+    font-size: clamp(0.6rem, 2vw, 0.86rem);
+    text-align: center;
+    background: #fdfbf7;
+    color: #111;
+  }
+
+  .custom-matriz-table input.nivel-input {
+    font-weight: 700;
+    background: #fff3bf;
+    border-color: #e67700;
+  }
+
+  .btn-salvar {
+    background: #2f9e44;
+    color: #fff;
+    box-shadow: 0 3px 0 #1b5e20;
+  }
+
+  .btn-gerar-custom {
+    background: #f59f00;
+    color: #1a1615;
+    box-shadow: 0 3px 0 #b87700;
+  }
+
+  .btn-excluir {
+    background: #c92a2a;
+    color: #fff;
+    padding: 8px 12px;
+    font-size: 0.82rem;
+    box-shadow: 0 3px 0 #7a1212;
+  }
+
+  .caderno {
+    background-color: var(--papel-caderno);
+    color: var(--tinta-azul);
+    border-radius: 6px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+    padding: 35px 35px 45px 65px;
+    position: relative;
+    background-image: linear-gradient(var(--linha-caderno) 1px, transparent 1px);
+    background-size: 100% 28px;
+    border-left: 12px solid #2b2d42;
+  }
+
+  .caderno::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 48px;
+    width: 2px;
+    background-color: var(--margem-caderno);
+  }
+
+  .enunciado-box {
+    background: #ffffff;
+    border: 2px solid #343a40;
+    color: #212529;
+    padding: 18px;
+    border-radius: 4px;
+    margin-bottom: 25px;
+    box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.15);
+  }
+
+  .enunciado-box h2 {
+    margin-top: 0;
+    font-size: 1.1rem;
+    color: #000;
+  }
+
+table {
+    width: 100%;
+    max-width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    margin: 15px 0;
+    font-family: 'Fira Code', monospace;
+    font-size: clamp(0.62rem, 2.2vw, 0.9rem);
+    background: #fff;
+    color: #111;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+th, td {
+    border: 1.5px solid #495057;
+    padding: clamp(3px, 1vw, 7px) clamp(3px, 1.2vw, 10px);
+    text-align: center;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  th {
+    background-color: #e9ecef;
+    font-weight: 700;
+  }
+
+  .total-col, .total-row {
+    background-color: #f8f9fa;
+    font-weight: 700;
+  }
+
+  .step-section {
+    margin-bottom: 32px;
+    padding-bottom: 14px;
+    border-bottom: 1px dashed rgba(26, 60, 110, 0.25);
+  }
+
+  .step-title {
+    font-family: 'Comic Neue', cursive;
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: var(--tinta-vermelha);
+    text-decoration: underline;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .meme-note {
+    font-family: 'Comic Neue', cursive;
+    font-size: 0.88rem;
+    font-weight: 700;
+    background: var(--destaque-amarelo);
+    color: #5c4300;
+    padding: 4px 10px;
+    border-radius: 4px;
+    border: 1px dashed #fab005;
+    display: inline-block;
+    margin: 4px 0 10px 0;
+  }
+
+  .anta-box {
+    background: var(--anta-box);
+    border: 2px solid var(--anta-borda);
+    border-left: 7px solid var(--anta-texto);
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin: 12px 0 16px 0;
+    color: #2b1338;
+    box-shadow: 3px 3px 0px rgba(134, 46, 156, 0.12);
+  }
+
+  .anta-header {
+    font-family: 'Comic Neue', cursive;
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--anta-texto);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .anta-box ul {
+    margin: 6px 0 0 0;
+    padding-left: 20px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .anta-box li {
+    margin-bottom: 4px;
+  }
+
+  .anta-box code {
+    background: rgba(134, 46, 156, 0.12);
+    color: var(--anta-texto);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-family: 'Fira Code', monospace;
+    font-weight: 600;
+  }
+
+  .simulado-painel {
+    background: #ffffff;
+    border: 2px solid #862e9c;
+    border-radius: 8px;
+    padding: 16px;
+    margin: 12px 0;
+    color: #212529;
+    box-shadow: 4px 4px 0px rgba(134, 46, 156, 0.14);
+  }
+
+  .inputs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .input-item label {
+    display: block;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #1a3c6e;
+    margin-bottom: 4px;
+  }
+
+  .input-item input {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1.5px solid #adb5bd;
+    border-radius: 6px;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.9rem;
+    color: #111;
+    background: #fdfbf7;
+  }
+
+  .input-item input.ok {
+    border-color: #2b8a3e;
+    background: #ebfbee;
+  }
+
+  .input-item input.err {
+    border-color: #c92a2a;
+    background: #fff5f5;
+  }
+
+.anava-input {
+    width: 100%;
+    max-width: 92px;
+    min-width: 0;
+    padding: 4px 2px;
+    border: 1.5px solid #868e96;
+    border-radius: 4px;
+    font-family: 'Fira Code', monospace;
+    font-size: clamp(0.58rem, 1.9vw, 0.82rem);
+    text-align: center;
+  }
+
+  .anava-input.ok {
+    border-color: #2b8a3e;
+    background: #ebfbee;
+  }
+
+  .anava-input.err {
+    border-color: #c92a2a;
+    background: #fff5f5;
+  }
+
+  .sim-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .btn-conferir {
+    background: #862e9c;
+    color: #fff;
+    padding: 9px 15px;
+    font-size: 0.85rem;
+    box-shadow: 0 3px 0 #5f3dc4;
+  }
+
+  .btn-ver-secao {
+    background: #1864ab;
+    color: #fff;
+    padding: 9px 15px;
+    font-size: 0.85rem;
+    box-shadow: 0 3px 0 #104273;
+  }
+
+  .feedback-reacao {
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-family: 'Comic Neue', cursive;
+    font-weight: 700;
+    font-size: 0.98rem;
+  }
+
+  .reacao-elogio {
+    background: #d3f9d8;
+    border: 2px solid #2b8a3e;
+    color: #1b4332;
+  }
+
+  .reacao-julgamento {
+    background: #ffe3e3;
+    border: 2px solid #c92a2a;
+    color: #841919;
+  }
+
+  .solucao-secao-revelada {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 2px dashed #74c0fc;
+  }
+
+  .math-block {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.95rem;
+    margin: 8px 0;
+    padding-left: 10px;
+    border-left: 3px solid #74c0fc;
+  }
+
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    vertical-align: middle;
+    text-align: center;
+    margin: 0 4px;
+    font-size: 0.9em;
+  }
+
+  .frac > span:first-child {
+    border-bottom: 1.5px solid var(--tinta-azul);
+    padding: 0 4px;
+  }
+
+  .frac > span:last-child {
+    padding: 0 4px;
+  }
+
+  .result-highlight {
+    background-color: #d3f9d8;
+    color: #1b4332;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: 700;
+    border: 1px solid #8ce99a;
+  }
+
+  .sig-badge {
+    font-size: 0.78rem;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: bold;
+  }
+  .sig-yes { background: #ffc9c9; color: #c92a2a; }
+  .sig-no { background: #e9ecef; color: #495057; }
+
+  .grid-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  @media (max-width: 768px) {
+    .grid-2col { grid-template-columns: 1fr; }
+    .custom-grid-meta { grid-template-columns: 1fr; }
+    .caderno { padding: 20px 15px 30px 35px; }
+    .caderno::before { left: 22px; }
+  }
+
+  .cronometro-box { max-width: 620px; margin: 0 auto 22px; padding: 14px 18px; background: var(--painel-bg); border: 2px solid #40c057; border-radius: 10px; box-shadow: 0 8px 20px rgba(0,0,0,.35); text-align: center; }
+  .cronometro-titulo { color: #b2f2bb; font-weight: 800; margin-bottom: 3px; }
+  .cronometro-display { color: #fff; font-family: 'Fira Code', monospace; font-size: clamp(1.8rem,5vw,2.5rem); font-weight: 700; letter-spacing: 2px; line-height: 1.3; margin: 4px 0 10px; font-variant-numeric: tabular-nums; }
+  .cronometro-status { color: #ced4da; font-size: .82rem; margin-bottom: 10px; }
+  .cronometro-acoes { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+  .btn-crono-pausar { background: #339af0; color: #fff; box-shadow: 0 3px 0 #1864ab; }
+  .btn-crono-zerar { background: #868e96; color: #fff; box-shadow: 0 3px 0 #495057; }
+  .btn-crono-finalizar { background: #2f9e44; color: #fff; box-shadow: 0 3px 0 #1b5e20; }
+
+  .hidden {
+    display: none !important;
+  }
+
+  canvas, .grafico-print-img {
+    background: #fff;
+    border: 1.5px solid #adb5bd;
+    border-radius: 4px;
+    max-width: 100%;
+    margin-top: 10px;
+  }
+
+  .footer-panic {
+    text-align: center;
+    margin-top: 30px;
+    font-family: 'Comic Neue', cursive;
+    color: #ced4da;
+    font-size: 0.98rem;
+  }
+
+  @page {
+    size: A4 portrait;
+    margin: 10mm;
+  }
+
+  @media print {
+    body {
+      background: var(--papel-caderno) !important;
+      background-image: none !important;
+      color: var(--tinta-azul) !important;
+    }
+    header, .controls, .cronometro-box, .editor-custom-box, .sim-actions, .footer-panic {
+      display: none !important;
+    }
+    .container {
+      max-width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    .caderno {
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      border-left: 8px solid #2b2d42 !important;
+      padding: 20px 22px 28px 54px !important;
+      background-color: var(--papel-caderno) !important;
+      background-image: linear-gradient(var(--linha-caderno) 1px, transparent 1px) !important;
+      background-size: 100% 28px !important;
+    }
+    .caderno::before {
+      left: 38px !important;
+    }
+    .step-section, table, .enunciado-box, .anta-box, .math-block, canvas, .grafico-print-img {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+  }
+</style>
+</head>
+<body class="tema-vermelho">
+
+<div id="tela-triagem" class="triagem-overlay">
+  <div class="triagem-card">
+    <h1>📋 TRIAGEM DE FIM DE SEMESTRE - REGRESSÃO</h1>
+    <p>Antes de abrir o caderno de Estatística Experimental, preencha sua ficha:</p>
+
+    <div class="form-group">
+      <label for="input-nome">Seu nome (ou apelido de guerra):</label>
+      <input type="text" id="input-nome" placeholder="Ex: Maria, José, João...">
+    </div>
+
+    <div class="form-group">
+      <label for="input-pronome">Pronome de tratamento</label>
+      <select id="input-pronome">
+        <option value="ela">Feminino</option>
+        <option value="ele">Masculino</option>
+        <option value="elu">Neutro</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="input-nota">Quanto você precisa tirar nessa prova pra passar?</label>
+      <input type="number" id="input-nota" min="0" max="99" step="0.1" value="0">
+    </div>
+
+    <button class="btn-entrar" onclick="iniciarSimulador()">🚀 Abrir Caderno e Se Lascar de Estudar</button>
+  </div>
+</div>
+
+<div id="tela-app" class="hidden">
+  <header>
+    <div class="status-bar" id="status-bar-dinamica"></div>
+    <h1>🆘 SOBREVIVENDO À REGRESSÃO POLINOMIAL 🆘</h1>
+    <p class="subtitle" id="subtitulo-dinamico"></p>
+    <div id="divida-container" class="divida-box hidden"></div>
+  </header>
+
+  <div class="container">
+    <div class="controls">
+      <label class="badge-panic" for="select-delineamento" style="display:flex;align-items:center;gap:8px;">📐 Delineamento:
+        <select id="select-delineamento" onchange="alterarDelineamento(this.value)" style="padding:6px;border-radius:6px;border:1px solid #ff5722;background:#141110;color:#fff;font-weight:700;">
+          <option value="DBC">DBC – Blocos casualizados</option>
+          <option value="DIC">DIC – Inteiramente casualizado</option>
+        </select>
+      </label>
+      <label class="badge-panic" style="display:flex;align-items:center;gap:6px;">Tratamentos (T):
+        <input id="gerado-T" type="number" min="4" max="12" value="5" style="width:58px;padding:5px;" onchange="alterarDimensoesGeradas()">
+      </label>
+      <label class="badge-panic" style="display:flex;align-items:center;gap:6px;">Blocos/repetições (r):
+        <input id="gerado-r" type="number" min="2" max="12" value="4" style="width:58px;padding:5px;" onchange="alterarDimensoesGeradas()">
+      </label>
+      <label id="controle-tipo-regressao" class="badge-panic" for="select-tipo-regressao" style="display:none;align-items:center;gap:8px;">📈 Resultado desejado (questões geradas):
+        <select id="select-tipo-regressao" onchange="alterarTipoRegressao(this.value)" style="padding:6px;border-radius:6px;border:1px solid #ff5722;background:#141110;color:#fff;font-weight:700;">
+          <option value="aleatoria">Aleatório (surpresa)</option>
+          <option value="linear">Somente componente linear significativa</option>
+          <option value="quadratica">Somente componente quadrática significativa</option>
+          <option value="ambas">Componentes linear e quadrática significativas</option>
+          <option value="nenhuma">Nenhuma componente significativa</option>
+        </select>
+      </label>
+      <button class="btn-original" onclick="carregarOriginal()">📄 Questão Original (Milho)</button>
+      <button class="btn-random" onclick="gerarAleatoria(false)">🎲 Aleatória (Passo a Passo)</button>
+      <button class="btn-simulado" onclick="gerarAleatoria(true)">🧠 Modo Simulado: Você Completa</button>
+      <button class="btn-custom" onclick="abrirModoPersonalizar()">✏️ Personalizar e Salvar</button>
+      <button class="btn-toggle" id="btn-toggle-res" onclick="toggleResolucao()">👀 Esconder / Mostrar Tudo</button>
+      <button class="btn-pdf" onclick="baixarPdfPautado()">📄 Baixar PDF Pautado</button>
+      <button class="btn-reset" onclick="voltarTriagem()">🔄 Mudar Nome / Pronome / Nota</button>
+    </div>
+
+    <div id="cronometro-container" class="cronometro-box hidden">
+      <div class="cronometro-titulo">⏱️ TEMPO DE RESOLUÇÃO</div>
+      <div id="cronometro-display" class="cronometro-display">00:00:00.00</div>
+      <div id="cronometro-status" class="cronometro-status">Cronômetro pronto.</div>
+      <div class="cronometro-acoes">
+        <button id="btn-crono-pausar" class="btn-crono-pausar" onclick="alternarCronometro()">⏸️ Pausar</button>
+        <button class="btn-crono-zerar" onclick="zerarCronometro()">↺ Zerar</button>
+        <button class="btn-crono-finalizar" onclick="finalizarCronometro()">🏁 Finalizar</button>
+      </div>
+    </div>
+
+    <!-- MODO EXTRA: PERSONALIZAR E SALVAR QUESTÃO -->
+    <div id="painel-personalizar" class="editor-custom-box hidden">
+      <h3>✏️ Personalizar Questão & Salvar no Navegador</h3>
+
+      <div class="custom-grid-meta">
+        <div class="custom-field"><label for="custom-T">Número de tratamentos (T):</label><input id="custom-T" type="number" min="4" max="12" value="5" onchange="redimensionarGradePersonalizar()"></div>
+        <div class="custom-field"><label for="custom-r">Número de blocos/repetições (r):</label><input id="custom-r" type="number" min="2" max="12" value="4" onchange="redimensionarGradePersonalizar()"></div>
+      </div>
+      <div class="custom-grid-meta">
+        <div class="custom-field">
+          <label for="custom-tipo-regressao">Resultado estatístico desejado:</label>
+          <select id="custom-tipo-regressao" onchange="sincronizarTipoEditor(this.value)" style="width:100%;padding:9px;border-radius:6px;border:1px solid #ff5722;background:#141110;color:#fff;">
+            <option value="aleatoria">Aleatório (surpresa)</option>
+            <option value="linear">Somente componente linear significativa</option>
+            <option value="quadratica">Somente componente quadrática significativa</option>
+            <option value="ambas">Componentes linear e quadrática significativas</option>
+            <option value="nenhuma">Nenhuma componente significativa</option>
+          </select>
+        </div>
+        <div class="custom-field" style="display:flex;align-items:end;">
+          <button class="btn-gerar-custom" type="button" onclick="gerarMatrizNoEditor()">🎲 Gerar matriz conforme o resultado escolhido</button>
+        </div>
+      </div>
+      <p style="font-size:0.82rem;color:#ffd8a8;margin:4px 0 12px;">Você pode gerar uma matriz com o padrão escolhido e depois editar qualquer valor. Se preencher a matriz manualmente, os dados serão preservados e o programa apenas identificará o resultado obtido.</p>
+
+      <div class="salvas-barra">
+        <span style="font-size:0.85rem;font-weight:700;color:#ffd8a8;">💾 Questões salvas:</span>
+        <select id="select-questoes-salvas" onchange="carregarQuestaoSalvaSelecionada()">
+          <option value="">-- Selecione uma questão salva --</option>
+        </select>
+        <button class="btn-excluir" onclick="excluirQuestaoSalva()">🗑️ Apagar</button>
+      </div>
+
+      <div class="custom-grid-meta">
+        <div class="custom-field">
+          <label for="custom-titulo">Título / Enunciado da questão:</label>
+          <input type="text" id="custom-titulo" value="Questão personalizada de regressão polinomial">
+        </div>
+        <div class="custom-field">
+          <label for="custom-nota">Nota / Unidade (opcional):</label>
+          <input type="text" id="custom-nota" value="Nota: (+): dose do tratamento">
+        </div>
+      </div>
+
+      <div class="custom-grid-meta">
+        <div class="custom-field">
+          <label for="custom-unid-x">Unidade de X:</label>
+          <input type="text" id="custom-unid-x" value="dose">
+        </div>
+        <div class="custom-field">
+          <label for="custom-unid-y">Unidade de Y:</label>
+          <input type="text" id="custom-unid-y" value="unidade/parcela">
+        </div>
+      </div>
+
+      <table class="custom-matriz-table">
+        <thead>
+          <tr>
+            <th>Nível (X)</th>
+            <th>Bloco/Repetição 1</th>
+          </tr>
+        </thead>
+        <tbody id="custom-tbody"></tbody>
+      </table>
+
+      <div class="sim-actions">
+        <button class="btn-gerar-custom" onclick="aplicarQuestaoPersonalizada(false)">⚡ Gerar Resolução Agora</button>
+        <button class="btn-salvar" onclick="aplicarQuestaoPersonalizada(true)">💾 Salvar e Gerar Resolução</button>
+      </div>
+      <div id="custom-msg" class="feedback-reacao hidden"></div>
+    </div>
+
+    <div class="caderno">
+      <div class="enunciado-box" id="enunciado-container"></div>
+      <div id="resolucao-container"></div>
+    </div>
+
+    <div class="footer-panic" id="footer-dinamico"></div>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = "sos_estatistica_questoes_v1";
+
+let usuarioAtual = {
+  nome: "Criatura",
+  pronome: "ela",
+  nota: 7.5,
+  nivel: "desespero",
+  modoSimulado: false,
+  modoPersonalizado: false
+};
+
+let dadosCalculadosAtual = null;
+let questaoAtual = null;
+let delineamentoAtual = "DBC";
+let preservarCronometroAoResolver = false;
+let ultimaQuestaoFoiGerada = false;
+let tratamentosGerados = 5;
+let repeticoesGeradas = 4;
+
+function baixarPdfPautado() {
+  const resEl = document.getElementById('resolucao-container');
+  const eraOculto = resEl ? resEl.classList.contains('hidden') : false;
+  if (eraOculto && resEl) resEl.classList.remove('hidden');
+
+  const simuladosOcultos = Array.from(document.querySelectorAll('.solucao-secao-revelada.hidden'));
+  simuladosOcultos.forEach(el => el.classList.remove('hidden'));
+
+  const canvas = document.getElementById('graficoRegressao');
+  let imgGrafico = null;
+  if (canvas) {
+    imgGrafico = document.createElement('img');
+    imgGrafico.src = canvas.toDataURL('image/png');
+    imgGrafico.alt = 'Gráfico de Regressão';
+    imgGrafico.className = 'grafico-print-img';
+    canvas.classList.add('hidden');
+    canvas.parentNode.insertBefore(imgGrafico, canvas.nextSibling);
+  }
+
+  const tituloAnterior = document.title;
+  const slugBase = (questaoAtual?.titulo || 'regressao_polinomial')
+    .replace(/[^a-zA-Z0-9À-ÿ]+/g, '_')
+    .replace(/^_|_$/g, '')
+    .slice(0, 45);
+  document.title = `${slugBase}_folha_pautada`;
+
+  const restaurar = () => {
+    if (eraOculto && resEl) resEl.classList.add('hidden');
+    simuladosOcultos.forEach(el => el.classList.add('hidden'));
+    if (imgGrafico && imgGrafico.parentNode) imgGrafico.parentNode.removeChild(imgGrafico);
+    if (canvas) canvas.classList.remove('hidden');
+    document.title = tituloAnterior;
+    window.removeEventListener('afterprint', restaurar);
+  };
+
+  window.addEventListener('afterprint', restaurar);
+  window.print();
+  setTimeout(restaurar, 1200);
+}
+
+function aplicarTemaNota() {
+  const { nivel } = usuarioAtual;
+  document.body.classList.remove("tema-verde", "tema-amarelo", "tema-vermelho");
+
+  if (nivel === "facil") {
+    document.body.classList.add("tema-verde");
+  } else if (nivel === "medio") {
+    document.body.classList.add("tema-amarelo");
+  } else {
+    document.body.classList.add("tema-vermelho");
+  }
+}
+
+function alterarDelineamento(valor) {
+  delineamentoAtual = valor === "DIC" ? "DIC" : "DBC";
+  const seletor = document.getElementById('select-delineamento');
+  if (seletor) seletor.value = delineamentoAtual;
+  const ths = document.querySelectorAll('.custom-matriz-table thead th');
+  ths.forEach((th, i) => {
+    if (i > 0) th.textContent = `${delineamentoAtual === 'DBC' ? 'Bloco' : 'Repetição'} ${i}`;
+  });
+  if (questaoAtual) {
+    preservarCronometroAoResolver = true;
+    resolverQuestao(questaoAtual);
+    preservarCronometroAoResolver = false;
+  }
+}
+
+function logGamma(z) {
+  const c = [676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+  if (z < 0.5) return Math.log(Math.PI) - Math.log(Math.sin(Math.PI * z)) - logGamma(1 - z);
+  z -= 1;
+  let x = 0.99999999999980993;
+  c.forEach((v, i) => x += v / (z + i + 1));
+  const t = z + 7.5;
+  return 0.5 * Math.log(2 * Math.PI) + (z + 0.5) * Math.log(t) - t + Math.log(x);
+}
+
+function betaCF(a, b, x) {
+  const qab = a + b, qap = a + 1, qam = a - 1, fp = 1e-30;
+  let c = 1, d = 1 - qab * x / qap;
+  if (Math.abs(d) < fp) d = fp;
+  d = 1 / d;
+  let h = d;
+  for (let m = 1; m <= 200; m++) {
+    const m2 = 2 * m;
+    let aa = m * (b - m) * x / ((qam + m2) * (a + m2));
+    d = 1 + aa * d;
+    if (Math.abs(d) < fp) d = fp;
+    c = 1 + aa / c;
+    if (Math.abs(c) < fp) c = fp;
+    d = 1 / d;
+    h *= d * c;
+    aa = -(a + m) * (qab + m) * x / ((a + m2) * (qap + m2));
+    d = 1 + aa * d;
+    if (Math.abs(d) < fp) d = fp;
+    c = 1 + aa / c;
+    if (Math.abs(c) < fp) c = fp;
+    d = 1 / d;
+    const del = d * c;
+    h *= del;
+    if (Math.abs(del - 1) < 3e-14) break;
+  }
+  return h;
+}
+
+function regBeta(x, a, b) {
+  if (x <= 0) return 0;
+  if (x >= 1) return 1;
+  const bt = Math.exp(logGamma(a + b) - logGamma(a) - logGamma(b) + a * Math.log(x) + b * Math.log1p(-x));
+  return x < (a + 1) / (a + b + 2) ? bt * betaCF(a, b, x) / a : 1 - bt * betaCF(b, a, 1 - x) / b;
+}
+
+function fCrit(glNum, glDen, alpha) {
+  const a = glNum / 2, b = glDen / 2;
+  let lo = 0, hi = 1;
+  for (let i = 0; i < 100; i++) {
+    const mid = (lo + hi) / 2;
+    if (regBeta(mid, a, b) < 1 - alpha) lo = mid;
+    else hi = mid;
+  }
+  const z = (lo + hi) / 2;
+  return glDen * z / (glNum * (1 - z));
+}
+
+let cronometroIntervalo = null;
+let cronometroInicio = 0;
+let cronometroDecorrido = 0;
+let cronometroAtivo = false;
+let cronometroVisivel = false;
+
+function formatarTempo(ms) {
+  const centesimosTotais = Math.floor(ms / 10);
+  const centesimos = centesimosTotais % 100;
+  const segundosTotais = Math.floor(centesimosTotais / 100);
+  const segundos = segundosTotais % 60;
+  const minutosTotais = Math.floor(segundosTotais / 60);
+  const minutos = minutosTotais % 60;
+  const horas = Math.floor(minutosTotais / 60);
+  return `${String(horas).padStart(2,'0')}:${String(minutos).padStart(2,'0')}:${String(segundos).padStart(2,'0')}.${String(centesimos).padStart(2,'0')}`;
+}
+
+function tempoCronometroAtual() {
+  return cronometroDecorrido + (cronometroAtivo ? performance.now() - cronometroInicio : 0);
+}
+
+function atualizarDisplayCronometro() {
+  const el = document.getElementById('cronometro-display');
+  if (el) el.textContent = formatarTempo(tempoCronometroAtual());
+}
+
+function pararIntervaloCronometro() {
+  if (cronometroIntervalo !== null) clearInterval(cronometroIntervalo);
+  cronometroIntervalo = null;
+}
+
+function statusCronometro(texto) {
+  const status = document.getElementById('cronometro-status');
+  const botao = document.getElementById('btn-crono-pausar');
+  if (status) status.textContent = texto;
+  if (botao) {
+    botao.textContent = cronometroAtivo ? '⏸️ Pausar' : '▶️ Retomar';
+    botao.disabled = false;
+  }
+}
+
+function iniciarCronometro(novo = true) {
+  const painel = document.getElementById('cronometro-container');
+  if (painel) painel.classList.remove('hidden');
+  cronometroVisivel = true;
+  pararIntervaloCronometro();
+  if (novo) cronometroDecorrido = 0;
+  cronometroInicio = performance.now();
+  cronometroAtivo = true;
+  atualizarDisplayCronometro();
+  statusCronometro('Resolução em andamento. Boa prova!');
+  cronometroIntervalo = setInterval(atualizarDisplayCronometro, 50);
+}
+
+function alternarCronometro() {
+  if (!cronometroVisivel) return;
+  if (cronometroAtivo) {
+    cronometroDecorrido = tempoCronometroAtual();
+    cronometroAtivo = false;
+    pararIntervaloCronometro();
+    atualizarDisplayCronometro();
+    statusCronometro('Cronômetro pausado.');
+  } else {
+    iniciarCronometro(false);
+  }
+}
+
+function zerarCronometro() {
+  if (cronometroVisivel) iniciarCronometro(true);
+}
+
+function finalizarCronometro() {
+  if (!cronometroVisivel) return;
+  cronometroDecorrido = tempoCronometroAtual();
+  cronometroAtivo = false;
+  pararIntervaloCronometro();
+  atualizarDisplayCronometro();
+  statusCronometro('Tempo final registrado!');
+  const botao = document.getElementById('btn-crono-pausar');
+  if (botao) {
+    botao.textContent = '🏁 Finalizado';
+    botao.disabled = true;
+  }
+}
+
+function ocultarCronometro() {
+  pararIntervaloCronometro();
+  cronometroAtivo = false;
+  cronometroVisivel = false;
+  cronometroDecorrido = 0;
+  const painel = document.getElementById('cronometro-container');
+  if (painel) painel.classList.add('hidden');
+  atualizarDisplayCronometro();
+}
+
+function getFlexao() {
+  if (usuarioAtual.pronome === "ele") {
+    return {
+      seu: "seu",
+      SEU: "SEU",
+      burro: "burrinho",
+      BURRO: "BURRINHO",
+      aprovado: "aprovado",
+      cansado: "cansado",
+      triste: "coitado",
+      artigo: "o"
+    };
+  }
+  if (usuarioAtual.pronome === "elu") {
+    return {
+      seu: "sux",
+      SEU: "SUX",
+      burro: "burrinhx",
+      BURRO: "BURRINHX",
+      aprovado: "aprovadx",
+      cansado: "cansadx",
+      triste: "coitadx",
+      artigo: "x"
+    };
+  }
+  return {
+    seu: "sua",
+    SEU: "SUA",
+    burro: "burrinha",
+    BURRO: "BURRINHA",
+    aprovado: "aprovada",
+    cansado: "cansada",
+    triste: "coitada",
+    artigo: "a"
+  };
+}
+
+function obterContrastesPolinomiais(T) {
+  const z = Array.from({ length: T }, (_, i) => i - (T - 1) / 2);
+  const cL = z.slice();
+  const mediaZ2 = z.reduce((a, v) => a + v * v, 0) / T;
+  const cQ = z.map(v => v * v - mediaZ2);
+  return {
+    linear: { c: cL, k: cL.reduce((a, v) => a + v * v, 0) },
+    quadratico: { c: cQ, k: cQ.reduce((a, v) => a + v * v, 0) }
+  };
+}
+
+const QUESTAO_ORIGINAL = {
+  titulo: "1) Dados de produção (em kg/parcela) de milho (Zea mays) em relação aos níveis de adubação fosfatada. PIMENTEL GOMES, 1985.",
+  nota: "Nota: (+): kg P₂O₅/ha",
+  unidadeX: "kg P₂O₅/ha",
+  unidadeY: "kg/parcela",
+  niveis: [0, 25, 50, 75, 100],
+  blocos: ["I", "II", "III", "IV"],
+  matriz: [
+    [3.38, 5.77, 4.90, 4.54],
+    [7.15, 9.78, 9.99, 10.10],
+    [10.07, 9.73, 7.92, 9.48],
+    [9.55, 8.95, 10.24, 8.66],
+    [9.14, 10.17, 9.75, 9.50]
+  ]
+};
+
+const CENARIOS = [
+  {
+    titulo: "Produção de matéria seca (t/ha) de capim-Mombaça submetido a doses crescentes de nitrogênio (N).",
+    nota: "Nota: (+): kg N/ha",
+    unidadeX: "kg N/ha",
+    unidadeY: "t/ha",
+    niveis: [0, 50, 100, 150, 200],
+    b0: 6.2, b1: 0.085, b2: -0.00028, erroSD: 0.65
+  },
+  {
+    titulo: "Ganho de peso médio diário (g/dia) de frangos de corte recebendo níveis crescentes de lisina digestível na ração.",
+    nota: "Nota: (+): % de Lisina digestível",
+    unidadeX: "% Lisina",
+    unidadeY: "g/dia",
+    niveis: [0.8, 0.9, 1.0, 1.1, 1.2],
+    b0: -180, b1: 480, b2: -220, erroSD: 1.4
+  },
+  {
+    titulo: "Produtividade de grãos de feijão-caupi (sc/ha) em função de lâminas de irrigação aplicadas no semiárido.",
+    nota: "Nota: (+): % da ETo",
+    unidadeX: "% ETo",
+    unidadeY: "sc/ha",
+    niveis: [40, 60, 80, 100, 120],
+    b0: 4.5, b1: 0.58, b2: -0.0031, erroSD: 1.1
+  },
+  {
+    titulo: "Teor de sólidos solúveis (°Brix) em frutos de meloeiro adubados com doses de potássio via fertirrigação.",
+    nota: "Nota: (+): kg K₂O/ha",
+    unidadeX: "kg K₂O/ha",
+    unidadeY: "°Brix",
+    niveis: [0, 40, 80, 120, 160],
+    b0: 8.1, b1: 0.055, b2: -0.00026, erroSD: 0.45
+  }
+];
+
+function iniciarSimulador() {
+  const nomeInput = document.getElementById('input-nome').value.trim();
+  const pronomeInput = document.getElementById('input-pronome').value;
+  let notaInput = parseFloat(document.getElementById('input-nota').value);
+  if (isNaN(notaInput)) notaInput = 7.0;
+  notaInput = Math.max(0, notaInput);
+
+  usuarioAtual.nome = nomeInput || "Criatura Sem Nome";
+  usuarioAtual.pronome = pronomeInput;
+  usuarioAtual.nota = notaInput;
+
+  if (notaInput > 10.0) usuarioAtual.nivel = "divida";
+  else if (notaInput <= 4.0) usuarioAtual.nivel = "facil";
+  else if (notaInput <= 7.0) usuarioAtual.nivel = "medio";
+  else if (notaInput <= 9.0) usuarioAtual.nivel = "desespero";
+  else usuarioAtual.nivel = "impossivel";
+
+  atualizarVibeUsuario();
+  montarGradePersonalizar(QUESTAO_ORIGINAL);
+  alterarDelineamento(delineamentoAtual);
+  atualizarSelectSalvas();
+
+  document.getElementById('tela-triagem').classList.add('hidden');
+  document.getElementById('tela-app').classList.remove('hidden');
+  carregarOriginal();
+}
+
+function voltarTriagem() {
+  document.getElementById('tela-app').classList.add('hidden');
+  document.getElementById('tela-triagem').classList.remove('hidden');
+}
+
+function atualizarVibeUsuario() {
+  aplicarTemaNota();
+
+  const { nome, nota, nivel, modoSimulado, modoPersonalizado } = usuarioAtual;
+  const flex = getFlexao();
+  const notaFmt = fmt(nota, 1);
+  const statusBar = document.getElementById('status-bar-dinamica');
+  const subtitulo = document.getElementById('subtitulo-dinamico');
+  const dividaBox = document.getElementById('divida-container');
+  const footer = document.getElementById('footer-dinamico');
+
+  dividaBox.classList.add('hidden');
+  const modoTag = modoPersonalizado
+    ? "✏️ MODO PERSONALIZADO"
+    : (modoSimulado ? "🧠 MODO SIMULADO (SEM DICA)" : "📖 MODO PASSO A PASSO");
+
+  if (nivel === "divida") {
+    const divida = Number((nota - 10.0).toFixed(1));
+    statusBar.innerHTML = `
+      <span class="badge-panic">💸 Paciente: ${nome}</span>
+      <span class="badge-panic">🔥 Status: Peido na farofa</span>
+      <span class="badge-panic">📉 Meta: ${notaFmt} (Impossível)</span>
+      <span class="badge-panic">🚨 Dívida: +${fmt(divida, 1)} pt</span>
+      <span class="badge-panic">${modoTag}</span>
+    `;
+    subtitulo.innerHTML = `<strong>${notaFmt}</strong>?! Ô ${nome}, a prova vale até 10,0 e você tá pedindo milagre com juros compostos! Vai precisar convencer o professor a abrir uma conta parcelada de pontos, porque na calculadora normal não fecha.`;
+    dividaBox.classList.remove('hidden');
+    dividaBox.innerHTML = `
+      ⚠️ <strong>EXTRATO DE DÍVIDA ACADÊMICA:</strong> Como a nota máxima é <strong>10,0</strong> e você precisa de <strong>${notaFmt}</strong>, você está devendo <strong>${fmt(divida, 1)} ponto(s)</strong> ao professor. Vai ter que parcelar no semestre que vem, ${nome} ${flex.triste}!
+    `;
+    footer.innerHTML = `"Se eu tirar 10,0 ainda fico devendo ${fmt(divida, 1)} ponto pro professor." — ${nome}, negociando ponto no crediário.`;
+  } else if (nivel === "facil") {
+    statusBar.innerHTML = `
+      <span class="badge-panic">🌿 Paciente: ${nome}</span>
+      <span class="badge-panic">😎 Status: Vida mansa</span>
+      <span class="badge-panic">🏖️ Meta: ${notaFmt}</span>
+      <span class="badge-panic">${modoTag}</span>
+    `;
+    subtitulo.innerHTML = `Eita, ${nome}, precisando só de <strong>${notaFmt}</strong>? Tá verde de tanta tranquilidade — dá pra resolver essa regressão tomando café com calma, sem pressa nenhuma e sem fingir que tá sofrendo.`;
+    footer.innerHTML = `"Vim fazer a prova só pra assinar a lista de presença e ir embora." — ${nome}, modo descanso ativo.`;
+  } else if (nivel === "medio") {
+    statusBar.innerHTML = `
+      <span class="badge-panic">⚡ Paciente: ${nome}</span>
+      <span class="badge-panic">😬 Status: Na base do esforço</span>
+      <span class="badge-panic">🎯 Meta: ${notaFmt}</span>
+      <span class="badge-panic">${modoTag}</span>
+    `;
+    subtitulo.innerHTML = `Olha o meio termo aí, ${nome}: meta <strong>${notaFmt}</strong>. Não é passeio no parque, mas também não é o fim do mundo — é aquele clássico "vamos no suor, na caneta e na fé que o F dê certo".`;
+    footer.innerHTML = `"Se eu acertar até a tabela da ANAVA já garante metade dos pontos." — ${nome}, lutando honestamente pelo ${notaFmt}.`;
+  } else if (nivel === "desespero") {
+    statusBar.innerHTML = `
+      <span class="badge-panic">🚨 Paciente: ${nome}</span>
+      <span class="badge-panic">🔥 Status: Fogo no parquinho</span>
+      <span class="badge-panic">🚨 Meta: ${notaFmt}</span>
+      <span class="badge-panic">${modoTag}</span>
+    `;
+    subtitulo.innerHTML = `Precisando de <strong>${notaFmt}</strong>?! Mds ${nome}, será que você consegue, ${flex.seu} ${flex.burro}? Tá vermelho igual alerta de incêndio: agora é hora de parar de procrastinar e abraçar os contrastes ortogonais como se não houvesse amanhã!`;
+    footer.innerHTML = `"Se o F da Falta de Ajuste der significativo, eu choro no banheiro." — ${nome}, tentando apagar o incêndio na base da conta.`;
+  } else {
+    statusBar.innerHTML = `
+      <span class="badge-panic">💀 Paciente: ${nome}</span>
+      <span class="badge-panic">⚰️ Status: Sem rede de segurança</span>
+      <span class="badge-panic">⚰️ Meta: ${notaFmt}</span>
+      <span class="badge-panic">${modoTag}</span>
+    `;
+    subtitulo.innerHTML = `<strong>${notaFmt}</strong>?! Mds ${nome}, será que você consegue, ${flex.seu} ${flex.burro}?! Aqui o vermelho já virou sirene de emergência: margem de erro zero, dedo nervoso na calculadora e reza forte pra não errar sinal!`;
+    footer.innerHTML = `"Já deixei o rascunho pronto caso a matemática resolva me trair." — ${nome}, precisando de ${notaFmt}.`;
+  }
+}
+
+function getComentariosPassos() {
+  const { nome, nota, nivel } = usuarioAtual;
+  const flex = getFlexao();
+  const notaFmt = fmt(nota, 1);
+
+  if (nivel === "facil") {
+    return {
+      p1: `Mamão com açúcar pra você, ${nome}, tá na paz total`,
+      p2: `Só não zera isso por preguiça de digitar na calculadora`,
+      p3: `Decora esses pesos só pra garantir nota máxima`,
+      p4: `Tabela pronta, você já tá praticamente ${flex.aprovado} mesmo`,
+      p5: `Faz com calma que o ${notaFmt} já é teu`,
+      p6: `Pronto, já pode fechar o caderno e ir descansar`,
+      antaIntro: `explica como se eu fosse uma anta analfabeta (mesmo você precisando só de ${notaFmt})`
+    };
+  } else if (nivel === "medio") {
+    return {
+      p1: `Respira fundo, ${nome}, é tudo na raça e na conta`,
+      p2: `Cuidado pra não errar o quadrado na calculadora!`,
+      p3: `Atenção redobrada nos sinais negativo e positivo aqui`,
+      p4: `Olha a Tabela F no cantinho igual no caderno!`,
+      p5: `Não escorrega nessa álgebra agora, falta pouco`,
+      p6: `Último suspiro antes de entregar a folha`,
+      antaIntro: `explica como se eu fosse uma anta analfabeta (pra garantir ${flex.seu} ${notaFmt})`
+    };
+  } else if (nivel === "divida") {
+    const divida = fmt(Number((nota - 10.0).toFixed(1)), 1);
+    return {
+      p1: `Acorda ${nome}! A dívida já tá em +${divida} pt`,
+      p2: `NÃO ERRA ESSA SOMA ${flex.SEU} ${flex.BURRO}, o saldo já tá negativo!`,
+      p3: `Mds ${nome}, olha o sinal! Mesmo tirando 10 ainda falta ${divida} pt`,
+      p4: `Reza pra São Pimentel Gomes e pede desconto de ${divida} pt!`,
+      p5: `Se errar distributiva aqui vai dever até a alma pro prof, ${nome}`,
+      p6: `Termina logo e tenta renegociar esses ${divida} pontos`,
+      antaIntro: `explica como se eu fosse uma anta analfabeta (modo desespero + dívida de ${divida} pt)`
+    };
+  } else {
+    return {
+      p1: `Acorda ${nome}! A corda tá esticada no último fio`,
+      p2: `NÃO ERRA ESSA SOMA ${flex.SEU} ${flex.BURRO}, vale ${flex.seu} ${notaFmt}!`,
+      p3: `Mds ${nome}, será que você consegue, ${flex.seu} ${flex.burro}? Olha o sinal!`,
+      p4: `Reza pra São Pimentel Gomes e confere essa Tabela F!`,
+      p5: `Se você errar distributiva aqui eu desisto de você, ${nome}`,
+      p6: `Termina logo e reza pro professor considerar meio certo`,
+      antaIntro: `explica como se eu fosse uma anta analfabeta (versão UTI para ${nome} tirar ${notaFmt})`
+    };
+  }
+}
+
+/* =========================================================
+   MODO EXTRA: PERSONALIZAR E SALVAR NO LOCALSTORAGE
+   ========================================================= */
+function abrirModoPersonalizar() {
+  ocultarCronometro();
+  const controleTipo = document.getElementById('controle-tipo-regressao');
+  if (controleTipo) controleTipo.style.display = 'flex';
+  const tipoGlobal = document.getElementById('select-tipo-regressao')?.value || 'aleatoria';
+  const tipoEditor = document.getElementById('custom-tipo-regressao');
+  if (tipoEditor) tipoEditor.value = tipoGlobal;
+  usuarioAtual.modoSimulado = false;
+  usuarioAtual.modoPersonalizado = true;
+  atualizarVibeUsuario();
+  document.getElementById('painel-personalizar').classList.remove('hidden');
+  if (!document.getElementById('custom-tbody').children.length) montarGradePersonalizar(null);
+  document.getElementById('custom-msg').classList.add('hidden');
+  atualizarSelectSalvas();
+}
+
+function montarGradePersonalizar(baseQuestao) {
+  const tbody = document.getElementById('custom-tbody');
+  if (!tbody) return;
+  const T = baseQuestao?.niveis?.length || Math.max(4, Math.min(12, Number(document.getElementById('custom-T')?.value) || 5));
+  const r = baseQuestao?.blocos?.length || Math.max(2, Math.min(12, Number(document.getElementById('custom-r')?.value) || 4));
+  document.getElementById('custom-T').value = T;
+  document.getElementById('custom-r').value = r;
+  const niveisBase = baseQuestao?.niveis || Array.from({ length: T }, (_, i) => i * 25);
+  const matrizBase = baseQuestao?.matriz || Array.from({ length: T }, () => Array(r).fill(0));
+  const th = document.querySelector('.custom-matriz-table thead tr');
+  th.innerHTML = '<th>Nível (X)</th>' + Array.from({ length: r }, (_, j) => `<th>${delineamentoAtual === 'DBC' ? 'Bloco' : 'Repetição'} ${j + 1}</th>`).join('');
+  tbody.innerHTML = Array.from({ length: T }, (_, i) => {
+    const xv = niveisBase[i] ?? i * 25;
+    return `<tr><td><input type="text" id="cust-niv-${i}" class="nivel-input" value="${fmt(xv, Number.isInteger(xv) ? 0 : 3)}"></td>` +
+      Array.from({ length: r }, (_, j) => `<td><input type="text" id="cust-y-${i}-${j}" value="${fmt(matrizBase[i]?.[j] ?? 0, 2)}"></td>`).join('') + '</tr>';
+  }).join('');
+}
+
+function redimensionarGradePersonalizar() {
+  const T = Math.max(4, Math.min(12, parseInt(document.getElementById('custom-T').value, 10) || 5));
+  const r = Math.max(2, Math.min(12, parseInt(document.getElementById('custom-r').value, 10) || 4));
+  document.getElementById('custom-T').value = T;
+  document.getElementById('custom-r').value = r;
+  montarGradePersonalizar({
+    niveis: Array.from({ length: T }, (_, i) => i * 25),
+    blocos: Array.from({ length: r }, (_, i) => String(i + 1)),
+    matriz: Array.from({ length: T }, () => Array(r).fill(0))
+  });
+}
+
+function alterarDimensoesGeradas() {
+  tratamentosGerados = Math.max(4, Math.min(12, parseInt(document.getElementById('gerado-T').value, 10) || 5));
+  repeticoesGeradas = Math.max(2, Math.min(12, parseInt(document.getElementById('gerado-r').value, 10) || 4));
+  document.getElementById('gerado-T').value = tratamentosGerados;
+  document.getElementById('gerado-r').value = repeticoesGeradas;
+  if (ultimaQuestaoFoiGerada && questaoAtual && !usuarioAtual.modoPersonalizado) {
+    gerarAleatoria(Boolean(usuarioAtual.modoSimulado));
+  }
+}
+
+function lerQuestaoDoFormulario() {
+  const titulo = document.getElementById('custom-titulo').value.trim() || 'Questão Personalizada';
+  const nota = document.getElementById('custom-nota').value.trim() || 'Nota: (+): dose do tratamento';
+  const unidadeX = document.getElementById('custom-unid-x').value.trim() || 'dose';
+  const unidadeY = document.getElementById('custom-unid-y').value.trim() || 'unidade/parcela';
+  const T = Number(document.getElementById('custom-T').value), r = Number(document.getElementById('custom-r').value);
+  if (!Number.isInteger(T) || T < 4 || T > 12 || !Number.isInteger(r) || r < 2 || r > 12) {
+    return { erro: 'Use de 4 a 12 tratamentos e de 2 a 12 blocos/repetições.' };
+  }
+  const niveis = [], matriz = [];
+  for (let i = 0; i < T; i++) {
+    const v = parseNumBR(document.getElementById(`cust-niv-${i}`).value);
+    if (!Number.isFinite(v)) return { erro: `Nível X da linha ${i + 1} inválido.` };
+    niveis.push(v);
+    const linha = [];
+    for (let j = 0; j < r; j++) {
+      const val = parseNumBR(document.getElementById(`cust-y-${i}-${j}`).value);
+      if (!Number.isFinite(val)) return { erro: `Valor da linha ${i + 1}, coluna ${j + 1} inválido.` };
+      linha.push(Number(val.toFixed(4)));
+    }
+    matriz.push(linha);
+  }
+  const passo = niveis[1] - niveis[0];
+  if (!(passo > 0) || niveis.some((v, i) => i > 0 && Math.abs((v - niveis[0]) - i * passo) > Math.max(1, Math.abs(v)) * 1e-9)) {
+    return { erro: 'Os níveis de X precisam ser crescentes e igualmente espaçados.' };
+  }
+  return {
+    questao: {
+      titulo,
+      nota,
+      unidadeX,
+      unidadeY,
+      niveis,
+      blocos: Array.from({ length: r }, (_, i) => String(i + 1)),
+      matriz
+    }
+  };
+}
+
+function obterQuestoesSalvas() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function salvarListaQuestoes(lista) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(lista));
+    return true;
+  } catch (e) {
+    alert('Não foi possível salvar: o armazenamento do navegador pode estar cheio ou bloqueado.');
+    return false;
+  }
+}
+
+function atualizarSelectSalvas() {
+  const sel = document.getElementById('select-questoes-salvas');
+  if (!sel) return;
+  const lista = obterQuestoesSalvas();
+  sel.innerHTML = `<option value="">-- Selecione uma questão salva (${lista.length}) --</option>` +
+    lista.map((item, idx) => `<option value="${idx}">${item.nomeSalvo}</option>`).join('');
+}
+
+function aplicarQuestaoPersonalizada(deveSalvar) {
+  const { questao, erro } = lerQuestaoDoFormulario();
+  const msgEl = document.getElementById('custom-msg');
+
+  if (erro) {
+    msgEl.className = "feedback-reacao reacao-julgamento";
+    msgEl.innerHTML = `❌ ${erro}`;
+    msgEl.classList.remove('hidden');
+    return;
+  }
+
+  if (deveSalvar) {
+    const lista = obterQuestoesSalvas();
+    const nomeSalvo = `${questao.titulo.slice(0, 45)} [${questao.niveis.join('/')}]`;
+    lista.unshift({
+      nomeSalvo,
+      salvoEm: new Date().toLocaleString('pt-BR'),
+      questao
+    });
+    if (!salvarListaQuestoes(lista)) return;
+    atualizarSelectSalvas();
+    msgEl.className = "feedback-reacao reacao-elogio";
+    msgEl.innerHTML = `💾 Questão salva e resolução gerada! Fica guardada no navegador pra quando você quiser revisar.`;
+  } else {
+    msgEl.className = "feedback-reacao reacao-elogio";
+    msgEl.innerHTML = `⚡ Resolução gerada com os seus dados personalizados!`;
+  }
+  msgEl.classList.remove('hidden');
+
+  const tipoDesejado = document.getElementById('custom-tipo-regressao')?.value || 'aleatoria';
+  const tipoReal = classificarMatrizGerada(questao.matriz, questao.niveis);
+  const nomesTipo = {
+    aleatoria: 'qualquer resultado (surpresa)',
+    linear: 'somente componente linear significativa',
+    quadratica: 'somente componente quadrática significativa',
+    ambas: 'componentes linear e quadrática significativas',
+    nenhuma: 'nenhuma componente significativa'
+  };
+  if (tipoDesejado !== 'aleatoria') {
+    const confere = tipoDesejado === tipoReal;
+    msgEl.innerHTML += `<br><br>${confere ? '✅' : 'ℹ️'} Resultado estatístico dos dados personalizados: <strong>${nomesTipo[tipoReal]}</strong>. ${confere ? 'Está de acordo com o resultado selecionado.' : `O resultado selecionado era: ${nomesTipo[tipoDesejado]}. Os valores que você digitou foram mantidos sem alterações.`}`;
+  }
+
+  usuarioAtual.modoSimulado = false;
+  usuarioAtual.modoPersonalizado = true;
+  ultimaQuestaoFoiGerada = false;
+  atualizarVibeUsuario();
+  resolverQuestao(questao);
+}
+
+function carregarQuestaoSalvaSelecionada() {
+  const sel = document.getElementById('select-questoes-salvas');
+  const idx = parseInt(sel.value, 10);
+  if (isNaN(idx)) return;
+  const lista = obterQuestoesSalvas();
+  const item = lista[idx];
+  if (!item || !item.questao) return;
+
+  const q = item.questao;
+  document.getElementById('custom-titulo').value = q.titulo;
+  document.getElementById('custom-nota').value = q.nota;
+  document.getElementById('custom-unid-x').value = q.unidadeX;
+  document.getElementById('custom-unid-y').value = q.unidadeY;
+  montarGradePersonalizar(q);
+
+  usuarioAtual.modoSimulado = false;
+  usuarioAtual.modoPersonalizado = true;
+  atualizarVibeUsuario();
+  resolverQuestao(q);
+}
+
+function excluirQuestaoSalva() {
+  const sel = document.getElementById('select-questoes-salvas');
+  const idx = parseInt(sel.value, 10);
+  if (isNaN(idx)) return;
+  const lista = obterQuestoesSalvas();
+  lista.splice(idx, 1);
+  if (!salvarListaQuestoes(lista)) return;
+  atualizarSelectSalvas();
+
+  const msgEl = document.getElementById('custom-msg');
+  msgEl.className = "feedback-reacao reacao-julgamento";
+  msgEl.innerHTML = `🗑️ Questão removida da memória local.`;
+  msgEl.classList.remove('hidden');
+}
+
+function fmt(num, dec = 3) {
+  return num.toFixed(dec).replace('.', ',');
+}
+
+function fmtSign(num, dec = 4) {
+  const str = Math.abs(num).toFixed(dec).replace('.', ',');
+  return num >= 0 ? `+ ${str}` : `- ${str}`;
+}
+
+function parseNumBR(str) {
+  if (typeof str !== 'string') return NaN;
+  const limpo = str.trim().replace(/\s+/g, '').replace(',', '.');
+  if (limpo === '') return NaN;
+  return Number(limpo);
+}
+
+function avaliarValor(valorDigitadoStr, valorCorreto, tipo = "sq") {
+  const userVal = parseNumBR(valorDigitadoStr);
+  if (isNaN(userVal)) {
+    return { status: "vazio", userVal: NaN, correto: valorCorreto };
+  }
+
+  let tolAbs = 0.05;
+  let tolRel = 0.004;
+
+  if (tipo === "inteiro") {
+    tolAbs = 0.01;
+    tolRel = 0;
+  } else if (tipo === "pct") {
+    tolAbs = 0.25;
+    tolRel = 0.01;
+  } else if (tipo === "coef") {
+    tolAbs = Math.abs(valorCorreto) < 0.01 ? Math.abs(valorCorreto) * 0.035 : 0.015;
+    tolRel = 0.025;
+  }
+
+  const margem = Math.max(tolAbs, Math.abs(valorCorreto) * tolRel);
+  const diff = Math.abs(userVal - valorCorreto);
+
+  if (diff <= margem) {
+    const exato = diff <= (tipo === "coef" ? margem * 0.25 : 0.01);
+    return { status: exato ? "exato" : "aceitavel", userVal, correto: valorCorreto, diff };
+  }
+
+  return { status: "errado", userVal, correto: valorCorreto, diff };
+}
+
+function reacaoPorResultado(acertos, total, secaoNome) {
+  const { nome, nivel } = usuarioAtual;
+  const flex = getFlexao();
+
+  if (acertos === total) {
+    if (nivel === "facil") {
+      return {
+        classe: "reacao-elogio",
+        texto: `👏 Mandou bem, ${nome}! Acertou tudo em "${secaoNome}" sem nem suar.`
+      };
+    }
+    return {
+      classe: "reacao-elogio",
+      texto: `🔥 CARAMBA, ${nome}! Gabaritou "${secaoNome}" (dentro da tolerância de arredondamento)! Até que ${flex.seu} ${flex.burro} tem salvação!`
+    };
+  }
+
+  if (acertos > 0) {
+    return {
+      classe: "reacao-julgamento",
+      texto: `😬 Meia boca, ${nome}: acertou ${acertos} de ${total} em "${secaoNome}". Tá quase lá, mas "quase" não passa ninguém, ${flex.seu} ${flex.burro}!`
+    };
+  }
+
+  if (nivel === "divida") {
+    return {
+      classe: "reacao-julgamento",
+      texto: `💀 Zerou "${secaoNome}", ${nome}?! Assim a dívida com o professor só aumenta, ${flex.seu} ${flex.burro}!`
+    };
+  }
+
+  return {
+    classe: "reacao-julgamento",
+    texto: `🤡 Mds ${nome}, será que você consegue, ${flex.seu} ${flex.burro}?! Zerou "${secaoNome}"! Clica em "Ver Resolução Desta Seção" antes que eu chore.`
+  };
+}
+
+function caixaAnta(tituloExtra, itens) {
+  if (usuarioAtual.modoSimulado) return "";
+  return `
+    <div class="anta-box">
+      <div class="anta-header">🫎 ${tituloExtra}</div>
+      <ul>
+        ${itens.map(item => `<li>${item}</li>`).join('')}
+      </ul>
+    </div>
+  `;
+}
+
+function carregarOriginal() {
+  ocultarCronometro();
+  ultimaQuestaoFoiGerada = false;
+  const controleTipo = document.getElementById('controle-tipo-regressao');
+  if (controleTipo) controleTipo.style.display = 'none';
+  usuarioAtual.modoSimulado = false;
+  usuarioAtual.modoPersonalizado = false;
+  document.getElementById('painel-personalizar').classList.add('hidden');
+  atualizarVibeUsuario();
+  resolverQuestao(QUESTAO_ORIGINAL);
+}
+
+function sincronizarTipoEditor(valor) {
+  const global = document.getElementById('select-tipo-regressao');
+  if (global) global.value = valor;
+}
+
+function alterarTipoRegressao(valor) {
+  const editor = document.getElementById('custom-tipo-regressao');
+  if (editor) editor.value = valor;
+  if (ultimaQuestaoFoiGerada && questaoAtual && !usuarioAtual.modoPersonalizado) {
+    gerarAleatoria(Boolean(usuarioAtual.modoSimulado));
+  }
+}
+
+function gerarMatrizAlvo(niveis, tipoDesejado, rOverride) {
+  const r = rOverride || repeticoesGeradas, T = niveis.length, pol = obterContrastesPolinomiais(T);
+  const l = pol.linear.c, q = pol.quadratico.c, ruidoSD = 0.28;
+  for (let tentativa = 0; tentativa < 900; tentativa++) {
+    const amp = 0.9 + tentativa * 0.025, base = 12 + amp * (T / 2 + 2);
+    const efeitos = Array.from({ length: r }, () => Math.random() * ruidoSD * 1.2 - ruidoSD * 0.6);
+    const matriz = niveis.map((x, i) => {
+      let media = base;
+      if (tipoDesejado === 'linear') media += amp * l[i];
+      else if (tipoDesejado === 'quadratica') media += amp * q[i];
+      else if (tipoDesejado === 'ambas') media += amp * (l[i] + q[i]);
+      else if (tipoDesejado === 'aleatoria') media += amp * (Math.random() - 0.5) * 2;
+      return efeitos.map(eb => Number(Math.max(0.5, media + (delineamentoAtual === 'DBC' ? eb : 0) + (Math.random() + Math.random() + Math.random() - 1.5) * ruidoSD).toFixed(2)));
+    });
+    if (tipoDesejado === 'aleatoria' || classificarMatrizGerada(matriz, niveis) === tipoDesejado) return matriz;
+  }
+  return null;
+}
+
+function gerarMatrizNoEditor() {
+  const T = Number(document.getElementById('custom-T').value), r = Number(document.getElementById('custom-r').value);
+  const niveis = [];
+  for (let i = 0; i < T; i++) {
+    const v = parseNumBR(document.getElementById(`cust-niv-${i}`).value);
+    if (!Number.isFinite(v)) {
+      alert(`Nível X da linha ${i + 1} inválido.`);
+      return;
+    }
+    niveis.push(v);
+  }
+  const passo = niveis[1] - niveis[0];
+  if (!(passo > 0) || niveis.some((v, i) => i > 0 && Math.abs((v - niveis[0]) - i * passo) > Math.max(1, Math.abs(v)) * 1e-9)) {
+    alert('Os níveis X precisam ser crescentes e igualmente espaçados.');
+    return;
+  }
+  const tipo = document.getElementById('custom-tipo-regressao')?.value || 'aleatoria';
+  const matriz = gerarMatrizAlvo(niveis, tipo, r);
+  if (!matriz) {
+    alert('Não consegui gerar a matriz com esse padrão. Tente novamente.');
+    return;
+  }
+  matriz.forEach((linha, i) => linha.forEach((v, j) => document.getElementById(`cust-y-${i}-${j}`).value = fmt(v, 2)));
+  const msg = document.getElementById('custom-msg');
+  msg.className = 'feedback-reacao reacao-elogio';
+  msg.innerHTML = '✅ Matriz gerada! Você ainda pode editar os valores antes de resolver ou salvar.';
+  msg.classList.remove('hidden');
+}
+
+function classificarMatrizGerada(matriz, niveis) {
+  const T = niveis.length, r = matriz[0].length, n = T * r;
+  const valores = matriz.flat();
+  const soma = valores.reduce((a, b) => a + b, 0);
+  const C = soma * soma / n;
+  const SQTotal = valores.reduce((a, b) => a + b * b, 0) - C;
+  const totaisTrat = matriz.map(linha => linha.reduce((a, b) => a + b, 0));
+  const SQTrat = totaisTrat.reduce((a, b) => a + b * b / r, 0) - C;
+  let SQBloc = 0;
+  if (delineamentoAtual === 'DBC') {
+    const totaisBloco = Array.from({ length: r }, (_, j) => matriz.reduce((a, linha) => a + linha[j], 0));
+    SQBloc = totaisBloco.reduce((a, b) => a + b * b / T, 0) - C;
+  }
+  const SQResid = Math.max(1e-12, SQTotal - SQTrat - SQBloc);
+  const GLResid = delineamentoAtual === 'DBC' ? (T - 1) * (r - 1) : T * (r - 1);
+  const QMResid = SQResid / GLResid;
+  const pol = obterContrastesPolinomiais(T), cL = pol.linear.c, cQ = pol.quadratico.c;
+  const somaL = cL.reduce((a, c, i) => a + c * totaisTrat[i], 0);
+  const somaQ = cQ.reduce((a, c, i) => a + c * totaisTrat[i], 0);
+  const Flinear = ((somaL * somaL) / (r * pol.linear.k)) / QMResid;
+  const Fquadratica = ((somaQ * somaQ) / (r * pol.quadratico.k)) / QMResid;
+  const critico = fCrit(1, GLResid, 0.05);
+  const linearSig = Flinear >= critico;
+  const quadraticaSig = Fquadratica >= critico;
+  if (linearSig && quadraticaSig) return 'ambas';
+  if (linearSig) return 'linear';
+  if (quadraticaSig) return 'quadratica';
+  return 'nenhuma';
+}
+
+function gerarAleatoria(modoSimuladoAtivo) {
+  ocultarCronometro();
+  const controleTipo = document.getElementById('controle-tipo-regressao');
+  if (controleTipo) controleTipo.style.display = 'flex';
+  usuarioAtual.modoSimulado = Boolean(modoSimuladoAtivo);
+  usuarioAtual.modoPersonalizado = false;
+  document.getElementById('painel-personalizar').classList.add('hidden');
+  atualizarVibeUsuario();
+
+  const cen = CENARIOS[Math.floor(Math.random() * CENARIOS.length)];
+  const Tger = tratamentosGerados, rger = repeticoesGeradas;
+  const x0 = cen.niveis[0], x1 = cen.niveis[cen.niveis.length - 1];
+  const niveisGerados = Array.from({ length: Tger }, (_, i) => x0 + (x1 - x0) * i / (Tger - 1));
+  const polGer = obterContrastesPolinomiais(Tger);
+  const seletorTipo = document.getElementById('select-tipo-regressao');
+  const tipoDesejado = seletorTipo ? seletorTipo.value : 'aleatoria';
+  let matriz = null;
+  let b0 = cen.b0;
+
+  for (let tentativa = 0; tentativa < 500; tentativa++) {
+    const intensidade = tipoDesejado === 'aleatoria' ? (0.85 + Math.random() * 0.3) : (1.5 + tentativa / 100);
+    const efeitosBloco = Array.from({ length: rger }, () => (Math.random() - 0.5) * cen.erroSD);
+    const contrasteLinear = polGer.linear.c;
+    const contrasteQuadratico = polGer.quadratico.c;
+    const amplitude = intensidade * cen.erroSD;
+    const base = tipoDesejado === 'aleatoria' ? b0 * intensidade : Math.max(8, Math.abs(cen.b0)) + 3 * amplitude;
+    const candidato = niveisGerados.map((x, i) => {
+      let mediaEsperada;
+      if (tipoDesejado === 'linear') mediaEsperada = base + amplitude * contrasteLinear[i];
+      else if (tipoDesejado === 'quadratica') mediaEsperada = base + amplitude * contrasteQuadratico[i];
+      else if (tipoDesejado === 'ambas') mediaEsperada = base + amplitude * (contrasteLinear[i] + contrasteQuadratico[i]);
+      else if (tipoDesejado === 'nenhuma') mediaEsperada = Math.max(8, Math.abs(cen.b0));
+      else mediaEsperada = b0 * intensidade + cen.b1 * intensidade * x + cen.b2 * intensidade * x * x;
+      return efeitosBloco.map(eb => {
+        const ruido = (Math.random() + Math.random() + Math.random() - 1.5) * cen.erroSD;
+        const efeito = delineamentoAtual === 'DBC' ? eb : 0;
+        return Number(Math.max(0.5, mediaEsperada + efeito + ruido).toFixed(2));
+      });
+    });
+    const classe = classificarMatrizGerada(candidato, niveisGerados);
+    if (tipoDesejado === 'aleatoria' || classe === tipoDesejado) {
+      matriz = candidato;
+      break;
+    }
+  }
+
+  if (!matriz) {
+    alert('Não consegui gerar uma questão com esse resultado estatístico nesta tentativa. Clique em gerar novamente.');
+    return;
+  }
+
+  const questaoGerada = {
+    titulo: `1) ${cen.titulo} (${usuarioAtual.modoSimulado ? 'Simulado' : 'Treino'} de ${usuarioAtual.nome}).`,
+    nota: cen.nota,
+    unidadeX: cen.unidadeX,
+    unidadeY: cen.unidadeY,
+    niveis: niveisGerados,
+    blocos: Array.from({ length: rger }, (_, i) => String(i + 1)),
+    matriz: matriz
+  };
+
+  ultimaQuestaoFoiGerada = true;
+  resolverQuestao(questaoGerada);
+}
+
+function toggleResolucao() {
+  if (usuarioAtual.modoSimulado) {
+    const divs = document.querySelectorAll('.solucao-secao-revelada');
+    const algumEscondido = Array.from(divs).some(d => d.classList.contains('hidden'));
+    divs.forEach(d => {
+      if (algumEscondido) d.classList.remove('hidden');
+      else d.classList.add('hidden');
+    });
+    return;
+  }
+  const el = document.getElementById('resolucao-container');
+  el.classList.toggle('hidden');
+}
+
+function toggleSecaoSolucao(id) {
+  const el = document.getElementById(id);
+  if (el) el.classList.toggle('hidden');
+}
+
+function conferirPasso1() {
+  const d = dadosCalculadosAtual;
+  const r1 = avaliarValor(document.getElementById('sim-p1-T').value, d.T, "inteiro");
+  const r2 = avaliarValor(document.getElementById('sim-p1-r').value, d.r, "inteiro");
+  const r3 = avaliarValor(document.getElementById('sim-p1-n').value, d.n, "inteiro");
+
+  marcarInput('sim-p1-T', r1.status);
+  marcarInput('sim-p1-r', r2.status);
+  marcarInput('sim-p1-n', r3.status);
+
+  const acertos = [r1, r2, r3].filter(x => x.status !== "errado" && x.status !== "vazio").length;
+  mostrarFeedback('fb-p1', reacaoPorResultado(acertos, 3, "1º Passo"));
+}
+
+function conferirPasso2() {
+  const d = dadosCalculadosAtual;
+  const checks = [
+    { id: 'sim-p2-sqt', val: d.SQTotal, tipo: 'sq' },
+    { id: 'sim-p2-sqf', val: d.SQTrat, tipo: 'sq' },
+    ...(delineamentoAtual === 'DBC' ? [{ id: 'sim-p2-sqb', val: d.SQBloc, tipo: 'sq' }] : []),
+    { id: 'sim-p2-sqr', val: d.SQResid, tipo: 'sq' },
+    { id: 'sim-p2-qmr', val: d.QMResid, tipo: 'sq' },
+    { id: 'sim-p2-med', val: d.mediaY, tipo: 'sq' },
+    { id: 'sim-p2-cv', val: d.CV, tipo: 'pct' }
+  ];
+
+  let acertos = 0;
+  checks.forEach(c => {
+    const campo = document.getElementById(c.id);
+    if (!campo) return;
+    const res = avaliarValor(campo.value, c.val, c.tipo);
+    marcarInput(c.id, res.status);
+    if (res.status === "exato" || res.status === "aceitavel") acertos++;
+  });
+
+  mostrarFeedback('fb-p2', reacaoPorResultado(acertos, checks.filter(c => document.getElementById(c.id)).length, "2º Passo (Somas de Quadrados & CV)"));
+}
+
+function conferirPasso3() {
+  const d = dadosCalculadosAtual;
+  const checks = [
+    { id: 'sim-p3-sql', val: d.SQRL, tipo: 'sq' },
+    { id: 'sim-p3-sqq', val: d.SQRQ, tipo: 'sq' },
+    { id: 'sim-p3-sqfa', val: d.SQFA, tipo: 'sq' }
+  ];
+
+  let acertos = 0;
+  checks.forEach(c => {
+    const campo = document.getElementById(c.id);
+    if (!campo) return;
+    const res = avaliarValor(campo.value, c.val, c.tipo);
+    marcarInput(c.id, res.status);
+    if (res.status === "exato" || res.status === "aceitavel") acertos++;
+  });
+
+  mostrarFeedback('fb-p3', reacaoPorResultado(acertos, checks.length, "3º Passo (Polinômios Ortogonais)"));
+}
+
+function conferirPasso4() {
+  const d = dadosCalculadosAtual;
+  const checks = [
+    ...(delineamentoAtual === 'DBC' ? [{ id: 'sim-p4-gl-b', val: d.GLBloc, tipo: 'inteiro' }, { id: 'sim-p4-sq-b', val: d.SQBloc, tipo: 'sq' }] : []),
+    { id: 'sim-p4-gl-f', val: d.GLTrat, tipo: 'inteiro' },
+    { id: 'sim-p4-sq-f', val: d.SQTrat, tipo: 'sq' },
+    { id: 'sim-p4-sq-l', val: d.SQRL, tipo: 'sq' },
+    { id: 'sim-p4-qm-l', val: d.SQRL, tipo: 'sq' },
+    { id: 'sim-p4-f-l', val: d.F_RL, tipo: 'sq' },
+    { id: 'sim-p4-sq-q', val: d.SQRQ, tipo: 'sq' },
+    { id: 'sim-p4-qm-q', val: d.SQRQ, tipo: 'sq' },
+    { id: 'sim-p4-f-q', val: d.F_RQ, tipo: 'sq' },
+    { id: 'sim-p4-gl-fa', val: d.GLFA, tipo: 'inteiro' },
+    { id: 'sim-p4-sq-fa', val: d.SQFA, tipo: 'sq' },
+    { id: 'sim-p4-qm-fa', val: d.QMFA, tipo: 'sq' },
+    { id: 'sim-p4-f-fa', val: d.F_FA, tipo: 'sq' },
+    { id: 'sim-p4-gl-r', val: d.GLResid, tipo: 'inteiro' },
+    { id: 'sim-p4-sq-r', val: d.SQResid, tipo: 'sq' },
+    { id: 'sim-p4-qm-r', val: d.QMResid, tipo: 'sq' },
+    { id: 'sim-p4-gl-tot', val: d.GLTotal, tipo: 'inteiro' },
+    { id: 'sim-p4-sq-tot', val: d.SQTotal, tipo: 'sq' }
+  ];
+
+  let acertos = 0;
+  checks.forEach(c => {
+    const campo = document.getElementById(c.id);
+    if (!campo) return;
+    const res = avaliarValor(campo.value, c.val, c.tipo);
+    marcarInput(c.id, res.status);
+    if (res.status === "exato" || res.status === "aceitavel") acertos++;
+  });
+
+  mostrarFeedback('fb-p4', reacaoPorResultado(acertos, checks.length, "4º Passo (Tabela da ANAVA)"));
+}
+
+function conferirPasso5() {
+  const d = dadosCalculadosAtual;
+  const checks = [
+    { id: 'sim-p5-b1', val: d.B1, tipo: 'coef' },
+    { id: 'sim-p5-b2', val: d.B2, tipo: 'coef' },
+    { id: 'sim-p5-b0f', val: d.b0_final, tipo: 'coef' },
+    { id: 'sim-p5-b1f', val: d.b1_final, tipo: 'coef' },
+    { id: 'sim-p5-b2f', val: d.b2_final, tipo: 'coef' }
+  ];
+
+  let acertos = 0;
+  checks.forEach(c => {
+    const campo = document.getElementById(c.id);
+    if (!campo) return;
+    const res = avaliarValor(campo.value, c.val, c.tipo);
+    marcarInput(c.id, res.status);
+    if (res.status === "exato" || res.status === "aceitavel") acertos++;
+  });
+
+  mostrarFeedback('fb-p5', reacaoPorResultado(acertos, checks.length, "5º Passo (Equação de Regressão)"));
+}
+
+function conferirPasso6() {
+  const d = dadosCalculadosAtual;
+  let acertos = 0;
+  let total = d.q.niveis.length + 1;
+
+  d.q.niveis.forEach((_, i) => {
+    const res = avaliarValor(document.getElementById(`sim-p6-est-${i}`).value, d.mediasEst[i], 'sq');
+    marcarInput(`sim-p6-est-${i}`, res.status);
+    if (res.status === "exato" || res.status === "aceitavel") acertos++;
+  });
+
+  const resR2 = avaliarValor(document.getElementById('sim-p6-r2').value, d.R2, 'pct');
+  marcarInput('sim-p6-r2', resR2.status);
+  if (resR2.status === "exato" || resR2.status === "aceitavel") acertos++;
+
+  mostrarFeedback('fb-p6', reacaoPorResultado(acertos, total, "6º Passo (Estimados & R²)"));
+}
+
+function marcarInput(id, status) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.classList.remove('ok', 'err');
+  if (status === "exato" || status === "aceitavel") el.classList.add('ok');
+  else el.classList.add('err');
+}
+
+function mostrarFeedback(id, obj) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.className = `feedback-reacao ${obj.classe}`;
+  el.innerHTML = obj.texto;
+  el.classList.remove('hidden');
+}
+
+function resolverQuestao(q) {
+  if (!preservarCronometroAoResolver) {
+    if (usuarioAtual.modoSimulado || usuarioAtual.modoPersonalizado) iniciarCronometro(true);
+    else ocultarCronometro();
+  }
+  if (!q || !Array.isArray(q.niveis) || q.niveis.length < 4 || q.niveis.length > 12 ||
+      !Array.isArray(q.blocos) || q.blocos.length < 2 || q.blocos.length > 12 ||
+      !Array.isArray(q.matriz) || q.matriz.length !== q.niveis.length ||
+      q.matriz.some(linha => !Array.isArray(linha) || linha.length !== q.blocos.length)) {
+    alert('Use de 4 a 12 tratamentos e de 2 a 12 blocos/repetições, em DBC ou DIC.');
+    return;
+  }
+  questaoAtual = q;
+  const x = q.niveis.map(Number);
+  if (x.some(v => !Number.isFinite(v)) || x.some((v, i) => i > 0 && !(v > x[i - 1]))) {
+    alert('Os níveis de X precisam ser números válidos, distintos e crescentes.');
+    return;
+  }
+  const passo = x[1] - x[0];
+  const igualmenteEspacados = x.every((v, i) => Math.abs((v - x[0]) - i * passo) <= Math.max(1, Math.abs(v)) * 1e-9);
+  if (!igualmenteEspacados) {
+    alert('Os níveis de X precisam ser igualmente espaçados para aplicar os contrastes polinomiais ortogonais.');
+    return;
+  }
+  if (q.matriz.flat().some(v => !Number.isFinite(Number(v)))) {
+    alert('A matriz contém valores que não são números válidos.');
+    return;
+  }
+  q.niveis = x;
+  q.matriz = q.matriz.map(linha => linha.map(Number));
+  const comms = getComentariosPassos();
+  const sim = usuarioAtual.modoSimulado;
+  const T = q.niveis.length;
+  const r = q.blocos.length;
+  const n = T * r;
+
+  const totaisTrat = q.matriz.map(linha => linha.reduce((a, b) => a + b, 0));
+  const totaisBloco = q.blocos.map((_, j) => q.matriz.reduce((acc, linha) => acc + linha[j], 0));
+  const somaGeral = totaisTrat.reduce((a, b) => a + b, 0);
+
+  let htmlEnunciado = `
+    <h2>${q.titulo}</h2>
+    <table>
+      <thead>
+        <tr>
+          <th rowspan="2">Tratamentos</th>
+          <th colspan="${r}">${delineamentoAtual === "DBC" ? "Blocos" : "Repetições"}</th>
+          <th rowspan="2">Totais de tratamentos</th>
+        </tr>
+        <tr>
+          ${q.blocos.map(b => `<th>${delineamentoAtual === "DBC" ? "Bloco" : "Rep."} ${b}</th>`).join('')}
+        </tr>
+      </thead>
+      <tbody>
+        ${q.niveis.map((niv, i) => `
+          <tr>
+            <td><strong>${niv}${i === 0 ? '⁺' : ''}</strong></td>
+            ${q.matriz[i].map(val => `<td>${fmt(val, 2)}</td>`).join('')}
+            <td class="total-col">${fmt(totaisTrat[i], 2)}</td>
+          </tr>
+        `).join('')}
+        <tr class="total-row">
+          <td>Totais de ${delineamentoAtual === "DBC" ? "blocos" : "repetições"}</td>
+          ${totaisBloco.map(tb => `<td>${fmt(tb, 2)}</td>`).join('')}
+          <td>${fmt(somaGeral, 2)}</td>
+        </tr>
+      </tbody>
+    </table>
+    <small><em>${q.nota}</em></small>
+  `;
+  document.getElementById('enunciado-container').innerHTML = htmlEnunciado;
+
+  const C = (somaGeral ** 2) / n;
+  const somaY2 = q.matriz.flat().reduce((acc, y) => acc + y * y, 0);
+  const SQTotal = somaY2 - C;
+
+  const somaT2 = totaisTrat.reduce((acc, t) => acc + t * t, 0);
+  const somaT2_sobre_r = somaT2 / r;
+  const SQTrat = somaT2_sobre_r - C;
+
+  const somaB2 = totaisBloco.reduce((acc, b) => acc + b * b, 0);
+  const somaB2_sobre_T = somaB2 / T;
+  const SQBloc = delineamentoAtual === "DBC" ? somaB2_sobre_T - C : 0;
+
+  const SQResid = SQTotal - SQBloc - SQTrat;
+
+  const GLBloc = delineamentoAtual === "DBC" ? r - 1 : 0;
+  const GLTrat = T - 1;
+  const GLResid = delineamentoAtual === "DBC" ? (T - 1) * (r - 1) : T * (r - 1);
+  const GLTotal = n - 1;
+
+  const QMResid = SQResid / GLResid;
+  const mediaY = somaGeral / n;
+  const CV = (Math.sqrt(QMResid) / mediaY) * 100;
+
+  const polinomios = obterContrastesPolinomiais(T);
+  const cL = polinomios.linear.c;
+  const kL = polinomios.linear.k;
+  const soma_cL_T = cL.reduce((acc, c, i) => acc + c * totaisTrat[i], 0);
+  const SQRL = (soma_cL_T ** 2) / (r * kL);
+
+  const cQ = polinomios.quadratico.c;
+  const kQ = polinomios.quadratico.k;
+  const soma_cQ_T = cQ.reduce((acc, c, i) => acc + c * totaisTrat[i], 0);
+  const SQRQ = (soma_cQ_T ** 2) / (r * kQ);
+
+  const F_RL = SQRL / QMResid;
+  const F_RQ = SQRQ / QMResid;
+
+  const fTab1 = { f5: fCrit(1, GLResid, 0.05), f1: fCrit(1, GLResid, 0.01) };
+  const fTab2 = { f5: fCrit(2, GLResid, 0.05), f1: fCrit(2, GLResid, 0.01) };
+
+  function statusSig(Fval, tab) {
+    if (Fval >= tab.f1) return `<span class="sig-badge sig-yes">** (p &lt; 0,01)</span>`;
+    if (Fval >= tab.f5) return `<span class="sig-badge sig-yes">* (p &lt; 0,05)</span>`;
+    return `<span class="sig-badge sig-no">ns</span>`;
+  }
+
+  const B1 = soma_cL_T / (r * kL);
+  const B2 = soma_cQ_T / (r * kQ);
+
+  const mediaX = q.niveis.reduce((a, b) => a + b, 0) / T;
+  const qStep = q.niveis[1] - q.niveis[0];
+
+  const a_cod = 1 / qStep;
+  const b_cod = -mediaX / qStep;
+  const const_P2 = (T * T - 1) / 12;
+
+  const usaQuadratica = F_RQ >= fTab1.f5;
+  const usaLinear = usaQuadratica || F_RL >= fTab1.f5;
+  const grauModelo = usaQuadratica ? 2 : (usaLinear ? 1 : 0);
+
+  const SQFA = grauModelo === 2 ? (SQTrat - SQRL - SQRQ)
+               : grauModelo === 1 ? (SQTrat - SQRL)
+               : SQTrat;
+  const GLFA = GLTrat - grauModelo;
+  const QMFA = SQFA / GLFA;
+  const F_FA = QMFA / QMResid;
+  const fTabFA = { f5: fCrit(GLFA, GLResid, 0.05), f1: fCrit(GLFA, GLResid, 0.01) };
+  const faltaAjusteSignificativa = F_FA >= fTabFA.f5;
+  const modeloAdequado = grauModelo > 0 && !faltaAjusteSignificativa;
+
+  const termo_const_x_cod = grauModelo === 2 ? mediaY - B2 * const_P2 : mediaY;
+  const B1Modelo = usaLinear ? B1 : 0;
+  const B2Modelo = usaQuadratica ? B2 : 0;
+
+  const lin_X = B1Modelo * a_cod;
+  const lin_C = B1Modelo * b_cod;
+  const quad_X2 = B2Modelo * (a_cod ** 2);
+  const quad_X = B2Modelo * (2 * a_cod * b_cod);
+  const quad_C = B2Modelo * (b_cod ** 2);
+
+  const b0_final = termo_const_x_cod + lin_C + quad_C;
+  const b1_final = lin_X + quad_X;
+  const b2_final = quad_X2;
+
+  const mediasObs = totaisTrat.map(t => t / r);
+  const mediasEst = q.niveis.map(X => b0_final + b1_final * X + b2_final * X * X);
+
+  const SQModelo = grauModelo === 2 ? (SQRL + SQRQ) : (grauModelo === 1 ? SQRL : 0);
+  const R2 = SQTrat > 0 ? (SQModelo / SQTrat) * 100 : 0;
+
+  dadosCalculadosAtual = {
+    q, T, r, n, totaisTrat, totaisBloco, somaGeral,
+    C, somaY2, SQTotal, SQTrat, SQBloc, SQResid,
+    GLBloc, GLTrat, GLResid, GLTotal, GLFA,
+    QMResid, mediaY, CV, soma_cL_T, SQRL, soma_cQ_T, SQRQ, SQFA, QMFA,
+    F_RL, F_RQ, F_FA, B1, B2, mediaX, qStep, a_cod, b_cod, const_P2,
+    termo_const_x_cod, lin_X, lin_C, quad_X2, quad_X, quad_C,
+    b0_final, b1_final, b2_final, mediasObs, mediasEst, usaQuadratica, usaLinear, grauModelo, R2,
+    faltaAjusteSignificativa, modeloAdequado, fTabFA
+  };
+
+  const sol1 = `
+    <div class="math-block">
+      <strong>T</strong> = ${T} tratamentos &nbsp;&nbsp;|&nbsp;&nbsp;
+      <strong>r</strong> = ${r} ${delineamentoAtual === "DBC" ? "blocos" : "repetições"} &nbsp;&nbsp;|&nbsp;&nbsp;
+      <strong>n</strong> = T × r = ${T} × ${r} = <span class="result-highlight">${n} parcelas</span>
+    </div>
+  `;
+
+  const sol2 = `
+    <div class="math-block">
+      <strong>SQ<sub>Total</sub></strong> = ∑y² − <span class="frac"><span>(∑y)²</span><span>n</span></span><br>
+      SQ<sub>Total</sub> = ${fmt(q.matriz[0][0], 2)}² + ${fmt(q.matriz[0][1], 2)}² + ... + ${fmt(q.matriz[T-1][r-1], 2)}² − <span class="frac"><span>(${fmt(somaGeral, 2)})²</span><span>${n}</span></span><br>
+      SQ<sub>Total</sub> = ${fmt(somaY2, 3)} − ${fmt(C, 3)} = <span class="result-highlight">${fmt(SQTotal, 3)}</span>
+    </div>
+    <div class="math-block" style="margin-top:14px;">
+      <strong>SQ<sub>Trat (F)</sub></strong> = <span class="frac"><span>∑t²</span><span>r</span></span> − <span class="frac"><span>(∑y)²</span><span>n</span></span><br>
+      SQ<sub>Trat (F)</sub> = <span class="frac"><span>${totaisTrat.map(t => fmt(t, 2) + '²').join(' + ')}</span><span>${r}</span></span> − <span class="frac"><span>(${fmt(somaGeral, 2)})²</span><span>${n}</span></span><br>
+      SQ<sub>Trat (F)</sub> = ${fmt(somaT2_sobre_r, 3)} − ${fmt(C, 3)} = <span class="result-highlight">${fmt(SQTrat, 3)}</span>
+    </div>
+    ${delineamentoAtual === "DBC" ? `<div class="math-block" style="margin-top:14px;">
+      <strong>SQ<sub>Blocos</sub></strong> = (∑B² ÷ T) − C<br>
+      SQ<sub>Blocos</sub> = ${fmt(somaB2_sobre_T, 3)} − ${fmt(C, 3)} = <span class="result-highlight">${fmt(SQBloc, 3)}</span>
+    </div>` : `<div class="math-block" style="margin-top:14px;">
+      <strong>DIC:</strong> não há fonte de variação de blocos. Portanto, SQ<sub>Blocos</sub> = 0 e GL<sub>Blocos</sub> = 0.
+    </div>`}
+    <div class="math-block" style="margin-top:14px;">
+      <strong>SQ<sub>Resíduo</sub></strong> = SQ<sub>Total</sub> − SQ<sub>Tratamentos</sub>${delineamentoAtual === "DBC" ? " − SQ<sub>Blocos</sub>" : ""}<br>
+      SQ<sub>Resíduo</sub> = ${fmt(SQTotal, 3)} − ${fmt(SQTrat, 3)}${delineamentoAtual === "DBC" ? ` − ${fmt(SQBloc, 3)}` : ""} = <span class="result-highlight">${fmt(SQResid, 3)}</span>
+    </div>
+    <div class="math-block" style="margin-top:14px;">
+      <strong>Média Geral (Ȳ)</strong> = <span class="frac"><span>${fmt(somaGeral, 2)}</span><span>${n}</span></span> = <span class="result-highlight">${fmt(mediaY, 3)}</span> &nbsp;&nbsp;|&nbsp;&nbsp;
+      <strong>QM<sub>Resíduo</sub></strong> = <span class="frac"><span>${fmt(SQResid, 3)}</span><span>${GLResid}</span></span> = <span class="result-highlight">${fmt(QMResid, 3)}</span><br>
+      <strong>CV (%)</strong> = <span class="frac"><span>√QM<sub>Resid</sub></span><span>Ȳ</span></span> × 100 = <span class="frac"><span>√${fmt(QMResid, 3)}</span><span>${fmt(mediaY, 3)}</span></span> × 100 = <span class="result-highlight">${fmt(CV, 1)}%</span>
+      → <em>${CV <= 20 ? 'O experimento apresenta boa precisão experimental.' : 'CV meio alto, mas seguimos firmes.'}</em>
+    </div>
+  `;
+
+  const sol3 = `
+    <div class="math-block">
+      <strong>SQ<sub>RL (Linear)</sub></strong> = <span class="frac"><span>(∑c<sub>i</sub>T<sub>i</sub>)²</span><span>r · k</span></span><br>
+      SQ<sub>RL</sub> = <span class="frac"><span>[${cL.map((c, i) => `(${c} × ${fmt(totaisTrat[i], 2)})`).join(' + ')}]²</span><span>${r} × ${kL}</span></span> = <span class="frac"><span>(${fmt(soma_cL_T, 2)})²</span><span>${r * kL}</span></span> = <span class="result-highlight">${fmt(SQRL, 3)}</span>
+    </div>
+    <div class="math-block" style="margin-top:14px;">
+      <strong>SQ<sub>RQ (Quadrática)</sub></strong> = <span class="frac"><span>(∑c<sub>i</sub>T<sub>i</sub>)²</span><span>r · k</span></span><br>
+      SQ<sub>RQ</sub> = <span class="frac"><span>[${cQ.map((c, i) => `(${c} × ${fmt(totaisTrat[i], 2)})`).join(' + ')}]²</span><span>${r} × ${kQ}</span></span> = <span class="frac"><span>(${fmt(soma_cQ_T, 2)})²</span><span>${r * kQ}</span></span> = <span class="result-highlight">${fmt(SQRQ, 3)}</span>
+    </div>
+    <div class="math-block" style="margin-top:14px;">
+      <strong>SQ<sub>FA (Falta de Ajuste / Desvio)</sub></strong> = SQ<sub>Trat</sub> − SQ<sub>RL</sub> − SQ<sub>RQ</sub><br>
+      SQ<sub>FA</sub> = ${fmt(SQTrat, 3)} − ${fmt(SQRL, 3)} − ${fmt(SQRQ, 3)} = <span class="result-highlight">${fmt(SQFA, 3)}</span>
+    </div>
+  `;
+
+  const sol4 = `
+    <table>
+      <thead>
+        <tr>
+          <th>FV</th>
+          <th>GL</th>
+          <th>SQ</th>
+          <th>QM</th>
+          <th>F<sub>calc</sub></th>
+          <th>Significância</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${delineamentoAtual === "DBC" ? `<tr><td>Blocos</td><td>${GLBloc}</td><td>${fmt(SQBloc, 3)}</td><td>—</td><td>—</td><td>—</td></tr>` : ""}
+        <tr>
+          <td>Tratamentos (F)</td>
+          <td>${GLTrat}</td>
+          <td>${fmt(SQTrat, 3)}</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td>&nbsp;&nbsp;Regressão Linear (L)</td>
+          <td>1</td>
+          <td>${fmt(SQRL, 3)}</td>
+          <td>${fmt(SQRL, 3)}</td>
+          <td><strong>${fmt(F_RL, 3)}</strong></td>
+          <td>${statusSig(F_RL, fTab1)}</td>
+        </tr>
+        <tr>
+          <td>&nbsp;&nbsp;Regressão Quadrática (Q)</td>
+          <td>1</td>
+          <td>${fmt(SQRQ, 3)}</td>
+          <td>${fmt(SQRQ, 3)}</td>
+          <td><strong>${fmt(F_RQ, 3)}</strong></td>
+          <td>${statusSig(F_RQ, fTab1)}</td>
+        </tr>
+        <tr>
+          <td>&nbsp;&nbsp;Falta de Ajuste (Desvio)</td>
+          <td>${GLFA}</td>
+          <td>${fmt(SQFA, 3)}</td>
+          <td>${fmt(QMFA, 3)}</td>
+          <td><strong>${fmt(F_FA, 3)}</strong></td>
+          <td>${statusSig(F_FA, fTabFA)}</td>
+        </tr>
+        <tr class="total-row">
+          <td>Resíduo</td>
+          <td>${GLResid}</td>
+          <td>${fmt(SQResid, 3)}</td>
+          <td>${fmt(QMResid, 3)}</td>
+          <td>—</td>
+          <td>—</td>
+        </tr>
+        <tr class="total-row">
+          <td>Total</td>
+          <td>${GLTotal}</td>
+          <td>${fmt(SQTotal, 3)}</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="math-block">
+      <strong>Valores de F<sub>tab</sub> (GL<sub>res</sub> = ${GLResid}):</strong>
+      GL<sub>num</sub> = 1 → 5%: <strong>${fmt(fTab1.f5, 2)}</strong> | 1%: <strong>${fmt(fTab1.f1, 2)}</strong> &nbsp;&nbsp;||&nbsp;&nbsp;
+      GL<sub>num</sub> = 2 → 5%: <strong>${fmt(fTab2.f5, 2)}</strong> | 1%: <strong>${fmt(fTab2.f1, 2)}</strong><br>
+      Falta de ajuste (GL<sub>num</sub> = ${GLFA}) → 5%: <strong>${fmt(fTabFA.f5, 2)}</strong> | 1%: <strong>${fmt(fTabFA.f1, 2)}</strong>
+    </div>
+    <div class="math-block" style="margin-top:12px;border-left-color:#862e9c;">
+      <strong>Como ler os asteriscos e 5% vs. 1%:</strong><br>
+      • <strong>5% (α = 0,05) vs. 1% (α = 0,01):</strong> 5% é o padrão mais usado nas provas e experimentos (aceita até 5% de chance de falso positivo). Já 1% é mais exigente: exige um F<sub>calc</sub> maior para afirmar efeito, deixando só 1% de chance de falso positivo (útil quando o enunciado pede explicitamente 1% ou quando o erro custa mais caro).<br>
+      • <strong>Asteriscos:</strong> <code>ns</code> = abaixo de F<sub>tab(5%)</sub> (não significativo); <code>*</code> = entre F<sub>tab(5%)</sub> e F<sub>tab(1%)</sub> (significativo a 5%, p &lt; 0,05); <code>**</code> = maior ou igual a F<sub>tab(1%)</sub> (significativo a 1%, p &lt; 0,01 — e também a 5%).
+    </div>
+  `;
+
+  const sol5 = `
+    <div class="grid-2col">
+      <div class="math-block">
+        <strong>Componentes polinomiais:</strong><br>
+        • B₁ (linear) = ${fmt(B1, 4)}<br>
+        • B₂ (quadrático) = ${fmt(B2, 4)}<br>
+        • Grau selecionado = <strong>${grauModelo}</strong><br>
+        • X̄ = ${fmt(mediaX, 4)}; intervalo entre níveis (q) = ${fmt(qStep, 4)}<br>
+        • x = (X − X̄) / q
+      </div>
+      <div class="math-block">
+        <strong>Seleção automática do modelo (critério padrão α = 5%):</strong><br>
+        • Linear: F = ${fmt(F_RL, 3)} (${F_RL >= fTab1.f5 ? "significativa" : "não significativa"})<br>
+        • Quadrática: F = ${fmt(F_RQ, 3)} (${F_RQ >= fTab1.f5 ? "significativa" : "não significativa"})<br>
+        • Modelo selecionado: <strong>${grauModelo === 2 ? "quadrático" : grauModelo === 1 ? "linear" : "sem regressão significativa"}</strong>.<br>
+        • Falta de ajuste: F = ${fmt(F_FA, 3)} (${faltaAjusteSignificativa ? "significativa (há desvio residual)" : "não significativa: ajuste aceitável"}).<br>
+        • Quando o quadrático é significativo, o termo linear é mantido por hierarquia. <em>(Se a questão pedir rigor de 1%, só entra efeito que passar de F<sub>tab(1%)</sub>, marcando **).</em>
+      </div>
+    </div>
+    <div class="math-block" style="margin-top:15px;">
+      <strong>Equação final no X original:</strong><br>
+      <span class="result-highlight" style="font-size:1.1rem;">${grauModelo === 0 ? `ŷ = ${fmt(mediaY, 4)}` : `ŷ = ${fmt(b0_final, 4)} ${fmtSign(b1_final, 5)}X${grauModelo === 2 ? ` ${fmtSign(b2_final, 8)}X²` : ""}`}</span><br><br>
+      <em>Os coeficientes foram calculados sem arredondamento intermediário; o arredondamento ocorre apenas na apresentação.</em>
+    </div>
+    <div class="math-block" style="margin-top:12px;border-left-color:${faltaAjusteSignificativa ? '#e67700' : '#2b8a3e'};">
+      <strong>Interpretação do ajuste:</strong> ${grauModelo === 0
+        ? 'Nenhum dos termos linear ou quadrático foi significativo a 5%. Não se seleciona uma regressão polinomial; a média geral é apresentada apenas como referência.'
+        : faltaAjusteSignificativa
+          ? 'A falta de ajuste foi significativa a 5%, indicando desvio significativo além do polinômio de 2º grau (na prática, pode exigir modelo de maior grau ou não linear), mas a curva do modelo polinomial selecionado é plotada ao lado para visualização.'
+          : 'A falta de ajuste não foi significativa a 5%. O modelo selecionado apresenta ajuste estatisticamente aceitável aos dados.'}
+    </div>
+  `;
+
+  const sol6 = `
+    <div class="grid-2col">
+      <div>
+        <table>
+          <thead>
+            <tr>
+              <th>Nível (X)</th>
+              <th>Observado (Ȳ<sub>i</sub>)</th>
+              <th>Estimado (ŷ<sub>i</sub>)</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${q.niveis.map((niv, i) => `
+              <tr>
+                <td><strong>${niv}</strong></td>
+                <td>${fmt(totaisTrat[i], 2)} ÷ ${r} = <strong>${fmt(mediasObs[i], 2)}</strong></td>
+                <td><strong>${fmt(mediasEst[i], 2)}</strong></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+        <div class="math-block" style="margin-top:15px;">
+          <strong>Coeficiente de Determinação (R²):</strong><br>
+          R² = <span class="frac"><span>SQ do modelo selecionado</span><span>SQ<sub>Tratamentos</sub></span></span> × 100<br><br>
+          R² = <span class="frac"><span>${grauModelo === 2 ? `${fmt(SQRL, 3)} + ${fmt(SQRQ, 3)}` : (grauModelo === 1 ? fmt(SQRL, 3) : fmt(0, 3))}</span><span>${fmt(SQTrat, 3)}</span></span> × 100 = <span class="result-highlight">${fmt(R2, 2)}%</span><br><br>
+          <em>Interpretação:</em> <strong>${fmt(R2, 2)}%</strong> da SQ de tratamentos é explicada pelo modelo selecionado.
+        </div>
+      </div>
+      <div>
+        <canvas id="graficoRegressao" width="420" height="290"></canvas>
+        <div id="legenda-grafico" style="font-size:0.82rem;color:#495057;margin-top:6px;"></div>
+      </div>
+    </div>
+  `;
+
+  function montarBlocoPasso(num, titulo, memeNote, antaHtml, solHtml, simHtml, onConferir) {
+    if (!sim) {
+      return `
+        <div class="step-section">
+          <div class="step-title">
+            <span>${titulo}</span>
+            <span class="meme-note">${memeNote}</span>
+          </div>
+          ${antaHtml}
+          ${solHtml}
+        </div>
+      `;
+    }
+
+    const solId = `rev-p${num}`;
+    const fbId = `fb-p${num}`;
+    return `
+      <div class="step-section">
+        <div class="step-title">
+          <span>${titulo}</span>
+          <span class="meme-note">${memeNote}</span>
+        </div>
+        <div class="simulado-painel">
+          ${simHtml}
+          <div class="sim-actions">
+            <button class="btn-conferir" onclick="${onConferir}">✅ Conferir Seção</button>
+            <button class="btn-ver-secao" onclick="toggleSecaoSolucao('${solId}')">🔍 Ver Resolução Desta Seção</button>
+          </div>
+          <div id="${fbId}" class="feedback-reacao hidden"></div>
+          <div id="${solId}" class="solucao-secao-revelada hidden">
+            ${solHtml}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  const sim1 = `
+    <div class="inputs-grid">
+      <div class="input-item"><label>T (nº de tratamentos)</label><input id="sim-p1-T" placeholder="Ex: 5"></div>
+      <div class="input-item"><label>r (nº de ${delineamentoAtual === "DBC" ? "blocos" : "repetições"})</label><input id="sim-p1-r" placeholder="Ex: 4"></div>
+      <div class="input-item"><label>n (total de parcelas)</label><input id="sim-p1-n" placeholder="Ex: 20"></div>
+    </div>
+  `;
+
+  const sim2 = `
+    <div class="inputs-grid">
+      <div class="input-item"><label>SQ_Total</label><input id="sim-p2-sqt" placeholder="0,000"></div>
+      <div class="input-item"><label>SQ_Trat (F)</label><input id="sim-p2-sqf" placeholder="0,000"></div>
+      ${delineamentoAtual === "DBC" ? `<div class="input-item"><label>SQ_Blocos</label><input id="sim-p2-sqb" placeholder="0,000"></div>` : `<div class="input-item"><label>SQ_Blocos</label><input value="Não se aplica ao DIC" disabled></div>`}
+      <div class="input-item"><label>SQ_Resid</label><input id="sim-p2-sqr" placeholder="0,000"></div>
+      <div class="input-item"><label>QM_Resid</label><input id="sim-p2-qmr" placeholder="0,000"></div>
+      <div class="input-item"><label>Média Geral (Ȳ)</label><input id="sim-p2-med" placeholder="0,000"></div>
+      <div class="input-item"><label>CV (%)</label><input id="sim-p2-cv" placeholder="0,0"></div>
+    </div>
+  `;
+
+  const sim3 = `
+    <div class="inputs-grid">
+      <div class="input-item"><label>SQ_RL (Linear)</label><input id="sim-p3-sql" placeholder="0,000"></div>
+      <div class="input-item"><label>SQ_RQ (Quadrática)</label><input id="sim-p3-sqq" placeholder="0,000"></div>
+      <div class="input-item"><label>SQ_FA (Falta de Ajuste)</label><input id="sim-p3-sqfa" placeholder="0,000"></div>
+    </div>
+  `;
+
+  const sim4 = `
+    <p style="margin:0 0 8px;font-weight:700;">Preencha a Tabela da ANAVA de Regressão (GL<sub>res</sub> = ${GLResid} → F<sub>tab</sub> GL=1: ${fmt(fTab1.f5, 2)} / ${fmt(fTab1.f1, 2)}; GL=2: ${fmt(fTab2.f5, 2)} / ${fmt(fTab2.f1, 2)}):</p>
+    <table>
+      <thead>
+        <tr>
+          <th>FV</th>
+          <th>GL</th>
+          <th>SQ</th>
+          <th>QM</th>
+          <th>F<sub>calc</sub></th>
+        </tr>
+      </thead>
+      <tbody>
+        ${delineamentoAtual === "DBC" ? `<tr><td>Blocos</td><td><input id="sim-p4-gl-b" class="anava-input"></td><td><input id="sim-p4-sq-b" class="anava-input"></td><td>—</td><td>—</td></tr>` : ""}
+        <tr>
+          <td>Tratamentos (F)</td>
+          <td><input id="sim-p4-gl-f" class="anava-input"></td>
+          <td><input id="sim-p4-sq-f" class="anava-input"></td>
+          <td>—</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td>&nbsp;&nbsp;Regressão Linear (L)</td>
+          <td>1</td>
+          <td><input id="sim-p4-sq-l" class="anava-input"></td>
+          <td><input id="sim-p4-qm-l" class="anava-input"></td>
+          <td><input id="sim-p4-f-l" class="anava-input"></td>
+        </tr>
+        <tr>
+          <td>&nbsp;&nbsp;Regressão Quadrática (Q)</td>
+          <td>1</td>
+          <td><input id="sim-p4-sq-q" class="anava-input"></td>
+          <td><input id="sim-p4-qm-q" class="anava-input"></td>
+          <td><input id="sim-p4-f-q" class="anava-input"></td>
+        </tr>
+        <tr>
+          <td>&nbsp;&nbsp;Falta de Ajuste</td>
+          <td><input id="sim-p4-gl-fa" class="anava-input"></td>
+          <td><input id="sim-p4-sq-fa" class="anava-input"></td>
+          <td><input id="sim-p4-qm-fa" class="anava-input"></td>
+          <td><input id="sim-p4-f-fa" class="anava-input"></td>
+        </tr>
+        <tr class="total-row">
+          <td>Resíduo</td>
+          <td><input id="sim-p4-gl-r" class="anava-input"></td>
+          <td><input id="sim-p4-sq-r" class="anava-input"></td>
+          <td><input id="sim-p4-qm-r" class="anava-input"></td>
+          <td>—</td>
+        </tr>
+        <tr class="total-row">
+          <td>Total</td>
+          <td><input id="sim-p4-gl-tot" class="anava-input"></td>
+          <td><input id="sim-p4-sq-tot" class="anava-input"></td>
+          <td>—</td>
+          <td>—</td>
+        </tr>
+      </tbody>
+    </table>
+  `;
+
+  const sim5 = `
+    <div class="inputs-grid">
+      <div class="input-item"><label>B₁ (Linear codificado)</label><input id="sim-p5-b1" placeholder="0,000"></div>
+      <div class="input-item"><label>B₂ (Quadrático codificado)</label><input id="sim-p5-b2" placeholder="0,000"></div>
+      <div class="input-item"><label>b₀ (termo livre em X)</label><input id="sim-p5-b0f" placeholder="0,000"></div>
+      <div class="input-item"><label>b₁ (coef. de X)</label><input id="sim-p5-b1f" placeholder="0,0000"></div>
+      <div class="input-item"><label>b₂ (coef. de X²)</label><input id="sim-p5-b2f" placeholder="-0,0000000"></div>
+    </div>
+  `;
+
+  const sim6 = `
+    <div class="inputs-grid">
+      ${q.niveis.map((niv, i) => `
+        <div class="input-item"><label>ŷ Estimado (X = ${niv})</label><input id="sim-p6-est-${i}" placeholder="0,00"></div>
+      `).join('')}
+      <div class="input-item"><label>R² (%)</label><input id="sim-p6-r2" placeholder="0,00"></div>
+    </div>
+  `;
+
+  const htmlResolucao = `
+    ${montarBlocoPasso(1, `1º Passo: Identificação do Delineamento (${delineamentoAtual})`, comms.p1, caixaAnta(comms.antaIntro, [
+      `<code>T = ${T}</code>: quantas doses/níveis diferentes tem na tabela (${q.niveis.join(', ')}).`,
+      `<code>r = ${r}</code>: número de ${delineamentoAtual === "DBC" ? "blocos" : "repetições"} por tratamento.`,
+      `<code>n = T × r = ${n}</code>: total de parcelas com número dentro da tabela.`
+    ]), sol1, sim1, "conferirPasso1()")}
+
+    ${montarBlocoPasso(2, "2º Passo: Somas de Quadrados (ANAVA Preliminar)", comms.p2, caixaAnta(comms.antaIntro, [
+      `<code>∑</code>: soma tudo que vem depois.`,
+      `<code>∑y²</code>: eleva cada número da tabela ao quadrado e soma tudo.`,
+      `<code>(∑y)² / n</code>: fator de correção (<code>${fmt(somaGeral, 2)}² ÷ ${n} = ${fmt(C, 3)}</code>).`,
+      `<code>∑t² / r</code>: soma o quadrado de cada linha e divide por <code>${r}</code>.`,
+      delineamentoAtual === "DBC" ? `<code>∑B² / T</code>: soma o quadrado de cada bloco e divide por <code>${T}</code>.` : `No DIC não existe SQ de blocos; toda a variação não explicada pelos tratamentos fica no resíduo.`,
+      `<code>SQ_Resid</code>: <code>SQ_Total − SQ_Trat${delineamentoAtual === "DBC" ? " − SQ_Bloc" : ""}</code>.`,
+      `<code>CV (%)</code>: <code>(√QM_Resid ÷ Ȳ) × 100</code>.`
+    ]), sol2, sim2, "conferirPasso2()")}
+
+    ${montarBlocoPasso(3, "3º Passo: Desdobramento da Regressão (Polinômios Ortogonais)", comms.p3, caixaAnta(comms.antaIntro, [
+      `Para 5 níveis igualmente espaçados: linear <code>[-2, -1, 0, 1, 2]</code>, <code>k = 10</code>; quadrática <code>[2, -1, -2, -1, 2]</code>, <code>k = 14</code>.`,
+      `<code>SQ = (∑c_i·T_i)² ÷ (r·k)</code>.`,
+      `<code>SQ_FA</code>: <code>SQ_Trat − SQ_RL − SQ_RQ</code>.`
+    ]), sol3, sim3, "conferirPasso3()")}
+
+    ${montarBlocoPasso(4, "4º Passo: Quadro da ANAVA de Regressão", comms.p4, caixaAnta(comms.antaIntro, [
+      `<code>GL</code>: ${delineamentoAtual === "DBC" ? `Blocos = <code>${GLBloc}</code>; ` : "sem fonte de blocos; "}Trat = <code>${GLTrat}</code>; L = 1; Q = 1; FA = <code>${GLFA}</code>; Res = <code>${GLResid}</code>; Total = <code>${GLTotal}</code>.`,
+      `<code>QM = SQ ÷ GL</code> e <code>F_calc = QM ÷ QM_Resid</code>.`,
+      `<strong>5% vs. 1%:</strong> 5% é o padrão usual (maior chance de detectar efeito, até 5% de erro tipo I); 1% é mais rígido (exige F maior, só 1% de erro tipo I).`,
+      `<strong>Asteriscos:</strong> <code>ns</code> = não significativo; <code>*</code> = significativo a 5% (F entre 5% e 1%); <code>**</code> = significativo a 1% (F ≥ 1%).`
+    ]), sol4, sim4, "conferirPasso4()")}
+
+    ${montarBlocoPasso(5, "5º Passo: Montagem da Equação de Regressão", comms.p5, caixaAnta(comms.antaIntro, [
+      `<code>B₁ = (∑c₁T) ÷ (r·k₁)</code> e <code>B₂ = (∑c₂T) ÷ (r·k₂)</code> (sem elevar ao quadrado em cima).`,
+      `<code>x = (X − X̄) ÷ q</code> com <code>X̄ = ${mediaX}</code> e <code>q = ${qStep}</code>.`,
+      `Usa-se <strong>5%</strong> por padrão na escolha do modelo, a menos que o enunciado exija <strong>1%</strong>.`
+    ]), sol5, sim5, "conferirPasso5()")}
+
+    ${montarBlocoPasso(6, "6º Passo: Dados Observados vs. Estimados, R² e Gráfico", comms.p6, caixaAnta(comms.antaIntro, [
+      `<code>Observado</code>: total da linha ÷ <code>${r}</code>. <code>Estimado</code>: substitui <code>X</code> na equação final.`,
+      `<code>R²</code>: <code>(SQ modelo significativo ÷ SQ_Trat) × 100</code>.`
+    ]), sol6, sim6, "conferirPasso6()")}
+  `;
+
+  document.getElementById('resolucao-container').innerHTML = htmlResolucao;
+  desenharGrafico(q.niveis, mediasObs, b0_final, b1_final, b2_final, R2, grauModelo, faltaAjusteSignificativa);
+  const legendaGrafico = document.getElementById('legenda-grafico');
+  if (legendaGrafico) {
+    legendaGrafico.textContent = grauModelo === 0
+      ? 'Pontos: médias observadas. Nenhuma regressão foi significativa.'
+      : `Pontos: médias observadas. Linha vermelha: modelo ${grauModelo === 1 ? 'linear' : 'quadrático'} selecionado${faltaAjusteSignificativa ? ' (atenção: falta de ajuste significativa)' : ''}.`;
+  }
+}
+
+function desenharGrafico(niveis, obs, b0, b1, b2, R2, grauModelo = 2, faltaAjusteSignificativa = false) {
+  const canvas = document.getElementById('graficoRegressao');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const w = canvas.width;
+  const h = canvas.height;
+  ctx.clearRect(0, 0, w, h);
+
+  const padL = 45, padR = 20, padT = 25, padB = 40;
+  const plotW = w - padL - padR;
+  const plotH = h - padT - padB;
+
+  const minX = niveis[0];
+  const maxX = niveis[niveis.length - 1];
+  if (maxX === minX) return;
+
+  const todosY = [...obs];
+  if (grauModelo > 0) {
+    for (let i = 0; i <= 50; i++) {
+      const x = minX + (i / 50) * (maxX - minX);
+      todosY.push(b0 + b1 * x + b2 * x * x);
+    }
+  }
+  const minY = Math.max(0, Math.floor(Math.min(...todosY) - 1.5));
+  const maxY = Math.ceil(Math.max(...todosY) + 1.5);
+
+  const toCanvasX = x => padL + ((x - minX) / (maxX - minX)) * plotW;
+  const toCanvasY = y => padT + plotH - ((y - minY) / (maxY - minY)) * plotH;
+
+  ctx.strokeStyle = '#e9ecef';
+  ctx.lineWidth = 1;
+  for (let y = minY; y <= maxY; y += Math.max(1, Math.round((maxY - minY) / 6))) {
+    const cy = toCanvasY(y);
+    ctx.beginPath();
+    ctx.moveTo(padL, cy);
+    ctx.lineTo(w - padR, cy);
+    ctx.stroke();
+
+    ctx.fillStyle = '#495057';
+    ctx.font = '11px Fira Code';
+    ctx.fillText(y, 12, cy + 4);
+  }
+
+  ctx.strokeStyle = '#1a3c6e';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(padL, padT);
+  ctx.lineTo(padL, padT + plotH);
+  ctx.lineTo(w - padR, padT + plotH);
+  ctx.stroke();
+
+  ctx.fillStyle = '#1a3c6e';
+  ctx.font = 'bold 11px Fira Code';
+  niveis.forEach(niv => {
+    const cx = toCanvasX(niv);
+    ctx.beginPath();
+    ctx.moveTo(cx, padT + plotH);
+    ctx.lineTo(cx, padT + plotH + 5);
+    ctx.stroke();
+    ctx.fillText(niv, cx - 10, padT + plotH + 18);
+  });
+
+  if (grauModelo > 0) {
+    ctx.strokeStyle = '#c92a2a';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    for (let i = 0; i <= 100; i++) {
+      const x = minX + (i / 100) * (maxX - minX);
+      const y = b0 + b1 * x + b2 * x * x;
+      const cx = toCanvasX(x);
+      const cy = toCanvasY(y);
+      if (i === 0) ctx.moveTo(cx, cy);
+      else ctx.lineTo(cx, cy);
+    }
+    ctx.stroke();
+  }
+
+  niveis.forEach((niv, i) => {
+    const cx = toCanvasX(niv);
+    const cy = toCanvasY(obs[i]);
+    ctx.fillStyle = '#1a3c6e';
+    ctx.beginPath();
+    ctx.arc(cx, cy, 4.5, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  ctx.fillStyle = '#1a3c6e';
+  ctx.font = 'bold 11px Fira Code';
+  if (grauModelo > 0) {
+    ctx.fillText(
+      `ŷ = ${fmt(b0, 3)} ${fmtSign(b1, 4)}x${grauModelo === 2 ? ` ${fmtSign(b2, 6)}x²` : ''}`,
+      padL + 12,
+      padT + plotH - 32
+    );
+    ctx.fillText(
+      `R² = ${fmt(R2, 2)}%${faltaAjusteSignificativa ? ' (FA sig.*)' : ''}`,
+      padL + 12,
+      padT + plotH - 15
+    );
+  } else {
+    ctx.fillText('Sem regressão significativa', padL + 12, padT + plotH - 22);
+  }
+}
+</script>
+
+</body>
+</html>

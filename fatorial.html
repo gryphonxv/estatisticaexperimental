@@ -1,0 +1,2521 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOS Estatística Experimental - Esquema Fatorial (DIC e DBC)</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Fira+Code:wght@400;600&family=Inter:wght@400;600;800&display=swap');
+  :root {
+    --bg-cafe: #1a1615;
+    --bg-ponto: #382e2c;
+    --header-grad-1: #2b1d1d;
+    --header-grad-2: #4a1515;
+    --subtitulo-cor: #ffc9c9;
+    --painel-bg: #251f1e;
+    --painel-borda: #f59f00;
+    --painel-titulo: #ffd43b;
+    --papel-caderno: #fdfbf7;
+    --linha-caderno: #d0e0f0;
+    --margem-caderno: #f28b82;
+    --tinta-azul: #1a3c6e;
+    --tinta-vermelha: #c92a2a;
+    --destaque-amarelo: #fff3bf;
+    --anta-box: #fff0f6;
+    --anta-borda: #e64980;
+    --anta-texto: #862e9c;
+    --accent-panic: #ff5722;
+    --accent-sombra: #b83208;
+    --text-light: #f1f3f5;
+  }
+
+  body.tema-verde {
+    --bg-cafe: #0f1b15;
+    --bg-ponto: #203b2e;
+    --header-grad-1: #132a1e;
+    --header-grad-2: #1e5631;
+    --subtitulo-cor: #b2f2bb;
+    --painel-bg: #13231b;
+    --painel-borda: #40c057;
+    --painel-titulo: #8ce99a;
+    --accent-panic: #2f9e44;
+    --accent-sombra: #1b5e20;
+  }
+
+  body.tema-amarelo {
+    --bg-cafe: #1d190e;
+    --bg-ponto: #3b3218;
+    --header-grad-1: #2b220a;
+    --header-grad-2: #664d03;
+    --subtitulo-cor: #ffec99;
+    --painel-bg: #241e0d;
+    --painel-borda: #fcc419;
+    --painel-titulo: #ffe066;
+    --accent-panic: #e67700;
+    --accent-sombra: #9c4d00;
+  }
+
+  body.tema-vermelho {
+    --bg-cafe: #1a1615;
+    --bg-ponto: #382e2c;
+    --header-grad-1: #2b1d1d;
+    --header-grad-2: #4a1515;
+    --subtitulo-cor: #ffc9c9;
+    --painel-bg: #251f1e;
+    --painel-borda: #ff5722;
+    --painel-titulo: #ffd43b;
+    --accent-panic: #ff5722;
+    --accent-sombra: #b83208;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-cafe);
+    background-image: radial-gradient(var(--bg-ponto) 1px, transparent 1px);
+    background-size: 20px 20px;
+    color: var(--text-light);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    transition: background-color 0.25s ease;
+  }
+
+  .triagem-overlay {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .triagem-card {
+    background: var(--painel-bg);
+    border: 3px dashed var(--accent-panic);
+    border-radius: 14px;
+    max-width: 540px;
+    width: 100%;
+    padding: 32px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+    text-align: center;
+  }
+
+  .triagem-card h1 {
+    font-family: 'Comic Neue', cursive;
+    font-size: 1.9rem;
+    color: #fff;
+    margin-top: 0;
+    margin-bottom: 8px;
+  }
+
+  .triagem-card p {
+    color: #ced4da;
+    font-size: 0.95rem;
+    margin-bottom: 24px;
+  }
+
+  .form-group {
+    text-align: left;
+    margin-bottom: 18px;
+  }
+
+  .form-group label {
+    display: block;
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+    color: var(--subtitulo-cor);
+  }
+
+  .form-group input,
+  .form-group select {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 2px solid #495057;
+    background: #141110;
+    color: #fff;
+    font-family: 'Fira Code', monospace;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus {
+    border-color: var(--accent-panic);
+  }
+
+  .btn-entrar {
+    width: 100%;
+    justify-content: center;
+    background: var(--accent-panic);
+    color: #fff;
+    box-shadow: 0 4px 0 var(--accent-sombra);
+    font-size: 1.05rem;
+    padding: 14px;
+    margin-top: 10px;
+  }
+
+  header {
+    background: linear-gradient(135deg, var(--header-grad-1) 0%, var(--header-grad-2) 100%);
+    border-bottom: 4px dashed var(--accent-panic);
+    padding: 20px;
+    text-align: center;
+  }
+
+  .status-bar {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.85rem;
+    margin-bottom: 10px;
+  }
+
+  .badge-panic {
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px solid var(--accent-panic);
+    padding: 4px 12px;
+    border-radius: 20px;
+    color: var(--subtitulo-cor);
+  }
+
+  header h1 {
+    font-family: 'Comic Neue', cursive;
+    font-size: 2rem;
+    margin: 5px 0;
+    color: #fff;
+    text-shadow: 2px 2px 0px #000;
+  }
+
+  .subtitle {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--subtitulo-cor);
+    max-width: 780px;
+    margin: 0 auto;
+    background: rgba(0, 0, 0, 0.32);
+    padding: 10px 16px;
+    border-radius: 8px;
+  }
+
+  .divida-box {
+    max-width: 780px;
+    margin: 12px auto 0;
+    background: #3b0b0b;
+    border: 2px solid #ff6b6b;
+    color: #ffe3e3;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.9rem;
+  }
+
+  .container {
+    max-width: 980px;
+    margin: 25px auto;
+    padding: 0 15px 60px;
+  }
+
+  .controls {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+  }
+
+  button {
+    font-family: 'Inter', sans-serif;
+    font-weight: 800;
+    font-size: 0.88rem;
+    padding: 11px 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.1s, box-shadow 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  button:active {
+    transform: scale(0.97);
+  }
+
+  .btn-original {
+    background: #339af0;
+    color: #fff;
+    box-shadow: 0 4px 0 #1864ab;
+  }
+
+  .btn-random {
+    background: var(--accent-panic);
+    color: #fff;
+    box-shadow: 0 4px 0 var(--accent-sombra);
+  }
+
+  .btn-simulado {
+    background: #9c36b5;
+    color: #fff;
+    box-shadow: 0 4px 0 #5f3dc4;
+  }
+
+  .btn-custom {
+    background: #f59f00;
+    color: #1a1615;
+    box-shadow: 0 4px 0 #b87700;
+  }
+
+  .btn-toggle {
+    background: #40c057;
+    color: #fff;
+    box-shadow: 0 4px 0 #2b8a3e;
+  }
+
+  .btn-pdf {
+    background: #e64980;
+    color: #fff;
+    box-shadow: 0 4px 0 #a61e4d;
+  }
+
+  .btn-reset {
+    background: #868e96;
+    color: #fff;
+    box-shadow: 0 4px 0 #495057;
+  }
+
+  .editor-custom-box {
+    background: var(--painel-bg);
+    border: 2px solid var(--painel-borda);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 24px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  }
+
+  .editor-custom-box h3 {
+    margin: 0 0 12px 0;
+    font-family: 'Comic Neue', cursive;
+    font-size: 1.35rem;
+    color: var(--painel-titulo);
+  }
+
+  .salvas-barra {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+    background: #171312;
+    padding: 10px 12px;
+    border-radius: 8px;
+    margin-bottom: 14px;
+    border: 1px solid #3c3331;
+  }
+
+  .salvas-barra select {
+    flex: 1;
+    min-width: 200px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1.5px solid #5c4f4c;
+    background: #251f1e;
+    color: #fff;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.85rem;
+  }
+
+  .custom-grid-meta {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .custom-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .custom-field label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--subtitulo-cor);
+    margin-bottom: 4px;
+  }
+
+  .custom-field input,
+  .custom-field select {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1.5px solid #495057;
+    background: #141110;
+    color: #fff;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.88rem;
+  }
+
+  .custom-matriz-table input {
+    width: 100%;
+    min-width: 0;
+    padding: 4px 2px;
+    border-radius: 4px;
+    border: 1.5px solid #adb5bd;
+    font-family: 'Fira Code', monospace;
+    font-size: clamp(0.6rem, 2vw, 0.86rem);
+    text-align: center;
+    background: #fdfbf7;
+    color: #111;
+  }
+
+  .custom-matriz-table input.fator-input {
+    font-weight: 700;
+    background: #fff3bf;
+    border-color: #e67700;
+  }
+
+  .btn-salvar {
+    background: #2f9e44;
+    color: #fff;
+    box-shadow: 0 3px 0 #1b5e20;
+  }
+
+  .btn-gerar-custom {
+    background: #f59f00;
+    color: #1a1615;
+    box-shadow: 0 3px 0 #b87700;
+  }
+
+  .btn-excluir {
+    background: #c92a2a;
+    color: #fff;
+    padding: 8px 12px;
+    font-size: 0.82rem;
+    box-shadow: 0 3px 0 #7a1212;
+  }
+
+  .caderno {
+    background-color: var(--papel-caderno);
+    color: var(--tinta-azul);
+    border-radius: 6px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+    padding: 35px 35px 45px 65px;
+    position: relative;
+    background-image: linear-gradient(var(--linha-caderno) 1px, transparent 1px);
+    background-size: 100% 28px;
+    border-left: 12px solid #2b2d42;
+  }
+
+  .caderno::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 48px;
+    width: 2px;
+    background-color: var(--margem-caderno);
+  }
+
+  .enunciado-box {
+    background: #ffffff;
+    border: 2px solid #343a40;
+    color: #212529;
+    padding: 18px;
+    border-radius: 4px;
+    margin-bottom: 25px;
+    box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.15);
+  }
+
+  .enunciado-box h2 {
+    margin-top: 0;
+    font-size: 1.1rem;
+    color: #000;
+  }
+
+  table {
+    width: 100%;
+    max-width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    margin: 15px 0;
+    font-family: 'Fira Code', monospace;
+    font-size: clamp(0.62rem, 2.2vw, 0.9rem);
+    background: #fff;
+    color: #111;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  th, td {
+    border: 1.5px solid #495057;
+    padding: clamp(3px, 1vw, 7px) clamp(3px, 1.2vw, 10px);
+    text-align: center;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  th {
+    background-color: #e9ecef;
+    font-weight: 700;
+  }
+
+  .total-col, .total-row {
+    background-color: #f8f9fa;
+    font-weight: 700;
+  }
+
+  .cv-row-ativa {
+    background-color: #fff3bf !important;
+    font-weight: 800;
+    color: #5c4300;
+  }
+
+  .step-section {
+    margin-bottom: 32px;
+    padding-bottom: 14px;
+    border-bottom: 1px dashed rgba(26, 60, 110, 0.25);
+  }
+
+  .step-title {
+    font-family: 'Comic Neue', cursive;
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: var(--tinta-vermelha);
+    text-decoration: underline;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .meme-note {
+    font-family: 'Comic Neue', cursive;
+    font-size: 0.88rem;
+    font-weight: 700;
+    background: var(--destaque-amarelo);
+    color: #5c4300;
+    padding: 4px 10px;
+    border-radius: 4px;
+    border: 1px dashed #fab005;
+    display: inline-block;
+    margin: 4px 0 10px 0;
+  }
+
+  .anta-box {
+    background: var(--anta-box);
+    border: 2px solid var(--anta-borda);
+    border-left: 7px solid var(--anta-texto);
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin: 12px 0 16px 0;
+    color: #2b1338;
+    box-shadow: 3px 3px 0px rgba(134, 46, 156, 0.12);
+  }
+
+  .anta-header {
+    font-family: 'Comic Neue', cursive;
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--anta-texto);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .anta-box ul {
+    margin: 6px 0 0 0;
+    padding-left: 20px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .anta-box li {
+    margin-bottom: 4px;
+  }
+
+  .anta-box code {
+    background: rgba(134, 46, 156, 0.12);
+    color: var(--anta-texto);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-family: 'Fira Code', monospace;
+    font-weight: 600;
+  }
+
+  .conclusao-caderno {
+    background: #ffffff;
+    border: 2px solid #1a3c6e;
+    border-left: 7px solid #1a3c6e;
+    border-radius: 6px;
+    padding: 16px 20px;
+    font-family: 'Comic Neue', cursive;
+    font-size: 1.12rem;
+    line-height: 1.65;
+    color: #102a52;
+    box-shadow: 3px 3px 0px rgba(26, 60, 110, 0.12);
+  }
+
+  .conclusao-caderno p {
+    margin: 0 0 10px 0;
+  }
+
+  .conclusao-caderno p:last-child {
+    margin-bottom: 0;
+  }
+
+  .simulado-painel {
+    background: #ffffff;
+    border: 2px solid #862e9c;
+    border-radius: 8px;
+    padding: 16px;
+    margin: 12px 0;
+    color: #212529;
+    box-shadow: 4px 4px 0px rgba(134, 46, 156, 0.14);
+  }
+
+  .inputs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .input-item label {
+    display: block;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #1a3c6e;
+    margin-bottom: 4px;
+  }
+
+  .input-item input {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1.5px solid #adb5bd;
+    border-radius: 6px;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.9rem;
+    color: #111;
+    background: #fdfbf7;
+  }
+
+  .input-item input.ok {
+    border-color: #2b8a3e;
+    background: #ebfbee;
+  }
+
+  .input-item input.err {
+    border-color: #c92a2a;
+    background: #fff5f5;
+  }
+
+  .sim-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .btn-conferir {
+    background: #862e9c;
+    color: #fff;
+    padding: 9px 15px;
+    font-size: 0.85rem;
+    box-shadow: 0 3px 0 #5f3dc4;
+  }
+
+  .btn-ver-secao {
+    background: #1864ab;
+    color: #fff;
+    padding: 9px 15px;
+    font-size: 0.85rem;
+    box-shadow: 0 3px 0 #104273;
+  }
+
+  .feedback-reacao {
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-family: 'Comic Neue', cursive;
+    font-weight: 700;
+    font-size: 0.98rem;
+  }
+
+  .reacao-elogio {
+    background: #d3f9d8;
+    border: 2px solid #2b8a3e;
+    color: #1b4332;
+  }
+
+  .reacao-julgamento {
+    background: #ffe3e3;
+    border: 2px solid #c92a2a;
+    color: #841919;
+  }
+
+  .solucao-secao-revelada {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 2px dashed #74c0fc;
+  }
+
+  .math-block {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.92rem;
+    margin: 8px 0;
+    padding-left: 10px;
+    border-left: 3px solid #74c0fc;
+  }
+
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    vertical-align: middle;
+    text-align: center;
+    margin: 0 4px;
+    font-size: 0.9em;
+  }
+
+  .frac > span:first-child {
+    border-bottom: 1.5px solid var(--tinta-azul);
+    padding: 0 4px;
+  }
+
+  .frac > span:last-child {
+    padding: 0 4px;
+  }
+
+  .result-highlight {
+    background-color: #d3f9d8;
+    color: #1b4332;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: 700;
+    border: 1px solid #8ce99a;
+  }
+
+  .sig-badge {
+    font-size: 0.78rem;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: bold;
+  }
+  .sig-yes { background: #ffc9c9; color: #c92a2a; }
+  .sig-no { background: #e9ecef; color: #495057; }
+
+  .grid-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  @media (max-width: 768px) {
+    .grid-2col, .custom-grid-meta, .custom-grid-3 { grid-template-columns: 1fr; }
+    .caderno { padding: 16px 10px 24px 26px; background-size: 100% 24px; }
+    .caderno::before { left: 16px; }
+    .enunciado-box { padding: 12px; }
+    .simulado-painel { padding: 10px; }
+    th, td { border-width: 1px; }
+  }
+
+  .cronometro-box { max-width: 620px; margin: 0 auto 22px; padding: 14px 18px; background: var(--painel-bg); border: 2px solid #40c057; border-radius: 10px; box-shadow: 0 8px 20px rgba(0,0,0,.35); text-align: center; }
+  .cronometro-titulo { color: #b2f2bb; font-weight: 800; margin-bottom: 3px; }
+  .cronometro-display { color: #fff; font-family: 'Fira Code', monospace; font-size: clamp(1.8rem,5vw,2.5rem); font-weight: 700; letter-spacing: 2px; line-height: 1.3; margin: 4px 0 10px; font-variant-numeric: tabular-nums; }
+  .cronometro-status { color: #ced4da; font-size: .82rem; margin-bottom: 10px; }
+  .cronometro-acoes { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+  .btn-crono-pausar { background: #339af0; color: #fff; box-shadow: 0 3px 0 #1864ab; }
+  .btn-crono-zerar { background: #868e96; color: #fff; box-shadow: 0 3px 0 #495057; }
+  .btn-crono-finalizar { background: #2f9e44; color: #fff; box-shadow: 0 3px 0 #1b5e20; }
+
+  .hidden {
+    display: none !important;
+  }
+
+  .footer-panic {
+    text-align: center;
+    margin-top: 30px;
+    font-family: 'Comic Neue', cursive;
+    color: #ced4da;
+    font-size: 0.98rem;
+  }
+
+  @page {
+    size: A4 portrait;
+    margin: 10mm;
+  }
+
+  @media print {
+    body {
+      background: var(--papel-caderno) !important;
+      background-image: none !important;
+      color: var(--tinta-azul) !important;
+    }
+    header, .controls, .cronometro-box, .editor-custom-box, .sim-actions, .footer-panic {
+      display: none !important;
+    }
+    .container {
+      max-width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    .caderno {
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      border-left: 8px solid #2b2d42 !important;
+      padding: 20px 22px 28px 54px !important;
+      background-color: var(--papel-caderno) !important;
+      background-image: linear-gradient(var(--linha-caderno) 1px, transparent 1px) !important;
+      background-size: 100% 28px !important;
+    }
+    .caderno::before {
+      left: 38px !important;
+    }
+    .step-section, table, .enunciado-box, .anta-box, .math-block, .conclusao-caderno {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+  }
+</style>
+</head>
+<body class="tema-vermelho">
+
+<div id="tela-triagem" class="triagem-overlay">
+  <div class="triagem-card">
+    <h1>📋 TRIAGEM DE FIM DE SEMESTRE - FATORIAL</h1>
+    <p>Antes de abrir o caderno de Estatística Experimental, preencha sua ficha:</p>
+
+    <div class="form-group">
+      <label for="input-nome">Seu nome (ou apelido de guerra):</label>
+      <input type="text" id="input-nome" placeholder="Ex: Maria, José, João...">
+    </div>
+
+    <div class="form-group">
+      <label for="input-pronome">Pronome de tratamento</label>
+      <select id="input-pronome">
+        <option value="ela">Feminino</option>
+        <option value="ele">Masculino</option>
+        <option value="elu">Neutro</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="input-nota">Quanto você precisa tirar nessa prova pra passar?</label>
+      <input type="number" id="input-nota" min="0" max="99" step="0.1" value="0">
+    </div>
+
+    <button class="btn-entrar" onclick="iniciarSimulador()">🚀 Abrir Caderno e Se Lascar de Estudar</button>
+  </div>
+</div>
+
+<div id="tela-app" class="hidden">
+  <header>
+    <div class="status-bar" id="status-bar-dinamica"></div>
+    <h1>🆘 SOBREVIVENDO AO ESQUEMA FATORIAL 🆘</h1>
+    <p class="subtitle" id="subtitulo-dinamico"></p>
+    <div id="divida-container" class="divida-box hidden"></div>
+  </header>
+
+  <div class="container">
+    <div class="controls">
+      <label class="badge-panic" for="select-delineamento" style="display:flex;align-items:center;gap:8px;">📐 Delineamento:
+        <select id="select-delineamento" onchange="alterarDelineamento(this.value)" style="padding:6px;border-radius:6px;border:1px solid #ff5722;background:#141110;color:#fff;font-weight:700;">
+          <option value="DBC">DBC – Blocos casualizados</option>
+          <option value="DIC">DIC – Inteiramente casualizado</option>
+        </select>
+      </label>
+
+      <label class="badge-panic" for="select-teste-medias" style="display:flex;align-items:center;gap:8px;">📊 Teste de médias (5%):
+        <select id="select-teste-medias" onchange="alterarTesteMedias(this.value)" style="padding:6px;border-radius:6px;border:1px solid #40c057;background:#141110;color:#fff;font-weight:700;">
+          <option value="TUKEY">Tukey (5%)</option>
+          <option value="SNK">SNK – Student-Newman-Keuls (5%)</option>
+        </select>
+      </label>
+
+      <label class="badge-panic" for="select-questao-foto" style="display:flex;align-items:center;gap:6px;">📚 Questão da lista:
+        <select id="select-questao-foto" onchange="carregarQuestaoPreset(this.value)" style="padding:6px;border-radius:6px;border:1px solid #339af0;background:#141110;color:#fff;font-weight:700;">
+          <option value="q1">Q1: Amendoim 3×3 (DBC)</option>
+          <option value="q2">Q2: Fatorial 3×4 (DIC - Totais)</option>
+          <option value="q3">Q3: Eucalipto 3×2 (DBC - 4 reps)</option>
+          <option value="q4">Q4: Fatorial 3×4 (DBC - Totais)</option>
+        </select>
+      </label>
+
+      <label class="badge-panic" style="display:flex;align-items:center;gap:6px;">Níveis A (I):
+        <input id="gerado-I" type="number" min="2" max="6" value="3" style="width:52px;padding:5px;" onchange="alterarDimensoesGeradas()">
+      </label>
+      <label class="badge-panic" style="display:flex;align-items:center;gap:6px;">Níveis B (J):
+        <input id="gerado-J" type="number" min="2" max="6" value="2" style="width:52px;padding:5px;" onchange="alterarDimensoesGeradas()">
+      </label>
+      <label class="badge-panic" style="display:flex;align-items:center;gap:6px;">Reps/Blocos (r):
+        <input id="gerado-r" type="number" min="2" max="8" value="3" style="width:52px;padding:5px;" onchange="alterarDimensoesGeradas()">
+      </label>
+
+      <label id="controle-tipo-interacao" class="badge-panic" for="select-tipo-interacao" style="display:none;align-items:center;gap:8px;">🔀 Cenário:
+        <select id="select-tipo-interacao" onchange="alterarTipoInteracao(this.value)" style="padding:6px;border-radius:6px;border:1px solid #ff5722;background:#141110;color:#fff;font-weight:700;">
+          <option value="aleatoria">Aleatório (surpresa)</option>
+          <option value="sem_interacao">Interação A×B não significativa</option>
+          <option value="com_interacao">Interação A×B significativa</option>
+        </select>
+      </label>
+
+      <button class="btn-original" onclick="carregarQuestaoPreset(document.getElementById('select-questao-foto').value)">📄 Carregar Lista</button>
+      <button class="btn-random" onclick="gerarAleatoria(false)">🎲 Aleatória (Passo a Passo)</button>
+      <button class="btn-simulado" onclick="gerarAleatoria(true)">🧠 Modo Simulado: Você Completa</button>
+      <button class="btn-custom" onclick="abrirModoPersonalizar()">✏️ Personalizar e Salvar</button>
+      <button class="btn-toggle" id="btn-toggle-res" onclick="toggleResolucao()">👀 Esconder / Mostrar Tudo</button>
+      <button class="btn-pdf" onclick="baixarPdfPautado()">📄 Baixar PDF Pautado</button>
+      <button class="btn-reset" onclick="voltarTriagem()">🔄 Mudar Nome / Pronome / Nota</button>
+    </div>
+
+    <div id="cronometro-container" class="cronometro-box hidden">
+      <div class="cronometro-titulo">⏱️ TEMPO DE RESOLUÇÃO</div>
+      <div id="cronometro-display" class="cronometro-display">00:00:00.00</div>
+      <div id="cronometro-status" class="cronometro-status">Cronômetro pronto.</div>
+      <div class="cronometro-acoes">
+        <button id="btn-crono-pausar" class="btn-crono-pausar" onclick="alternarCronometro()">⏸️ Pausar</button>
+        <button class="btn-crono-zerar" onclick="zerarCronometro()">↺ Zerar</button>
+        <button class="btn-crono-finalizar" onclick="finalizarCronometro()">🏁 Finalizar</button>
+      </div>
+    </div>
+
+    <div id="painel-personalizar" class="editor-custom-box hidden">
+      <h3>✏️ Personalizar Questão Fatorial & Salvar no Navegador</h3>
+
+      <div class="custom-grid-3">
+        <div class="custom-field"><label for="custom-I">Níveis de A (I):</label><input id="custom-I" type="number" min="2" max="6" value="3" onchange="redimensionarGradePersonalizar()"></div>
+        <div class="custom-field"><label for="custom-J">Níveis de B (J):</label><input id="custom-J" type="number" min="2" max="6" value="2" onchange="redimensionarGradePersonalizar()"></div>
+        <div class="custom-field"><label for="custom-r">Blocos / Repetições (r):</label><input id="custom-r" type="number" min="2" max="8" value="4" onchange="redimensionarGradePersonalizar()"></div>
+      </div>
+
+      <div class="custom-grid-meta">
+        <div class="custom-field">
+          <label for="custom-formato-dados">Formato dos dados na tabela:</label>
+          <select id="custom-formato-dados" onchange="redimensionarGradePersonalizar()">
+            <option value="bruto">Dados brutos por repetição/bloco</option>
+            <option value="totais">Totais de cada célula (já somados em r reps)</option>
+          </select>
+        </div>
+        <div class="custom-field">
+          <label for="custom-tipo-interacao">Cenário desejado ao gerar matriz:</label>
+          <select id="custom-tipo-interacao" onchange="sincronizarTipoEditor(this.value)">
+            <option value="aleatoria">Aleatório (surpresa)</option>
+            <option value="sem_interacao">Interação A×B não significativa</option>
+            <option value="com_interacao">Interação A×B significativa</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="custom-grid-meta" id="campos-totais-extras" style="display:none;">
+        <div class="custom-field"><label for="custom-sq-total">SQ_Total informada (opcional):</label><input id="custom-sq-total" type="text" placeholder="Ex: 1498,67"></div>
+        <div class="custom-field"><label for="custom-sq-resid">SQ_Resíduo informada (opcional):</label><input id="custom-sq-resid" type="text" placeholder="Ex: 24,64"></div>
+      </div>
+
+      <div class="salvas-barra">
+        <span style="font-size:0.85rem;font-weight:700;color:#ffd8a8;">💾 Questões salvas:</span>
+        <select id="select-questoes-salvas" onchange="carregarQuestaoSalvaSelecionada()">
+          <option value="">-- Selecione uma questão salva --</option>
+        </select>
+        <button class="btn-excluir" onclick="excluirQuestaoSalva()">🗑️ Apagar</button>
+      </div>
+
+      <div class="custom-grid-meta">
+        <div class="custom-field">
+          <label for="custom-titulo">Título / Enunciado da questão:</label>
+          <input type="text" id="custom-titulo" value="Experimento em esquema fatorial A × B">
+        </div>
+        <div class="custom-field">
+          <label for="custom-unidade">Unidade da variável resposta (Y):</label>
+          <input type="text" id="custom-unidade" value="unidade/parcela">
+        </div>
+      </div>
+
+      <div class="custom-grid-meta">
+        <div class="custom-field">
+          <label for="custom-nome-a">Nome do Fator A:</label>
+          <input type="text" id="custom-nome-a" value="Fator A">
+        </div>
+        <div class="custom-field">
+          <label for="custom-nome-b">Nome do Fator B:</label>
+          <input type="text" id="custom-nome-b" value="Fator B">
+        </div>
+      </div>
+
+      <div style="margin-bottom:10px;">
+        <button class="btn-gerar-custom" type="button" onclick="gerarMatrizNoEditor()">🎲 Gerar matriz conforme o cenário escolhido</button>
+      </div>
+
+      <table class="custom-matriz-table">
+        <thead>
+          <tr id="custom-thead-tr"></tr>
+        </thead>
+        <tbody id="custom-tbody"></tbody>
+      </table>
+
+      <div class="sim-actions">
+        <button class="btn-gerar-custom" onclick="aplicarQuestaoPersonalizada(false)">⚡ Gerar Resolução Agora</button>
+        <button class="btn-salvar" onclick="aplicarQuestaoPersonalizada(true)">💾 Salvar e Gerar Resolução</button>
+      </div>
+      <div id="custom-msg" class="feedback-reacao hidden"></div>
+    </div>
+
+    <div class="caderno">
+      <div class="enunciado-box" id="enunciado-container"></div>
+      <div id="resolucao-container"></div>
+    </div>
+
+    <div class="footer-panic" id="footer-dinamico"></div>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = "sos_estatistica_fatorial_v1";
+
+let usuarioAtual = {
+  nome: "Criatura",
+  pronome: "ela",
+  nota: 7.5,
+  nivel: "desespero",
+  modoSimulado: false,
+  modoPersonalizado: false
+};
+
+let dadosCalculadosAtual = null;
+let questaoAtual = null;
+let delineamentoAtual = "DBC";
+let testeMediasAtual = "TUKEY";
+let preservarCronometroAoResolver = false;
+let ultimaQuestaoFoiGerada = false;
+let dimGerada = { I: 3, J: 2, r: 3 };
+
+const Q_PRESETS = {
+  q1: {
+    id: "q1",
+    delineamento: "DBC",
+    tipoDados: "bruto",
+    titulo: "1) Produção média de amendoim em vagem, por planta, cujos dados, em gramas, são apresentados no quadro abaixo.",
+    nota: "Fatorial 3 × 3 (Variedades V1, V2, V3 × Espaçamentos/Épocas E1, E2, E3) em DBC com 3 blocos.",
+    fatorA: "Fator A (Variedade)",
+    fatorB: "Fator B (E)",
+    niveisA: ["V1", "V2", "V3"],
+    niveisB: ["E1", "E2", "E3"],
+    blocos: ["I", "II", "III"],
+    matriz: [
+      [11.82, 12.03, 12.55],
+      [12.34, 14.08, 12.13],
+      [13.41, 12.98, 13.35],
+      [6.97, 10.26, 9.02],
+      [8.96, 9.02, 9.84],
+      [8.48, 9.66, 8.50],
+      [7.53, 7.67, 7.81],
+      [6.71, 7.87, 9.49],
+      [7.82, 9.44, 9.37]
+    ]
+  },
+  q2: {
+    id: "q2",
+    delineamento: "DIC",
+    tipoDados: "totais",
+    titulo: "2) Experimento com dois fatores A e B (3 e 4 níveis, 12 tratamentos) em DIC com 3 repetições. Totais de cada combinação A×B:",
+    nota: "*Cada valor na tabela é o total de 3 repetições (DIC, 3 reps). SQTOTAL = 1.498,67; SQTRAT = 1.454,75.",
+    fatorA: "Fator A",
+    fatorB: "Fator B",
+    niveisA: ["1", "2", "3"],
+    niveisB: ["1", "2", "3", "4"],
+    r: 3,
+    sqTotalInformado: 1498.67,
+    sqTratInformado: 1454.75,
+    totaisCelula: [
+      [120, 132, 150, 162],
+      [126, 141, 162, 171],
+      [144, 150, 171, 186]
+    ]
+  },
+  q3: {
+    id: "q3",
+    delineamento: "DBC",
+    tipoDados: "bruto",
+    titulo: "3) Alturas médias das mudas (em cm), aos 80 dias, de 3 recipientes (R1: saco pequeno, R2: saco grande, R3: laminado) × 2 espécies (E1: E. citriodora, E2: E. grandis) em DBC com 4 blocos.",
+    nota: "Fatorial 3 × 2 em DBC com 4 blocos.",
+    fatorA: "Fator A (Recipiente)",
+    fatorB: "Fator B (Espécie)",
+    niveisA: ["R1", "R2", "R3"],
+    niveisB: ["E1", "E2"],
+    blocos: ["I", "II", "III", "IV"],
+    matriz: [
+      [26.2, 26.0, 25.0, 25.4],
+      [24.8, 24.6, 26.7, 25.2],
+      [25.7, 26.3, 25.1, 26.4],
+      [19.6, 21.1, 19.0, 18.6],
+      [22.8, 19.4, 18.8, 19.2],
+      [19.8, 21.4, 22.8, 21.3]
+    ]
+  },
+  q4: {
+    id: "q4",
+    delineamento: "DBC",
+    tipoDados: "totais",
+    titulo: "4) Em um experimento fatorial 3 × 4 no delineamento em blocos casualizados (DBC), com 3 repetições, são dados os totais de cada combinação:",
+    nota: "*Cada valor na tabela vem de 3 repetições (DBC, 3 reps). SQResíduo = 24,64; α = 5%.",
+    fatorA: "Fator A",
+    fatorB: "Fator B",
+    niveisA: ["A1", "A2", "A3"],
+    niveisB: ["B1", "B2", "B3", "B4"],
+    r: 3,
+    sqResidInformado: 24.64,
+    totaisCelula: [
+      [69.40, 74.50, 78.40, 82.60],
+      [74.50, 79.40, 84.80, 71.50],
+      [64.50, 63.50, 65.20, 62.80]
+    ]
+  }
+};
+
+function fmt(num, dec = 3) {
+  return Number.isFinite(num) ? num.toFixed(dec).replace('.', ',') : '—';
+}
+
+function parseNumBR(str) {
+  if (typeof str !== 'string') return NaN;
+  const limpo = str.trim().replace(/\s+/g, '').replace(',', '.');
+  if (limpo === '') return NaN;
+  return Number(limpo);
+}
+
+function classificarCV(cv) {
+  if (!Number.isFinite(cv)) {
+    return {
+      faixa: "Não calculável",
+      nivel: "Indeterminada",
+      descricao: "Necessário informar SQ_Resíduo / QM_Resíduo."
+    };
+  }
+  if (cv < 10) {
+    return {
+      faixa: "CV < 10%",
+      nivel: "Ótima",
+      descricao: "Excelente precisão experimental (baixa dispersão dos dados)."
+    };
+  }
+  if (cv <= 20) {
+    return {
+      faixa: "10% ≤ CV ≤ 20%",
+      nivel: "Boa",
+      descricao: "Boa precisão experimental (padrão aceito na maioria dos experimentos)."
+    };
+  }
+  if (cv <= 30) {
+    return {
+      faixa: "20% < CV ≤ 30%",
+      nivel: "Média (Regular)",
+      descricao: "Precisão experimental mediana / regular."
+    };
+  }
+  return {
+    faixa: "CV > 30%",
+    nivel: "Baixa",
+    descricao: "Baixa precisão experimental (alta variabilidade residual)."
+  };
+}
+
+function logGamma(z) {
+  const c = [676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+  if (z < 0.5) return Math.log(Math.PI) - Math.log(Math.sin(Math.PI * z)) - logGamma(1 - z);
+  z -= 1;
+  let x = 0.99999999999980993;
+  c.forEach((v, i) => x += v / (z + i + 1));
+  const t = z + 7.5;
+  return 0.5 * Math.log(2 * Math.PI) + (z + 0.5) * Math.log(t) - t + Math.log(x);
+}
+
+function betaCF(a, b, x) {
+  const qab = a + b, qap = a + 1, qam = a - 1, fp = 1e-30;
+  let c = 1, d = 1 - qab * x / qap;
+  if (Math.abs(d) < fp) d = fp;
+  d = 1 / d;
+  let h = d;
+  for (let m = 1; m <= 200; m++) {
+    const m2 = 2 * m;
+    let aa = m * (b - m) * x / ((qam + m2) * (a + m2));
+    d = 1 + aa * d;
+    if (Math.abs(d) < fp) d = fp;
+    c = 1 + aa / c;
+    if (Math.abs(c) < fp) c = fp;
+    d = 1 / d;
+    h *= d * c;
+    aa = -(a + m) * (qab + m) * x / ((a + m2) * (qap + m2));
+    d = 1 + aa * d;
+    if (Math.abs(d) < fp) d = fp;
+    c = 1 + aa / c;
+    if (Math.abs(c) < fp) c = fp;
+    d = 1 / d;
+    const del = d * c;
+    h *= del;
+    if (Math.abs(del - 1) < 3e-14) break;
+  }
+  return h;
+}
+
+function regBeta(x, a, b) {
+  if (x <= 0) return 0;
+  if (x >= 1) return 1;
+  const bt = Math.exp(logGamma(a + b) - logGamma(a) - logGamma(b) + a * Math.log(x) + b * Math.log1p(-x));
+  return x < (a + 1) / (a + b + 2) ? bt * betaCF(a, b, x) / a : 1 - bt * betaCF(b, a, 1 - x) / b;
+}
+
+function fCrit(glNum, glDen, alpha) {
+  if (glNum <= 0 || glDen <= 0) return NaN;
+  const a = glNum / 2, b = glDen / 2;
+  let lo = 0, hi = 1;
+  for (let i = 0; i < 100; i++) {
+    const mid = (lo + hi) / 2;
+    if (regBeta(mid, a, b) < 1 - alpha) lo = mid;
+    else hi = mid;
+  }
+  const z = (lo + hi) / 2;
+  return glDen * z / (glNum * (1 - z));
+}
+
+function qStudentizedRange5(k, gl) {
+  if (k <= 1 || gl <= 0) return 0;
+  const zEff = Math.sqrt(Math.max(1.2, 2 * Math.log(Math.max(2, k)) - 0.5));
+  const glCorr = Math.sqrt((gl + 2) / Math.max(1, gl - 1.2));
+  return zEff * glCorr * 1.03;
+}
+
+function aplicarTesteMedias(mediasObj, qmResid, nObsPorMedia, glResid, metodo = "TUKEY") {
+  const kTotal = mediasObj.length;
+  const ordenadas = [...mediasObj].sort((a, b) => b.media - a.media);
+  const sYbar = Math.sqrt(qmResid / nObsPorMedia);
+  const dmsMax = qStudentizedRange5(kTotal, glResid) * sYbar;
+
+  // Matriz de significância par-a-par: diferente[i][j] = true se médias i e j diferem a 5%
+  const diferente = Array.from({ length: kTotal }, () => Array(kTotal).fill(false));
+
+  if (metodo === "SNK") {
+    // SNK (Student-Newman-Keuls): testa amplitudes p = kTotal down to 2
+    for (let p = kTotal; p >= 2; p--) {
+      const dmsP = qStudentizedRange5(p, glResid) * sYbar;
+      for (let i = 0; i <= kTotal - p; i++) {
+        const j = i + p - 1;
+        // Se um intervalo maior que contém [i, j] já foi declarado não significativo, protege
+        let contidoEmNaoSig = false;
+        for (let a = 0; a <= i; a++) {
+          for (let b = j; b < kTotal; b++) {
+            if ((a < i || b > j) && !diferente[a][b]) {
+              contidoEmNaoSig = true;
+              break;
+            }
+          }
+          if (contidoEmNaoSig) break;
+        }
+        if (contidoEmNaoSig) {
+          diferente[i][j] = diferente[j][i] = false;
+        } else {
+          const diff = Math.abs(ordenadas[i].media - ordenadas[j].media);
+          diferente[i][j] = diferente[j][i] = diff > dmsP + 1e-9;
+        }
+      }
+    }
+  } else {
+    // Tukey (5%): DMS única baseada em kTotal
+    for (let i = 0; i < kTotal; i++) {
+      for (let j = i + 1; j < kTotal; j++) {
+        const diff = Math.abs(ordenadas[i].media - ordenadas[j].media);
+        diferente[i][j] = diferente[j][i] = diff > dmsMax + 1e-9;
+      }
+    }
+  }
+
+  // Agrupamento por letras
+  const letras = "abcdefghijklmnopqrstuvwxyz";
+  const grupos = [];
+  for (let i = 0; i < kTotal; i++) {
+    let inserido = false;
+    for (const g of grupos) {
+      if (g.every(idx => !diferente[idx][i])) {
+        g.push(i);
+        inserido = true;
+        break;
+      }
+    }
+    if (!inserido) grupos.push([i]);
+  }
+
+  // Remove grupos redundantes (subconjuntos estritos)
+  const gruposFiltrados = grupos.filter((g, idxA) =>
+    !grupos.some((g2, idxB) => idxA !== idxB && g.length < g2.length && g.every(x => g2.includes(x)))
+  );
+
+  const mapaLetras = Array.from({ length: kTotal }, () => []);
+  gruposFiltrados.forEach((g, idx) => {
+    const ch = letras[idx] || `g${idx + 1}`;
+    g.forEach(mIdx => mapaLetras[mIdx].push(ch));
+  });
+
+  const amplitudesSNK = [];
+  for (let p = 2; p <= kTotal; p++) {
+    amplitudesSNK.push({ p, dms: qStudentizedRange5(p, glResid) * sYbar });
+  }
+
+  return {
+    metodo,
+    dms: dmsMax,
+    amplitudesSNK,
+    lista: ordenadas.map((item, idx) => ({
+      ...item,
+      letras: mapaLetras[idx].join("")
+    }))
+  };
+}
+
+let cronometroIntervalo = null;
+let cronometroInicio = 0;
+let cronometroDecorrido = 0;
+let cronometroAtivo = false;
+let cronometroVisivel = false;
+
+function formatarTempo(ms) {
+  const centesimosTotais = Math.floor(ms / 10);
+  const centesimos = centesimosTotais % 100;
+  const segundosTotais = Math.floor(centesimosTotais / 100);
+  const segundos = segundosTotais % 60;
+  const minutosTotais = Math.floor(segundosTotais / 60);
+  const minutos = minutosTotais % 60;
+  const horas = Math.floor(minutosTotais / 60);
+  return `${String(horas).padStart(2,'0')}:${String(minutos).padStart(2,'0')}:${String(segundos).padStart(2,'0')}.${String(centesimos).padStart(2,'0')}`;
+}
+
+function tempoCronometroAtual() {
+  return cronometroDecorrido + (cronometroAtivo ? performance.now() - cronometroInicio : 0);
+}
+
+function atualizarDisplayCronometro() {
+  const el = document.getElementById('cronometro-display');
+  if (el) el.textContent = formatarTempo(tempoCronometroAtual());
+}
+
+function pararIntervaloCronometro() {
+  if (cronometroIntervalo !== null) clearInterval(cronometroIntervalo);
+  cronometroIntervalo = null;
+}
+
+function statusCronometro(texto) {
+  const status = document.getElementById('cronometro-status');
+  const botao = document.getElementById('btn-crono-pausar');
+  if (status) status.textContent = texto;
+  if (botao) {
+    botao.textContent = cronometroAtivo ? '⏸️ Pausar' : '▶️ Retomar';
+    botao.disabled = false;
+  }
+}
+
+function iniciarCronometro(novo = true) {
+  const painel = document.getElementById('cronometro-container');
+  if (painel) painel.classList.remove('hidden');
+  cronometroVisivel = true;
+  pararIntervaloCronometro();
+  if (novo) cronometroDecorrido = 0;
+  cronometroInicio = performance.now();
+  cronometroAtivo = true;
+  atualizarDisplayCronometro();
+  statusCronometro('Resolução em andamento. Boa prova!');
+  cronometroIntervalo = setInterval(atualizarDisplayCronometro, 50);
+}
+
+function alternarCronometro() {
+  if (!cronometroVisivel) return;
+  if (cronometroAtivo) {
+    cronometroDecorrido = tempoCronometroAtual();
+    cronometroAtivo = false;
+    pararIntervaloCronometro();
+    atualizarDisplayCronometro();
+    statusCronometro('Cronômetro pausado.');
+  } else {
+    iniciarCronometro(false);
+  }
+}
+
+function zerarCronometro() {
+  if (cronometroVisivel) iniciarCronometro(true);
+}
+
+function finalizarCronometro() {
+  if (!cronometroVisivel) return;
+  cronometroDecorrido = tempoCronometroAtual();
+  cronometroAtivo = false;
+  pararIntervaloCronometro();
+  atualizarDisplayCronometro();
+  statusCronometro('Tempo final registrado!');
+  const botao = document.getElementById('btn-crono-pausar');
+  if (botao) {
+    botao.textContent = '🏁 Finalizado';
+    botao.disabled = true;
+  }
+}
+
+function ocultarCronometro() {
+  pararIntervaloCronometro();
+  cronometroAtivo = false;
+  cronometroVisivel = false;
+  cronometroDecorrido = 0;
+  const painel = document.getElementById('cronometro-container');
+  if (painel) painel.classList.add('hidden');
+  atualizarDisplayCronometro();
+}
+
+function getFlexao() {
+  if (usuarioAtual.pronome === "ele") {
+    return { seu: "seu", SEU: "SEU", burro: "burrinho", BURRO: "BURRINHO", aprovado: "aprovado", triste: "coitado" };
+  }
+  if (usuarioAtual.pronome === "elu") {
+    return { seu: "sux", SEU: "SUX", burro: "burrinhx", BURRO: "BURRINHX", aprovado: "aprovadx", triste: "coitadx" };
+  }
+  return { seu: "sua", SEU: "SUA", burro: "burrinha", BURRO: "BURRINHA", aprovado: "aprovada", triste: "coitada" };
+}
+
+function aplicarTemaNota() {
+  const { nivel } = usuarioAtual;
+  document.body.classList.remove("tema-verde", "tema-amarelo", "tema-vermelho");
+  if (nivel === "facil") document.body.classList.add("tema-verde");
+  else if (nivel === "medio") document.body.classList.add("tema-amarelo");
+  else document.body.classList.add("tema-vermelho");
+}
+
+function atualizarVibeUsuario() {
+  aplicarTemaNota();
+  const { nome, nota, nivel, modoSimulado, modoPersonalizado } = usuarioAtual;
+  const flex = getFlexao();
+  const notaFmt = fmt(nota, 1);
+  const statusBar = document.getElementById('status-bar-dinamica');
+  const subtitulo = document.getElementById('subtitulo-dinamico');
+  const dividaBox = document.getElementById('divida-container');
+  const footer = document.getElementById('footer-dinamico');
+
+  dividaBox.classList.add('hidden');
+  const modoTag = modoPersonalizado
+    ? "✏️ MODO PERSONALIZADO"
+    : (modoSimulado ? "🧠 MODO SIMULADO (SEM DICA)" : "📖 MODO PASSO A PASSO");
+
+  if (nivel === "divida") {
+    const divida = Number((nota - 10.0).toFixed(1));
+    statusBar.innerHTML = `
+      <span class="badge-panic">💸 Paciente: ${nome}</span>
+      <span class="badge-panic">🔥 Status: Peido na farofa</span>
+      <span class="badge-panic">📉 Meta: ${notaFmt} (Impossível)</span>
+      <span class="badge-panic">🚨 Dívida: +${fmt(divida, 1)} pt</span>
+      <span class="badge-panic">${modoTag}</span>
+    `;
+    subtitulo.innerHTML = `<strong>${notaFmt}</strong>?! Ô ${nome}, a prova vale até 10,0 e você tá pedindo milagre com juros compostos!`;
+    dividaBox.classList.remove('hidden');
+    dividaBox.innerHTML = `⚠️ <strong>EXTRATO DE DÍVIDA ACADÊMICA:</strong> Meta <strong>${notaFmt}</strong> em prova de 10,0 = <strong>+${fmt(divida, 1)} ponto(s)</strong> no crediário, ${nome} ${flex.triste}!`;
+    footer.innerHTML = `"Se a interação A×B der significativa e eu errar o desdobramento, eu parcelo o semestre." — ${nome}.`;
+  } else if (nivel === "facil") {
+    statusBar.innerHTML = `
+      <span class="badge-panic">🌿 Paciente: ${nome}</span>
+      <span class="badge-panic">😎 Status: Vida mansa</span>
+      <span class="badge-panic">🏖️ Meta: ${notaFmt}</span>
+      <span class="badge-panic">${modoTag}</span>
+    `;
+    subtitulo.innerHTML = `Eita, ${nome}, precisando só de <strong>${notaFmt}</strong>? Tá na paz total — dá pra abrir a tabela fatorial com calma e acertar o Tukey/SNK sem suar.`;
+    footer.innerHTML = `"Interação não significativa? Atuam de forma independente e pronto." — ${nome}.`;
+  } else if (nivel === "medio") {
+    statusBar.innerHTML = `
+      <span class="badge-panic">⚡ Paciente: ${nome}</span>
+      <span class="badge-panic">😬 Status: Na base do esforço</span>
+      <span class="badge-panic">🎯 Meta: ${notaFmt}</span>
+      <span class="badge-panic">${modoTag}</span>
+    `;
+    subtitulo.innerHTML = `Meta <strong>${notaFmt}</strong>, ${nome}: é na caneta, no rascunho e conferindo se a interação A×B passa do F crítico.`;
+    footer.innerHTML = `"Se eu acertar SQ_A, SQ_B e SQ_AxB já meio caminho andado." — ${nome}.`;
+  } else if (nivel === "desespero") {
+    statusBar.innerHTML = `
+      <span class="badge-panic">🚨 Paciente: ${nome}</span>
+      <span class="badge-panic">🔥 Status: Fogo no parquinho</span>
+      <span class="badge-panic">🚨 Meta: ${notaFmt}</span>
+      <span class="badge-panic">${modoTag}</span>
+    `;
+    subtitulo.innerHTML = `Precisando de <strong>${notaFmt}</strong>?! Mds ${nome}, será que você consegue, ${flex.seu} ${flex.burro}? Foco total na ANAVA fatorial e na conclusão no padrão da aula!`;
+    footer.innerHTML = `"Se errar o número de repetições por célula no Tukey/SNK, já era." — ${nome}.`;
+  } else {
+    statusBar.innerHTML = `
+      <span class="badge-panic">💀 Paciente: ${nome}</span>
+      <span class="badge-panic">⚰️ Status: Sem rede de segurança</span>
+      <span class="badge-panic">⚰️ Meta: ${notaFmt}</span>
+      <span class="badge-panic">${modoTag}</span>
+    `;
+    subtitulo.innerHTML = `<strong>${notaFmt}</strong>?! Mds ${nome}, será que você consegue, ${flex.seu} ${flex.burro}?! Zero margem pra errar multiplicação de fator A por fator B!`;
+    footer.innerHTML = `"Já abri o caderno no modo emergência pra não perder nenhum GL." — ${nome}.`;
+  }
+}
+
+function getComentariosPassos() {
+  const { nome, nota, nivel } = usuarioAtual;
+  const flex = getFlexao();
+  const notaFmt = fmt(nota, 1);
+  if (nivel === "facil") {
+    return {
+      p1: `Tranquilo, ${nome}, só contar I, J e r direito`,
+      p2: `Soma com calma e confere a precisão pelo CV`,
+      p3: `Atenção à interação A×B — ela manda no desdobramento!`,
+      p4: `Compara médias a 5% (${testeMediasAtual}) sem pressa`,
+      p5: `Conclusão no modelo exato do caderno`,
+      antaIntro: `explica como se eu fosse uma anta analfabeta (meta ${notaFmt})`
+    };
+  }
+  return {
+    p1: `Não confunde I, J nem repetições, ${nome}!`,
+    p2: `Cuidado com o quadrado, com o CV e com a faixa de precisão, ${flex.seu} ${flex.burro}!`,
+    p3: `Olha bem se A×B deu significativa antes de sair comparando média solta!`,
+    p4: `Aplica ${testeMediasAtual} (5%) com o denominador certo das médias!`,
+    p5: `Copia o esqueleto da conclusão na prova sem esquecer nenhum fator!`,
+    antaIntro: `explica como se eu fosse uma anta analfabeta (pra buscar ${notaFmt})`
+  };
+}
+
+function caixaAnta(tituloExtra, itens) {
+  if (usuarioAtual.modoSimulado) return "";
+  return `
+    <div class="anta-box">
+      <div class="anta-header">🫎 ${tituloExtra}</div>
+      <ul>${itens.map(item => `<li>${item}</li>`).join('')}</ul>
+    </div>
+  `;
+}
+
+function iniciarSimulador() {
+  const nomeInput = document.getElementById('input-nome').value.trim();
+  const pronomeInput = document.getElementById('input-pronome').value;
+  let notaInput = parseFloat(document.getElementById('input-nota').value);
+  if (isNaN(notaInput)) notaInput = 7.0;
+  notaInput = Math.max(0, notaInput);
+
+  usuarioAtual.nome = nomeInput || "Criatura Sem Nome";
+  usuarioAtual.pronome = pronomeInput;
+  usuarioAtual.nota = notaInput;
+
+  if (notaInput > 10.0) usuarioAtual.nivel = "divida";
+  else if (notaInput <= 4.0) usuarioAtual.nivel = "facil";
+  else if (notaInput <= 7.0) usuarioAtual.nivel = "medio";
+  else if (notaInput <= 9.0) usuarioAtual.nivel = "desespero";
+  else usuarioAtual.nivel = "impossivel";
+
+  atualizarVibeUsuario();
+  atualizarSelectSalvas();
+  document.getElementById('tela-triagem').classList.add('hidden');
+  document.getElementById('tela-app').classList.remove('hidden');
+  carregarQuestaoPreset("q1");
+}
+
+function voltarTriagem() {
+  document.getElementById('tela-app').classList.add('hidden');
+  document.getElementById('tela-triagem').classList.remove('hidden');
+}
+
+function alterarDelineamento(valor) {
+  delineamentoAtual = valor === "DIC" ? "DIC" : "DBC";
+  const sel = document.getElementById('select-delineamento');
+  if (sel) sel.value = delineamentoAtual;
+  if (questaoAtual) {
+    preservarCronometroAoResolver = true;
+    const copia = JSON.parse(JSON.stringify(questaoAtual));
+    copia.delineamento = delineamentoAtual;
+    if (delineamentoAtual === "DBC" && !copia.blocos) {
+      copia.blocos = Array.from({ length: copia.r || 3 }, (_, idx) => String(idx + 1));
+    }
+    resolverQuestao(copia);
+    preservarCronometroAoResolver = false;
+  }
+}
+
+function alterarTesteMedias(valor) {
+  testeMediasAtual = valor === "SNK" ? "SNK" : "TUKEY";
+  if (questaoAtual) {
+    preservarCronometroAoResolver = true;
+    resolverQuestao(questaoAtual);
+    preservarCronometroAoResolver = false;
+  }
+}
+
+function carregarQuestaoPreset(id) {
+  const preset = Q_PRESETS[id] || Q_PRESETS.q1;
+  document.getElementById('select-questao-foto').value = preset.id;
+  delineamentoAtual = preset.delineamento;
+  document.getElementById('select-delineamento').value = delineamentoAtual;
+  ocultarCronometro();
+  ultimaQuestaoFoiGerada = false;
+  document.getElementById('controle-tipo-interacao').style.display = 'none';
+  usuarioAtual.modoSimulado = false;
+  usuarioAtual.modoPersonalizado = false;
+  document.getElementById('painel-personalizar').classList.add('hidden');
+  atualizarVibeUsuario();
+  resolverQuestao(JSON.parse(JSON.stringify(preset)));
+}
+
+function alterarDimensoesGeradas() {
+  dimGerada.I = Math.max(2, Math.min(6, parseInt(document.getElementById('gerado-I').value, 10) || 3));
+  dimGerada.J = Math.max(2, Math.min(6, parseInt(document.getElementById('gerado-J').value, 10) || 2));
+  dimGerada.r = Math.max(2, Math.min(8, parseInt(document.getElementById('gerado-r').value, 10) || 3));
+  document.getElementById('gerado-I').value = dimGerada.I;
+  document.getElementById('gerado-J').value = dimGerada.J;
+  document.getElementById('gerado-r').value = dimGerada.r;
+  if (ultimaQuestaoFoiGerada && !usuarioAtual.modoPersonalizado) {
+    gerarAleatoria(Boolean(usuarioAtual.modoSimulado));
+  }
+}
+
+function sincronizarTipoEditor(valor) {
+  const g = document.getElementById('select-tipo-interacao');
+  if (g) g.value = valor;
+}
+
+function alterarTipoInteracao(valor) {
+  const e = document.getElementById('custom-tipo-interacao');
+  if (e) e.value = valor;
+  if (ultimaQuestaoFoiGerada && !usuarioAtual.modoPersonalizado) {
+    gerarAleatoria(Boolean(usuarioAtual.modoSimulado));
+  }
+}
+
+function gerarMatrizFatorialAlvo(I, J, r, cenario) {
+  const eA = Array.from({ length: I }, (_, i) => (i - (I - 1) / 2) * 2.2);
+  const eB = Array.from({ length: J }, (_, j) => (j - (J - 1) / 2) * 1.8);
+  const eBloco = Array.from({ length: r }, (_, k) => (k - (r - 1) / 2) * 1.1);
+
+  const multInt = cenario === "com_interacao" ? 3.2 : (cenario === "sem_interacao" ? 0 : 1.5);
+  const matriz = [];
+  for (let i = 0; i < I; i++) {
+    for (let j = 0; j < J; j++) {
+      const sinal = ((i + j) % 2 === 0 ? 1 : -1);
+      const inter = multInt * sinal * (((i + 1) * (j + 1)) % 2 === 0 ? 1 : 0.7);
+      const mediaCel = 20 + eA[i] + eB[j] + inter;
+      const linha = [];
+      for (let k = 0; k < r; k++) {
+        const ruido = (Math.random() + Math.random() - 1) * 0.85;
+        const bEff = delineamentoAtual === "DBC" ? eBloco[k] : 0;
+        linha.push(Number(Math.max(0.5, mediaCel + bEff + ruido).toFixed(2)));
+      }
+      matriz.push(linha);
+    }
+  }
+  return matriz;
+}
+
+function gerarAleatoria(modoSimuladoAtivo) {
+  ocultarCronometro();
+  document.getElementById('controle-tipo-interacao').style.display = 'flex';
+  usuarioAtual.modoSimulado = Boolean(modoSimuladoAtivo);
+  usuarioAtual.modoPersonalizado = false;
+  document.getElementById('painel-personalizar').classList.add('hidden');
+  atualizarVibeUsuario();
+
+  const { I, J, r } = dimGerada;
+  const cenario = document.getElementById('select-tipo-interacao').value;
+  const matriz = gerarMatrizFatorialAlvo(I, J, r, cenario);
+
+  const qGerada = {
+    delineamento: delineamentoAtual,
+    tipoDados: "bruto",
+    titulo: `Experimento fatorial ${I} × ${J} em ${delineamentoAtual} com ${r} ${delineamentoAtual === "DBC" ? "blocos" : "repetições"} (${usuarioAtual.modoSimulado ? "Simulado" : "Treino"} de ${usuarioAtual.nome}).`,
+    nota: `Fator A com ${I} níveis e Fator B com ${J} níveis, ${r} ${delineamentoAtual === "DBC" ? "blocos" : "repetições"} por combinação.`,
+    fatorA: "Fator A",
+    fatorB: "Fator B",
+    niveisA: Array.from({ length: I }, (_, i) => `A${i + 1}`),
+    niveisB: Array.from({ length: J }, (_, j) => `B${j + 1}`),
+    blocos: Array.from({ length: r }, (_, k) => `${k + 1}`),
+    matriz
+  };
+
+  ultimaQuestaoFoiGerada = true;
+  resolverQuestao(qGerada);
+}
+
+/* =========================================================
+   PERSONALIZAR E SALVAR NO LOCALSTORAGE
+   ========================================================= */
+function abrirModoPersonalizar() {
+  ocultarCronometro();
+  document.getElementById('controle-tipo-interacao').style.display = 'flex';
+  usuarioAtual.modoSimulado = false;
+  usuarioAtual.modoPersonalizado = true;
+  atualizarVibeUsuario();
+  document.getElementById('painel-personalizar').classList.remove('hidden');
+  if (!document.getElementById('custom-tbody').children.length) {
+    montarGradePersonalizar(Q_PRESETS.q1);
+  }
+  atualizarSelectSalvas();
+}
+
+function montarGradePersonalizar(base) {
+  const I = Math.max(2, Math.min(6, parseInt(document.getElementById('custom-I').value, 10) || 3));
+  const J = Math.max(2, Math.min(6, parseInt(document.getElementById('custom-J').value, 10) || 2));
+  const r = Math.max(2, Math.min(8, parseInt(document.getElementById('custom-r').value, 10) || 3));
+  const formato = document.getElementById('custom-formato-dados').value;
+
+  document.getElementById('campos-totais-extras').style.display = formato === "totais" ? "grid" : "none";
+
+  const theadTr = document.getElementById('custom-thead-tr');
+  const tbody = document.getElementById('custom-tbody');
+
+  if (formato === "bruto") {
+    theadTr.innerHTML = `<th>Nível A</th><th>Nível B</th>` +
+      Array.from({ length: r }, (_, k) => `<th>${delineamentoAtual === "DBC" ? "Bloco" : "Rep."} ${k + 1}</th>`).join('');
+    let rowsHtml = "";
+    let idxCel = 0;
+    for (let i = 0; i < I; i++) {
+      for (let j = 0; j < J; j++) {
+        const valA = base?.niveisA?.[i] ?? `A${i + 1}`;
+        const valB = base?.niveisB?.[j] ?? `B${j + 1}`;
+        const linhaBase = base?.matriz?.[idxCel] || Array(r).fill(0);
+        rowsHtml += `<tr>
+          <td><input type="text" id="cust-a-${idxCel}" class="fator-input" value="${valA}"></td>
+          <td><input type="text" id="cust-b-${idxCel}" class="fator-input" value="${valB}"></td>
+          ${Array.from({ length: r }, (_, k) => `<td><input type="text" id="cust-v-${idxCel}-${k}" value="${fmt(linhaBase[k] ?? 0, 2)}"></td>`).join('')}
+        </tr>`;
+        idxCel++;
+      }
+    }
+    tbody.innerHTML = rowsHtml;
+  } else {
+    theadTr.innerHTML = `<th>Fator A</th>` +
+      Array.from({ length: J }, (_, j) => `<th>${base?.niveisB?.[j] ?? `B${j + 1}`} (Total)</th>`).join('');
+    let rowsHtml = "";
+    for (let i = 0; i < I; i++) {
+      const valA = base?.niveisA?.[i] ?? `A${i + 1}`;
+      rowsHtml += `<tr>
+        <td><input type="text" id="cust-tot-a-${i}" class="fator-input" value="${valA}"></td>
+        ${Array.from({ length: J }, (_, j) => {
+          const v = base?.totaisCelula?.[i]?.[j] ?? 0;
+          return `<td><input type="text" id="cust-tot-${i}-${j}" value="${fmt(v, 2)}"></td>`;
+        }).join('')}
+      </tr>`;
+    }
+    tbody.innerHTML = rowsHtml;
+  }
+}
+
+function redimensionarGradePersonalizar() {
+  montarGradePersonalizar(null);
+}
+
+function gerarMatrizNoEditor() {
+  const I = Math.max(2, Math.min(6, parseInt(document.getElementById('custom-I').value, 10) || 3));
+  const J = Math.max(2, Math.min(6, parseInt(document.getElementById('custom-J').value, 10) || 2));
+  const r = Math.max(2, Math.min(8, parseInt(document.getElementById('custom-r').value, 10) || 3));
+  const cenario = document.getElementById('custom-tipo-interacao').value;
+  const formato = document.getElementById('custom-formato-dados').value;
+  const mat = gerarMatrizFatorialAlvo(I, J, r, cenario);
+
+  if (formato === "bruto") {
+    let idx = 0;
+    for (let i = 0; i < I; i++) {
+      for (let j = 0; j < J; j++) {
+        for (let k = 0; k < r; k++) {
+          document.getElementById(`cust-v-${idx}-${k}`).value = fmt(mat[idx][k], 2);
+        }
+        idx++;
+      }
+    }
+  } else {
+    let idx = 0;
+    for (let i = 0; i < I; i++) {
+      for (let j = 0; j < J; j++) {
+        const somaCel = mat[idx].reduce((a, b) => a + b, 0);
+        document.getElementById(`cust-tot-${i}-${j}`).value = fmt(somaCel, 2);
+        idx++;
+      }
+    }
+  }
+}
+
+function lerQuestaoPersonalizada() {
+  const I = Math.max(2, Math.min(6, parseInt(document.getElementById('custom-I').value, 10) || 3));
+  const J = Math.max(2, Math.min(6, parseInt(document.getElementById('custom-J').value, 10) || 2));
+  const r = Math.max(2, Math.min(8, parseInt(document.getElementById('custom-r').value, 10) || 3));
+  const formato = document.getElementById('custom-formato-dados').value;
+  const titulo = document.getElementById('custom-titulo').value.trim() || "Questão Fatorial Personalizada";
+  const unidade = document.getElementById('custom-unidade').value.trim() || "unidade/parcela";
+  const fatorA = document.getElementById('custom-nome-a').value.trim() || "Fator A";
+  const fatorB = document.getElementById('custom-nome-b').value.trim() || "Fator B";
+
+  if (formato === "bruto") {
+    const niveisA = Array.from({ length: I }, (_, i) => `A${i + 1}`);
+    const niveisB = Array.from({ length: J }, (_, j) => `B${j + 1}`);
+    const matriz = [];
+    let idx = 0;
+    for (let i = 0; i < I; i++) {
+      for (let j = 0; j < J; j++) {
+        if (i === 0) niveisB[j] = document.getElementById(`cust-b-${idx}`).value.trim() || `B${j + 1}`;
+        if (j === 0) niveisA[i] = document.getElementById(`cust-a-${idx}`).value.trim() || `A${i + 1}`;
+        const linha = [];
+        for (let k = 0; k < r; k++) {
+          const val = parseNumBR(document.getElementById(`cust-v-${idx}-${k}`).value);
+          if (!Number.isFinite(val)) return { erro: `Valor inválido na combinação ${i + 1}×${j + 1}, coluna ${k + 1}.` };
+          linha.push(val);
+        }
+        matriz.push(linha);
+        idx++;
+      }
+    }
+    return {
+      questao: {
+        delineamento: delineamentoAtual,
+        tipoDados: "bruto",
+        titulo,
+        nota: `Fatorial ${I} × ${J} em ${delineamentoAtual} (${r} ${delineamentoAtual === "DBC" ? "blocos" : "repetições"}). Unidade: ${unidade}.`,
+        fatorA, fatorB, niveisA, niveisB,
+        blocos: Array.from({ length: r }, (_, k) => `${k + 1}`),
+        matriz
+      }
+    };
+  } else {
+    const niveisA = Array.from({ length: I }, (_, i) => document.getElementById(`cust-tot-a-${i}`).value.trim() || `A${i + 1}`);
+    const niveisB = Array.from({ length: J }, (_, j) => `B${j + 1}`);
+    const totaisCelula = [];
+    for (let i = 0; i < I; i++) {
+      const linha = [];
+      for (let j = 0; j < J; j++) {
+        const val = parseNumBR(document.getElementById(`cust-tot-${i}-${j}`).value);
+        if (!Number.isFinite(val)) return { erro: `Total inválido na linha ${i + 1}, coluna ${j + 1}.` };
+        linha.push(val);
+      }
+      totaisCelula.push(linha);
+    }
+    const sqT = parseNumBR(document.getElementById('custom-sq-total').value);
+    const sqR = parseNumBR(document.getElementById('custom-sq-resid').value);
+    return {
+      questao: {
+        delineamento: delineamentoAtual,
+        tipoDados: "totais",
+        titulo,
+        nota: `Fatorial ${I} × ${J} em ${delineamentoAtual} com totais de ${r} repetições por célula.`,
+        fatorA, fatorB, niveisA, niveisB, r,
+        sqTotalInformado: Number.isFinite(sqT) ? sqT : undefined,
+        sqResidInformado: Number.isFinite(sqR) ? sqR : undefined,
+        totaisCelula
+      }
+    };
+  }
+}
+
+function obterQuestoesSalvas() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function salvarListaQuestoes(lista) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(lista));
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+function atualizarSelectSalvas() {
+  const sel = document.getElementById('select-questoes-salvas');
+  if (!sel) return;
+  const lista = obterQuestoesSalvas();
+  sel.innerHTML = `<option value="">-- Selecione uma questão salva (${lista.length}) --</option>` +
+    lista.map((item, idx) => `<option value="${idx}">${item.nomeSalvo}</option>`).join('');
+}
+
+function aplicarQuestaoPersonalizada(deveSalvar) {
+  const { questao, erro } = lerQuestaoPersonalizada();
+  const msgEl = document.getElementById('custom-msg');
+  if (erro) {
+    msgEl.className = "feedback-reacao reacao-julgamento";
+    msgEl.innerHTML = `❌ ${erro}`;
+    msgEl.classList.remove('hidden');
+    return;
+  }
+  if (deveSalvar) {
+    const lista = obterQuestoesSalvas();
+    lista.unshift({ nomeSalvo: `${questao.titulo.slice(0, 48)} (${questao.delineamento})`, questao });
+    salvarListaQuestoes(lista);
+    atualizarSelectSalvas();
+  }
+  msgEl.className = "feedback-reacao reacao-elogio";
+  msgEl.innerHTML = deveSalvar ? "💾 Questão salva no navegador e resolução gerada!" : "⚡ Resolução gerada!";
+  msgEl.classList.remove('hidden');
+  ultimaQuestaoFoiGerada = false;
+  resolverQuestao(questao);
+}
+
+function carregarQuestaoSalvaSelecionada() {
+  const idx = parseInt(document.getElementById('select-questoes-salvas').value, 10);
+  if (isNaN(idx)) return;
+  const lista = obterQuestoesSalvas();
+  if (!lista[idx]?.questao) return;
+  const q = lista[idx].questao;
+  delineamentoAtual = q.delineamento || delineamentoAtual;
+  document.getElementById('select-delineamento').value = delineamentoAtual;
+  resolverQuestao(q);
+}
+
+function excluirQuestaoSalva() {
+  const idx = parseInt(document.getElementById('select-questoes-salvas').value, 10);
+  if (isNaN(idx)) return;
+  const lista = obterQuestoesSalvas();
+  lista.splice(idx, 1);
+  salvarListaQuestoes(lista);
+  atualizarSelectSalvas();
+}
+
+function toggleResolucao() {
+  if (usuarioAtual.modoSimulado) {
+    const divs = document.querySelectorAll('.solucao-secao-revelada');
+    const algumEscondido = Array.from(divs).some(d => d.classList.contains('hidden'));
+    divs.forEach(d => algumEscondido ? d.classList.remove('hidden') : d.classList.add('hidden'));
+    return;
+  }
+  document.getElementById('resolucao-container').classList.toggle('hidden');
+}
+
+function toggleSecaoSolucao(id) {
+  const el = document.getElementById(id);
+  if (el) el.classList.toggle('hidden');
+}
+
+function baixarPdfPautado() {
+  const resEl = document.getElementById('resolucao-container');
+  const eraOculto = resEl ? resEl.classList.contains('hidden') : false;
+  if (eraOculto && resEl) resEl.classList.remove('hidden');
+  const simuladosOcultos = Array.from(document.querySelectorAll('.solucao-secao-revelada.hidden'));
+  simuladosOcultos.forEach(el => el.classList.remove('hidden'));
+  window.print();
+  if (eraOculto && resEl) resEl.classList.add('hidden');
+  simuladosOcultos.forEach(el => el.classList.add('hidden'));
+}
+
+/* =========================================================
+   MOTOR ESTATÍSTICO FATORIAL (A × B) EM DIC E DBC
+   ========================================================= */
+function gerarTextoConclusaoPadrao(q, aSig, bSig, interSig, cvInfo, CV, F_AB, fCritAB) {
+  // Estrutura fiel ao modelo do caderno (Pimentel Gomes)
+  const fraseFatorA = aSig
+    ? `Existe pelo menos um contraste entre médias dos níveis do <strong>${q.fatorA}</strong> estatisticamente diferente de zero (p &lt; 0,05).`
+    : `Não há contraste entre as médias dos níveis do <strong>${q.fatorA}</strong> estatisticamente diferente de zero (p &gt; 0,05).`;
+
+  const fraseFatorB = bSig
+    ? `Existe pelo menos um contraste entre médias dos níveis do <strong>${q.fatorB}</strong> estatisticamente diferente de zero (p &lt; 0,05).`
+    : `Não há contraste entre as médias dos níveis do <strong>${q.fatorB}</strong> estatisticamente diferente de zero (p &gt; 0,05).`;
+
+  const fraseInteracao = interSig
+    ? `A interação (<strong>${q.fatorA} × ${q.fatorB}</strong>) foi <strong>significativa</strong> (F<sub>calc</sub> = ${fmt(F_AB, 3)} vs. F<sub>tab 5%</sub> = ${fmt(fCritAB.f5, 2)}). Isto implica que o comportamento de um fator <strong>depende</strong> dos níveis do outro fator. Portanto, atuam de forma <strong>dependente</strong> (necessitando desdobramento).`
+    : `A interação (<strong>${q.fatorA} × ${q.fatorB}</strong>) foi <strong>não significativa</strong> (F<sub>calc</sub> = ${fmt(F_AB, 3)} vs. F<sub>tab 5%</sub> = ${fmt(fCritAB.f5, 2)}). Isto implica que o comportamento de um fator <strong>não depende</strong> dos níveis do outro fator. Portanto, atuam de forma <strong>independente</strong>.`;
+
+  const fraseCV = Number.isFinite(CV)
+    ? `Quanto ao coeficiente de variação (<strong>CV = ${fmt(CV, 2)}%</strong>), o experimento apresenta precisão experimental classificada como <strong>${cvInfo.nivel}</strong> (${cvInfo.faixa}).`
+    : `Como não foi fornecido o resíduo completo, o coeficiente de variação (CV) não pôde ser avaliado.`;
+
+  return `
+    <div class="conclusao-caderno">
+      <p><strong>Conclusão:</strong> ${fraseFatorA}</p>
+      <p>${fraseFatorB}</p>
+      <p>${fraseInteracao}</p>
+      <p>${fraseCV}</p>
+    </div>
+  `;
+}
+
+function resolverQuestao(q) {
+  if (!preservarCronometroAoResolver) {
+    if (usuarioAtual.modoSimulado || usuarioAtual.modoPersonalizado) iniciarCronometro(true);
+    else ocultarCronometro();
+  }
+
+  questaoAtual = q;
+  const I = q.niveisA.length;
+  const J = q.niveisB.length;
+  const r = q.tipoDados === "totais" ? (q.r || 3) : q.blocos.length;
+  const n = I * J * r;
+  const comms = getComentariosPassos();
+  const sim = usuarioAtual.modoSimulado;
+
+  const totaisCel = Array.from({ length: I }, () => Array(J).fill(0));
+  let somaGeral = 0;
+  let somaY2 = 0;
+  let totaisBloco = [];
+
+  if (q.tipoDados === "totais") {
+    for (let i = 0; i < I; i++) {
+      for (let j = 0; j < J; j++) {
+        const val = Number(q.totaisCelula[i][j]);
+        totaisCel[i][j] = val;
+        somaGeral += val;
+      }
+    }
+  } else {
+    totaisBloco = Array(r).fill(0);
+    let idx = 0;
+    for (let i = 0; i < I; i++) {
+      for (let j = 0; j < J; j++) {
+        let somaC = 0;
+        for (let k = 0; k < r; k++) {
+          const y = Number(q.matriz[idx][k]);
+          somaC += y;
+          somaGeral += y;
+          somaY2 += y * y;
+          totaisBloco[k] += y;
+        }
+        totaisCel[i][j] = somaC;
+        idx++;
+      }
+    }
+  }
+
+  const C = (somaGeral ** 2) / n;
+
+  const totaisA = q.niveisA.map((_, i) => totaisCel[i].reduce((a, b) => a + b, 0));
+  const totaisB = q.niveisB.map((_, j) => totaisCel.reduce((acc, linha) => acc + linha[j], 0));
+
+  const somaCel2 = totaisCel.flat().reduce((acc, t) => acc + t * t, 0);
+  const SQTrat = (somaCel2 / r) - C;
+
+  const somaA2 = totaisA.reduce((acc, t) => acc + t * t, 0);
+  const SQ_A = (somaA2 / (J * r)) - C;
+
+  const somaB2 = totaisB.reduce((acc, t) => acc + t * t, 0);
+  const SQ_B = (somaB2 / (I * r)) - C;
+
+  const SQ_AB = SQTrat - SQ_A - SQ_B;
+
+  const SQBloc = (delineamentoAtual === "DBC" && q.tipoDados === "bruto")
+    ? (totaisBloco.reduce((acc, b) => acc + b * b, 0) / (I * J)) - C
+    : 0;
+
+  let SQTotal, SQResid;
+  if (q.tipoDados === "bruto") {
+    SQTotal = somaY2 - C;
+    SQResid = SQTotal - SQTrat - (delineamentoAtual === "DBC" ? SQBloc : 0);
+  } else {
+    if (Number.isFinite(q.sqResidInformado)) {
+      SQResid = q.sqResidInformado;
+      SQTotal = Number.isFinite(q.sqTotalInformado) ? q.sqTotalInformado : (SQTrat + SQResid);
+    } else if (Number.isFinite(q.sqTotalInformado)) {
+      SQTotal = q.sqTotalInformado;
+      SQResid = Math.max(0.0001, SQTotal - SQTrat);
+    } else {
+      SQResid = 0;
+      SQTotal = SQTrat;
+    }
+  }
+
+  const GLBloc = delineamentoAtual === "DBC" ? (r - 1) : 0;
+  const GL_A = I - 1;
+  const GL_B = J - 1;
+  const GL_AB = GL_A * GL_B;
+  const GLTrat = (I * J) - 1;
+  const GLResid = delineamentoAtual === "DBC" ? (r - 1) * (I * J - 1) : I * J * (r - 1);
+  const GLTotal = n - 1;
+
+  const QM_A = SQ_A / GL_A;
+  const QM_B = SQ_B / GL_B;
+  const QM_AB = SQ_AB / GL_AB;
+  const QMResid = GLResid > 0 ? (SQResid / GLResid) : NaN;
+
+  const F_A = QMResid > 0 ? QM_A / QMResid : NaN;
+  const F_B = QMResid > 0 ? QM_B / QMResid : NaN;
+  const F_AB = QMResid > 0 ? QM_AB / QMResid : NaN;
+
+  const fCritA = { f5: fCrit(GL_A, GLResid, 0.05), f1: fCrit(GL_A, GLResid, 0.01) };
+  const fCritB = { f5: fCrit(GL_B, GLResid, 0.05), f1: fCrit(GL_B, GLResid, 0.01) };
+  const fCritAB = { f5: fCrit(GL_AB, GLResid, 0.05), f1: fCrit(GL_AB, GLResid, 0.01) };
+
+  const interSig = Number.isFinite(F_AB) && F_AB >= fCritAB.f5;
+  const aSig = Number.isFinite(F_A) && F_A >= fCritA.f5;
+  const bSig = Number.isFinite(F_B) && F_B >= fCritB.f5;
+
+  const mediaGeral = somaGeral / n;
+  const CV = (Number.isFinite(QMResid) && mediaGeral !== 0) ? (Math.sqrt(QMResid) / Math.abs(mediaGeral)) * 100 : NaN;
+  const cvInfo = classificarCV(CV);
+
+  function badgeSig(Fval, tab) {
+    if (!Number.isFinite(Fval) || !Number.isFinite(tab.f5)) return `<span class="sig-badge sig-no">—</span>`;
+    if (Fval >= tab.f1) return `<span class="sig-badge sig-yes">** (p &lt; 0,01)</span>`;
+    if (Fval >= tab.f5) return `<span class="sig-badge sig-yes">* (p &lt; 0,05)</span>`;
+    return `<span class="sig-badge sig-no">ns</span>`;
+  }
+
+  const mediasA = q.niveisA.map((label, i) => ({
+    label,
+    media: totaisA[i] / (J * r)
+  }));
+  const mediasB = q.niveisB.map((label, j) => ({
+    label,
+    media: totaisB[j] / (I * r)
+  }));
+
+  const testeA = aplicarTesteMedias(mediasA, QMResid, J * r, GLResid, testeMediasAtual);
+  const testeB = aplicarTesteMedias(mediasB, QMResid, I * r, GLResid, testeMediasAtual);
+
+  const desdobrAemB = q.niveisB.map((bLabel, j) => {
+    const items = q.niveisA.map((aLabel, i) => ({ label: aLabel, media: totaisCel[i][j] / r }));
+    return { bLabel, res: aplicarTesteMedias(items, QMResid, r, GLResid, testeMediasAtual) };
+  });
+
+  const desdobrBemA = q.niveisA.map((aLabel, i) => {
+    const items = q.niveisB.map((bLabel, j) => ({ label: bLabel, media: totaisCel[i][j] / r }));
+    return { aLabel, res: aplicarTesteMedias(items, QMResid, r, GLResid, testeMediasAtual) };
+  });
+
+  let htmlTabelaEnun = "";
+  if (q.tipoDados === "bruto") {
+    htmlTabelaEnun = `
+      <table>
+        <thead>
+          <tr>
+            <th>${q.fatorA}</th>
+            <th>${q.fatorB}</th>
+            ${q.blocos.map(b => `<th>${delineamentoAtual === "DBC" ? "Bloco" : "Rep."} ${b}</th>`).join('')}
+            <th>Total da célula</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${(() => {
+            let idx = 0;
+            let out = "";
+            for (let i = 0; i < I; i++) {
+              for (let j = 0; j < J; j++) {
+                out += `<tr>
+                  <td><strong>${q.niveisA[i]}</strong></td>
+                  <td><strong>${q.niveisB[j]}</strong></td>
+                  ${q.matriz[idx].map(v => `<td>${fmt(v, 2)}</td>`).join('')}
+                  <td class="total-col">${fmt(totaisCel[i][j], 2)}</td>
+                </tr>`;
+                idx++;
+              }
+            }
+            return out;
+          })()}
+        </tbody>
+      </table>
+    `;
+  } else {
+    htmlTabelaEnun = `
+      <table>
+        <thead>
+          <tr>
+            <th rowspan="2">${q.fatorA}</th>
+            <th colspan="${J}">${q.fatorB} (Totais de ${r} repetições)</th>
+            <th rowspan="2">Totais de ${q.fatorA}</th>
+          </tr>
+          <tr>
+            ${q.niveisB.map(b => `<th>${b}</th>`).join('')}
+          </tr>
+        </thead>
+        <tbody>
+          ${q.niveisA.map((a, i) => `
+            <tr>
+              <td><strong>${a}</strong></td>
+              ${totaisCel[i].map(v => `<td>${fmt(v, 2)}</td>`).join('')}
+              <td class="total-col">${fmt(totaisA[i], 2)}</td>
+            </tr>
+          `).join('')}
+          <tr class="total-row">
+            <td>Totais de ${q.fatorB}</td>
+            ${totaisB.map(tb => `<td>${fmt(tb, 2)}</td>`).join('')}
+            <td>${fmt(somaGeral, 2)}</td>
+          </tr>
+        </tbody>
+      </table>
+    `;
+  }
+
+  document.getElementById('enunciado-container').innerHTML = `
+    <h2>${q.titulo}</h2>
+    ${htmlTabelaEnun}
+    <small><em>${q.nota}</em></small>
+  `;
+
+  dadosCalculadosAtual = {
+    I, J, r, n, somaGeral, C, SQTrat, SQ_A, SQ_B, SQ_AB, SQBloc, SQTotal, SQResid,
+    GLBloc, GL_A, GL_B, GL_AB, GLTrat, GLResid, GLTotal,
+    QM_A, QM_B, QM_AB, QMResid, F_A, F_B, F_AB, mediaGeral, CV, cvInfo,
+    interSig, aSig, bSig, testeA, testeB, desdobrAemB, desdobrBemA
+  };
+
+  const sol1 = `
+    <div class="math-block">
+      • <strong>Delineamento:</strong> ${delineamentoAtual} (${delineamentoAtual === "DBC" ? "Blocos Casualizados" : "Inteiramente Casualizado"})<br>
+      • <strong>I</strong> = ${I} níveis de ${q.fatorA} (${q.niveisA.join(", ")})<br>
+      • <strong>J</strong> = ${J} níveis de ${q.fatorB} (${q.niveisB.join(", ")})<br>
+      • <strong>Combinações (I × J)</strong> = ${I * J} tratamentos &nbsp;|&nbsp;
+      <strong>r</strong> = ${r} ${delineamentoAtual === "DBC" ? "blocos" : "repetições"} &nbsp;|&nbsp;
+      <strong>n</strong> = <span class="result-highlight">${n} parcelas</span>
+    </div>
+  `;
+
+  const tabelaFaixasCV = `
+    <div style="margin-top:12px;">
+      <strong>Tabela de Classificação da Precisão Experimental pelo CV (Pimentel Gomes):</strong>
+      <table>
+        <thead>
+          <tr>
+            <th>Faixa do CV (%)</th>
+            <th>Classificação (Precisão)</th>
+            <th>O que escrever na prova</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="${Number.isFinite(CV) && CV < 10 ? 'cv-row-ativa' : ''}">
+            <td>CV &lt; 10%</td>
+            <td><strong>Ótima</strong></td>
+            <td>Precisão experimental ótima (baixa dispersão)</td>
+          </tr>
+          <tr class="${Number.isFinite(CV) && CV >= 10 && CV <= 20 ? 'cv-row-ativa' : ''}">
+            <td>10% ≤ CV ≤ 20%</td>
+            <td><strong>Boa</strong></td>
+            <td>Precisão experimental boa (dentro do esperado)</td>
+          </tr>
+          <tr class="${Number.isFinite(CV) && CV > 20 && CV <= 30 ? 'cv-row-ativa' : ''}">
+            <td>20% &lt; CV ≤ 30%</td>
+            <td><strong>Média / Regular</strong></td>
+            <td>Precisão experimental média (regular)</td>
+          </tr>
+          <tr class="${Number.isFinite(CV) && CV > 30 ? 'cv-row-ativa' : ''}">
+            <td>CV &gt; 30%</td>
+            <td><strong>Baixa</strong></td>
+            <td>Precisão experimental baixa (alta variabilidade)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  `;
+
+  const sol2 = `
+    <div class="math-block">
+      • <strong>Soma Geral (∑y)</strong> = ${fmt(somaGeral, 2)} &nbsp;|&nbsp;
+      <strong>Média Geral (Ȳ)</strong> = <span class="frac"><span>${fmt(somaGeral, 2)}</span><span>${n}</span></span> = <span class="result-highlight">${fmt(mediaGeral, 3)}</span><br>
+      • <strong>Fator de Correção (C)</strong> = <span class="frac"><span>(${fmt(somaGeral, 2)})²</span><span>${n}</span></span> = <span class="result-highlight">${fmt(C, 3)}</span><br>
+      • <strong>SQ_Tratamentos (combinações A×B)</strong> = <span class="frac"><span>∑(Total<sub>ij</sub>)²</span><span>${r}</span></span> − C = <span class="result-highlight">${fmt(SQTrat, 3)}</span><br>
+      • <strong>SQ_${q.fatorA}</strong> = <span class="frac"><span>∑(Total<sub>A</sub>)²</span><span>${J * r}</span></span> − C = <span class="result-highlight">${fmt(SQ_A, 3)}</span><br>
+      • <strong>SQ_${q.fatorB}</strong> = <span class="frac"><span>∑(Total<sub>B</sub>)²</span><span>${I * r}</span></span> − C = <span class="result-highlight">${fmt(SQ_B, 3)}</span><br>
+      • <strong>SQ_Interação (${q.fatorA} × ${q.fatorB})</strong> = SQ_Trat − SQ_A − SQ_B = <span class="result-highlight">${fmt(SQ_AB, 3)}</span><br>
+      ${delineamentoAtual === "DBC" && q.tipoDados === "bruto" ? `• <strong>SQ_Blocos</strong> = <span class="result-highlight">${fmt(SQBloc, 3)}</span><br>` : ""}
+      • <strong>SQ_Resíduo</strong> = <span class="result-highlight">${fmt(SQResid, 3)}</span> &nbsp;|&nbsp;
+      <strong>SQ_Total</strong> = <span class="result-highlight">${fmt(SQTotal, 3)}</span><br>
+      • <strong>QM_Resíduo</strong> = <span class="frac"><span>${fmt(SQResid, 3)}</span><span>${GLResid}</span></span> = <span class="result-highlight">${fmt(QMResid, 3)}</span><br>
+      • <strong>CV (%)</strong> = <span class="frac"><span>√${fmt(QMResid, 3)}</span><span>${fmt(mediaGeral, 3)}</span></span> × 100 = <span class="result-highlight">${fmt(CV, 2)}%</span>
+      → Precisão experimental: <span class="result-highlight">${cvInfo.nivel}</span> (${cvInfo.faixa})
+    </div>
+    ${tabelaFaixasCV}
+  `;
+
+  const sol3 = `
+    <table>
+      <thead>
+        <tr>
+          <th>FV</th>
+          <th>GL</th>
+          <th>SQ</th>
+          <th>QM</th>
+          <th>F<sub>calc</sub></th>
+          <th>F<sub>tab</sub> (5% / 1%)</th>
+          <th>Significância</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${delineamentoAtual === "DBC" ? `
+          <tr>
+            <td>Blocos</td>
+            <td>${GLBloc}</td>
+            <td>${q.tipoDados === "bruto" ? fmt(SQBloc, 3) : "—"}</td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+          </tr>
+        ` : ""}
+        <tr>
+          <td><strong>${q.fatorA}</strong></td>
+          <td>${GL_A}</td>
+          <td>${fmt(SQ_A, 3)}</td>
+          <td>${fmt(QM_A, 3)}</td>
+          <td><strong>${fmt(F_A, 3)}</strong></td>
+          <td>${fmt(fCritA.f5, 2)} / ${fmt(fCritA.f1, 2)}</td>
+          <td>${badgeSig(F_A, fCritA)}</td>
+        </tr>
+        <tr>
+          <td><strong>${q.fatorB}</strong></td>
+          <td>${GL_B}</td>
+          <td>${fmt(SQ_B, 3)}</td>
+          <td>${fmt(QM_B, 3)}</td>
+          <td><strong>${fmt(F_B, 3)}</strong></td>
+          <td>${fmt(fCritB.f5, 2)} / ${fmt(fCritB.f1, 2)}</td>
+          <td>${badgeSig(F_B, fCritB)}</td>
+        </tr>
+        <tr>
+          <td><strong>Interação ${q.fatorA} × ${q.fatorB}</strong></td>
+          <td>${GL_AB}</td>
+          <td>${fmt(SQ_AB, 3)}</td>
+          <td>${fmt(QM_AB, 3)}</td>
+          <td><strong>${fmt(F_AB, 3)}</strong></td>
+          <td>${fmt(fCritAB.f5, 2)} / ${fmt(fCritAB.f1, 2)}</td>
+          <td>${badgeSig(F_AB, fCritAB)}</td>
+        </tr>
+        <tr class="total-row">
+          <td>Resíduo</td>
+          <td>${GLResid}</td>
+          <td>${fmt(SQResid, 3)}</td>
+          <td>${fmt(QMResid, 3)}</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+        </tr>
+        <tr class="total-row">
+          <td>Total</td>
+          <td>${GLTotal}</td>
+          <td>${fmt(SQTotal, 3)}</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+        </tr>
+      </tbody>
+    </table>
+  `;
+
+  const nomeTeste = testeMediasAtual === "SNK" ? "SNK (5%)" : "Tukey (5%)";
+  let sol4 = "";
+
+  if (interSig) {
+    const infoDmsA = testeMediasAtual === "SNK"
+      ? desdobrAemB[0]?.res.amplitudesSNK.map(a => `p=${a.p}: ${fmt(a.dms, 2)}`).join(" | ")
+      : `DMS = ${fmt(desdobrAemB[0]?.res.dms || 0, 2)}`;
+    const infoDmsB = testeMediasAtual === "SNK"
+      ? desdobrBemA[0]?.res.amplitudesSNK.map(a => `p=${a.p}: ${fmt(a.dms, 2)}`).join(" | ")
+      : `DMS = ${fmt(desdobrBemA[0]?.res.dms || 0, 2)}`;
+
+    sol4 += `
+      <div class="math-block">
+        <strong>Interação ${q.fatorA} × ${q.fatorB} SIGNIFICATIVA a 5%!</strong><br>
+        Como os fatores atuam de forma dependente, faz-se o desdobramento aplicando o teste <strong>${nomeTeste}</strong> (r = ${r} observações por média de célula):
+      </div>
+      <div class="grid-2col">
+        <div class="math-block">
+          <strong>Desdobramento de ${q.fatorA} dentro de cada nível de ${q.fatorB}</strong><br>
+          <small>(${infoDmsA})</small><br>
+          ${desdobrAemB.map(d => `
+            <div style="margin-top:6px;">
+              <em>Em ${q.fatorB} = ${d.bLabel}:</em>
+              ${d.res.lista.map(it => `<strong>${it.label}</strong> (${fmt(it.media, 2)} ${it.letras})`).join(" | ")}
+            </div>
+          `).join("")}
+        </div>
+        <div class="math-block">
+          <strong>Desdobramento de ${q.fatorB} dentro de cada nível de ${q.fatorA}</strong><br>
+          <small>(${infoDmsB})</small><br>
+          ${desdobrBemA.map(d => `
+            <div style="margin-top:6px;">
+              <em>Em ${q.fatorA} = ${d.aLabel}:</em>
+              ${d.res.lista.map(it => `<strong>${it.label}</strong> (${fmt(it.media, 2)} ${it.letras})`).join(" | ")}
+            </div>
+          `).join("")}
+        </div>
+      </div>
+    `;
+  } else {
+    const infoDmsA = testeMediasAtual === "SNK"
+      ? testeA.amplitudesSNK.map(a => `p=${a.p}: ${fmt(a.dms, 2)}`).join(" | ")
+      : `DMS = ${fmt(testeA.dms, 2)}`;
+    const infoDmsB = testeMediasAtual === "SNK"
+      ? testeB.amplitudesSNK.map(a => `p=${a.p}: ${fmt(a.dms, 2)}`).join(" | ")
+      : `DMS = ${fmt(testeB.dms, 2)}`;
+
+    sol4 += `
+      <div class="math-block">
+        <strong>Interação ${q.fatorA} × ${q.fatorB} NÃO SIGNIFICATIVA a 5%!</strong><br>
+        Como os fatores atuam de forma independente, comparam-se apenas as médias marginais dos fatores que deram significativos pelo teste <strong>${nomeTeste}</strong>:
+      </div>
+      <div class="grid-2col">
+        <div class="math-block">
+          <strong>${q.fatorA}</strong> (${aSig ? `Significativo → ${nomeTeste}` : "Não significativo (ns) — médias não diferem"}):<br>
+          <small>(n = ${J * r} obs/média | ${infoDmsA})</small><br>
+          ${testeA.lista.map(it => `• <strong>${it.label}</strong>: ${fmt(it.media, 2)} ${aSig ? `<strong>${it.letras}</strong>` : ""}`).join("<br>")}
+        </div>
+        <div class="math-block">
+          <strong>${q.fatorB}</strong> (${bSig ? `Significativo → ${nomeTeste}` : "Não significativo (ns) — médias não diferem"}):<br>
+          <small>(n = ${I * r} obs/média | ${infoDmsB})</small><br>
+          ${testeB.lista.map(it => `• <strong>${it.label}</strong>: ${fmt(it.media, 2)} ${bSig ? `<strong>${it.letras}</strong>` : ""}`).join("<br>")}
+        </div>
+      </div>
+    `;
+  }
+
+  const sol5 = gerarTextoConclusaoPadrao(q, aSig, bSig, interSig, cvInfo, CV, F_AB, fCritAB);
+
+  function montarPasso(num, titulo, meme, anta, sol, simHtml, fnConferir) {
+    if (!sim) {
+      return `
+        <div class="step-section">
+          <div class="step-title"><span>${titulo}</span><span class="meme-note">${meme}</span></div>
+          ${anta}
+          ${sol}
+        </div>
+      `;
+    }
+    return `
+      <div class="step-section">
+        <div class="step-title"><span>${titulo}</span><span class="meme-note">${meme}</span></div>
+        <div class="simulado-painel">
+          ${simHtml}
+          <div class="sim-actions">
+            <button class="btn-conferir" onclick="${fnConferir}">✅ Conferir Seção</button>
+            <button class="btn-ver-secao" onclick="toggleSecaoSolucao('rev-f${num}')">🔍 Ver Resolução Desta Seção</button>
+          </div>
+          <div id="fb-f${num}" class="feedback-reacao hidden"></div>
+          <div id="rev-f${num}" class="solucao-secao-revelada hidden">${sol}</div>
+        </div>
+      </div>
+    `;
+  }
+
+  const sim1 = `
+    <div class="inputs-grid">
+      <div class="input-item"><label>Níveis de A (I)</label><input id="f-s1-i" placeholder="Ex: 3"></div>
+      <div class="input-item"><label>Níveis de B (J)</label><input id="f-s1-j" placeholder="Ex: 2"></div>
+      <div class="input-item"><label>n (total parcelas)</label><input id="f-s1-n" placeholder="Ex: 24"></div>
+    </div>
+  `;
+
+  const sim2 = `
+    <div class="inputs-grid">
+      <div class="input-item"><label>SQ_A</label><input id="f-s2-sqa" placeholder="0,000"></div>
+      <div class="input-item"><label>SQ_B</label><input id="f-s2-sqb" placeholder="0,000"></div>
+      <div class="input-item"><label>SQ_AB (Interação)</label><input id="f-s2-sqab" placeholder="0,000"></div>
+      <div class="input-item"><label>CV (%)</label><input id="f-s2-cv" placeholder="0,00"></div>
+    </div>
+  `;
+
+  const sim3 = `
+    <div class="inputs-grid">
+      <div class="input-item"><label>F_calc Fator A</label><input id="f-s3-fa" placeholder="0,000"></div>
+      <div class="input-item"><label>F_calc Fator B</label><input id="f-s3-fb" placeholder="0,000"></div>
+      <div class="input-item"><label>F_calc Interação A×B</label><input id="f-s3-fab" placeholder="0,000"></div>
+    </div>
+  `;
+
+  const sim4 = `<p style="margin:0 0 8px;">Calcule a DMS máxima (${nomeTeste}) para as médias marginais de A e B:</p><div class="inputs-grid"><div class="input-item"><label>DMS ${nomeTeste} A</label><input id="f-s4-dmsa" placeholder="0,00"></div><div class="input-item"><label>DMS ${nomeTeste} B</label><input id="f-s4-dmsb" placeholder="0,00"></div></div>`;
+  const sim5 = `<p style="margin:0 0 8px;">Monte a conclusão seguindo o modelo padrão (Fator A, Fator B, Interação e CV) e clique abaixo para conferir:</p>`;
+
+  document.getElementById('resolucao-container').innerHTML =
+    montarPasso(1, `1º Passo: Estrutura Fatorial (${delineamentoAtual})`, comms.p1, caixaAnta(comms.antaIntro, [
+      `<code>I = ${I}</code> e <code>J = ${J}</code> → são <code>${I * J}</code> combinações de tratamentos.`,
+      `<code>n = I × J × r = ${n}</code> parcelas ao todo.`
+    ]), sol1, sim1, "conferirF1()") +
+    montarPasso(2, "2º Passo: Somas de Quadrados (SQ_A, SQ_B, SQ_AB), CV e Precisão", comms.p2, caixaAnta(comms.antaIntro, [
+      `<code>SQ_A = (∑T_A²) / (J·r) − C</code>; <code>SQ_B = (∑T_B²) / (I·r) − C</code>.`,
+      `<code>SQ_Trat = (∑T_ij²) / r − C</code> e <code>SQ_AB = SQ_Trat − SQ_A − SQ_B</code>.`,
+      `<code>CV (%) = (√QM_Resíduo ÷ Média Geral) × 100</code> → classifica a precisão em <strong>Ótima (&lt;10%)</strong>, <strong>Boa (10–20%)</strong>, <strong>Média (20–30%)</strong> ou <strong>Baixa (&gt;30%)</strong>.`
+    ]), sol2, sim2, "conferirF2()") +
+    montarPasso(3, "3º Passo: Quadro da ANAVA Fatorial e Testes F", comms.p3, caixaAnta(comms.antaIntro, [
+      `<code>QM = SQ ÷ GL</code> e <code>F_calc = QM ÷ QM_Resíduo</code>.`,
+      `Compara cada <code>F_calc</code> com o <code>F_tab</code> correspondente aos seus GL.`
+    ]), sol3, sim3, "conferirF3()") +
+    montarPasso(4, `4º Passo: Teste de Comparação de Médias — ${nomeTeste}`, comms.p4, caixaAnta(comms.antaIntro, [
+      `<strong>Tukey (5%):</strong> usa uma única DMS para todas as comparações entre pares de médias.`,
+      `<strong>SNK (5%):</strong> ordena as médias e usa DMS que varia conforme o número de médias abrangidas no intervalo (<code>p = 2, 3, ..., k</code>).`,
+      `Se a interação <code>A×B</code> for significativa, desdobre um fator dentro de cada nível do outro (usando <code>r = ${r}</code> no denominador do erro padrão).`
+    ]), sol4, sim4, "conferirF4()") +
+    montarPasso(5, "5º Passo: Conclusão (Modelo Padrão de Prova)", comms.p5, caixaAnta(comms.antaIntro, [
+      `<strong>Quando dá significativo (F<sub>calc</sub> ≥ F<sub>tab 5%</sub>):</strong> <em>"Existe pelo menos um contraste entre médias dos níveis do fator X estatisticamente diferente de zero."</em>`,
+      `<strong>Quando dá não significativo (ns):</strong> <em>"Não há contraste entre as médias dos níveis do fator X estatisticamente diferente de zero."</em>`,
+      `<strong>Interação:</strong> se <code>ns</code> → <em>"atuam de forma independente"</em>; se <code>*</code> ou <code>**</code> → <em>"atuam de forma dependente"</em>.`
+    ]), sol5, sim5, "conferirF5()");
+}
+
+function conferirF1() {
+  const d = dadosCalculadosAtual;
+  let ac = 0;
+  [["f-s1-i", d.I], ["f-s1-j", d.J], ["f-s1-n", d.n]].forEach(([id, v]) => {
+    const ok = Math.abs(parseNumBR(document.getElementById(id).value) - v) <= 0.01;
+    document.getElementById(id).className = ok ? "ok" : "err";
+    if (ok) ac++;
+  });
+  const fb = document.getElementById("fb-f1");
+  fb.className = `feedback-reacao ${ac === 3 ? "reacao-elogio" : "reacao-julgamento"}`;
+  fb.innerHTML = `Acertou ${ac} de 3 no 1º Passo, ${usuarioAtual.nome}!`;
+  fb.classList.remove("hidden");
+}
+
+function conferirF2() {
+  const d = dadosCalculadosAtual;
+  let ac = 0;
+  const pares = [["f-s2-sqa", d.SQ_A], ["f-s2-sqb", d.SQ_B], ["f-s2-sqab", d.SQ_AB]];
+  if (Number.isFinite(d.CV)) pares.push(["f-s2-cv", d.CV]);
+  pares.forEach(([id, v]) => {
+    const u = parseNumBR(document.getElementById(id).value);
+    const ok = Number.isFinite(u) && Math.abs(u - v) <= Math.max(0.15, Math.abs(v) * 0.015);
+    document.getElementById(id).className = ok ? "ok" : "err";
+    if (ok) ac++;
+  });
+  const fb = document.getElementById("fb-f2");
+  fb.className = `feedback-reacao ${ac === pares.length ? "reacao-elogio" : "reacao-julgamento"}`;
+  fb.innerHTML = `Acertou ${ac} de ${pares.length} no 2º Passo!`;
+  fb.classList.remove("hidden");
+}
+
+function conferirF3() {
+  const d = dadosCalculadosAtual;
+  let ac = 0;
+  const pares = [["f-s3-fa", d.F_A], ["f-s3-fb", d.F_B], ["f-s3-fab", d.F_AB]];
+  pares.forEach(([id, v]) => {
+    const u = parseNumBR(document.getElementById(id).value);
+    const ok = Number.isFinite(u) && Math.abs(u - v) <= Math.max(0.15, Math.abs(v) * 0.02);
+    document.getElementById(id).className = ok ? "ok" : "err";
+    if (ok) ac++;
+  });
+  const fb = document.getElementById("fb-f3");
+  fb.className = `feedback-reacao ${ac === 3 ? "reacao-elogio" : "reacao-julgamento"}`;
+  fb.innerHTML = `Acertou ${ac} de 3 no Teste F!`;
+  fb.classList.remove("hidden");
+}
+
+function conferirF4() {
+  const d = dadosCalculadosAtual;
+  let ac = 0;
+  const pares = [["f-s4-dmsa", d.testeA.dms], ["f-s4-dmsb", d.testeB.dms]];
+  pares.forEach(([id, v]) => {
+    const u = parseNumBR(document.getElementById(id).value);
+    const ok = Number.isFinite(u) && Math.abs(u - v) <= Math.max(0.25, Math.abs(v) * 0.08);
+    document.getElementById(id).className = ok ? "ok" : "err";
+    if (ok) ac++;
+  });
+  const fb = document.getElementById("fb-f4");
+  fb.className = `feedback-reacao ${ac === 2 ? "reacao-elogio" : "reacao-julgamento"}`;
+  fb.innerHTML = `Conferiu ${ac} de 2 estimativas de DMS (${testeMediasAtual})!`;
+  fb.classList.remove("hidden");
+}
+
+function conferirF5() {
+  const fb = document.getElementById("fb-f5");
+  fb.className = "feedback-reacao reacao-elogio";
+  fb.innerHTML = `Confira o texto da conclusão no modelo da aula logo abaixo, ${usuarioAtual.nome}!`;
+  fb.classList.remove("hidden");
+  toggleSecaoSolucao("rev-f5");
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UTI de Estatística Experimental — Operação Salva-Semestre</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Fira+Code:wght@400;600;700&family=Inter:wght@400;600;800;900&display=swap');
+
+  :root {
+    --bg-dark: #0e0b0d;
+    --bg-dot: #261d22;
+    --panel: #191317;
+    --neon-pink: #ff1e6e;
+    --neon-orange: #ff5500;
+    --neon-yellow: #ffd43b;
+    --neon-cyan: #15aabf;
+    --text-main: #f8f9fa;
+    --text-muted: #adb5bd;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-dark);
+    background-image:
+      radial-gradient(var(--bg-dot) 1.5px, transparent 1.5px),
+      linear-gradient(135deg, rgba(255, 30, 110, 0.1), rgba(255, 85, 0, 0.08));
+    background-size: 20px 20px, 100% 100%;
+    color: var(--text-main);
+    font-family: 'Inter', sans-serif;
+    padding: 22px 16px 50px;
+    overflow-x: hidden;
+  }
+
+  .ticker {
+    max-width: 960px;
+    margin: 0 auto 18px;
+    background: #2b0714;
+    border: 2px dashed var(--neon-pink);
+    border-radius: 999px;
+    padding: 8px 16px;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #ffadd2;
+    text-align: center;
+    box-shadow: 0 0 22px rgba(255, 30, 110, 0.3);
+  }
+
+  .hero {
+    max-width: 960px;
+    margin: 0 auto 28px;
+    background: linear-gradient(145deg, #21121b 0%, #140f13 100%);
+    border: 3px dashed var(--neon-orange);
+    border-radius: 18px;
+    padding: 28px 24px;
+    text-align: center;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.75);
+  }
+
+  .hero-tag {
+    display: inline-block;
+    background: #3b0a1a;
+    border: 1px solid var(--neon-pink);
+    color: var(--neon-yellow);
+    font-family: 'Fira Code', monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+  }
+
+  .hero h1 {
+    font-family: 'Inter', sans-serif;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
+    font-size: clamp(1.75rem, 4.8vw, 2.8rem);
+    margin: 6px 0 12px;
+    color: #fff;
+    text-shadow: 3px 3px 0 var(--neon-pink), -2px -2px 0 #000;
+    line-height: 1.1;
+  }
+
+  .hero p {
+    max-width: 700px;
+    margin: 0 auto;
+    color: #dee2e6;
+    font-size: 0.98rem;
+    line-height: 1.55;
+  }
+
+  .chaos-pills {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.78rem;
+  }
+
+  .chaos-pills span {
+    background: rgba(0, 0, 0, 0.55);
+    border: 1px solid rgba(255, 212, 59, 0.45);
+    color: var(--neon-yellow);
+    padding: 4px 10px;
+    border-radius: 8px;
+    transform: rotate(-1deg);
+  }
+
+  .chaos-pills span:nth-child(even) {
+    transform: rotate(1.2deg);
+    border-color: rgba(21, 170, 191, 0.55);
+    color: #99e9f2;
+  }
+
+  .grid-modos {
+    max-width: 960px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  @media (max-width: 760px) {
+    .grid-modos {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .card-modo {
+    background: var(--panel);
+    border-radius: 16px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.16s ease, box-shadow 0.2s ease;
+  }
+
+  .card-fatorial {
+    border: 3px solid var(--neon-pink);
+    box-shadow: 0 12px 30px rgba(255, 30, 110, 0.22);
+  }
+
+  .card-regressao {
+    border: 3px solid var(--neon-cyan);
+    box-shadow: 0 12px 30px rgba(21, 170, 191, 0.22);
+  }
+
+  .card-modo:hover {
+    transform: translateY(-5px) rotate(-0.4deg);
+  }
+
+  .card-regressao:hover {
+    transform: translateY(-5px) rotate(0.4deg);
+  }
+
+  .meme-stage {
+    background: #fdfbf7;
+    border: 2px solid #18181b;
+    border-radius: 12px;
+    padding: 12px;
+    text-align: center;
+    margin-bottom: 16px;
+    box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.55);
+  }
+
+  .meme-caption {
+    font-family: 'Inter', sans-serif;
+    font-weight: 900;
+    font-size: 0.85rem;
+    letter-spacing: 0.2px;
+    color: #111;
+    background: var(--neon-yellow);
+    border: 2px solid #111;
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 6px;
+    margin-top: 6px;
+    text-transform: uppercase;
+  }
+
+  .card-modo h2 {
+    font-family: 'Inter', sans-serif;
+    font-weight: 900;
+    font-size: 1.45rem;
+    margin: 0 0 8px;
+    color: #fff;
+  }
+
+  .card-modo .desc {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    margin: 0 0 14px;
+  }
+
+  .topicos {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 20px;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.8rem;
+    color: #e9ecef;
+  }
+
+  .topicos li {
+    margin-bottom: 6px;
+    padding-left: 20px;
+    position: relative;
+  }
+
+  .topicos li::before {
+    content: "💀";
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+
+  .btn-abrir {
+    display: block;
+    width: 100%;
+    text-align: center;
+    text-decoration: none;
+    font-family: 'Inter', sans-serif;
+    font-weight: 900;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    padding: 14px 18px;
+    border-radius: 10px;
+    transition: transform 0.1s ease, filter 0.15s ease;
+  }
+
+  .btn-abrir:active {
+    transform: scale(0.98);
+  }
+
+  .btn-abrir:hover {
+    filter: brightness(1.08);
+  }
+
+  .btn-fatorial {
+    background: var(--neon-pink);
+    color: #fff;
+    box-shadow: 0 4px 0 #9e0b4a;
+  }
+
+  .btn-regressao {
+    background: var(--neon-cyan);
+    color: #07191c;
+    box-shadow: 0 4px 0 #0b7285;
+  }
+
+  .creditos-footer {
+    max-width: 960px;
+    margin: 28px auto 0;
+    background: #161315;
+    border: 1.5px dashed #495057;
+    border-radius: 12px;
+    padding: 16px 20px;
+    font-size: 0.88rem;
+    color: #dee2e6;
+    text-align: center;
+    line-height: 1.65;
+  }
+
+  .creditos-footer strong {
+    color: var(--neon-yellow);
+  }
+
+  .creditos-links {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.82rem;
+  }
+
+  .creditos-links a {
+    color: #99e9f2;
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    padding: 5px 12px;
+    border-radius: 8px;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+
+  .creditos-links a:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: var(--neon-yellow);
+    color: var(--neon-yellow);
+  }
+</style>
+</head>
+<body>
+
+  <div class="ticker">
+    🚨 UTI DE ESTATÍSTICA EXPERIMENTAL — SE VOCÊ SE FUDEU NA P1 E TÁ PEDINDO ARREGO NA P2, SENTA E BORA FAZER CONTA 🚨
+  </div>
+
+  <header class="hero">
+    <div class="hero-tag">OPERAÇÃO NÃO-VOU-FAZER-ESSA-MATÉRIA-DE-NOVO</div>
+    <h1>🦜 Levou ferro na P1 e tá implorando por nota na P2?</h1>
+    <p>Bem-vindo ao modo desespero. Escolhe aí o assunto da prova e treina como se sua vida dependesse disso.</p>
+    <div class="chaos-pills">
+      <span>Nota na P1: humilhante</span>
+      <span>Meta na P2: sobreviver</span>
+      <span>Tukey / SNK sem erro</span>
+      <span>Polinômio na marra</span>
+    </div>
+  </header>
+
+  <main class="grid-modos">
+    <!-- CARD FATORIAL -->
+    <section class="card-modo card-fatorial">
+      <div>
+        <div class="meme-stage">
+          <svg viewBox="0 0 260 120" width="240" height="110" role="img" aria-label="Calopsita em surto vendo interação significativa">
+            <rect x="6" y="6" width="248" height="108" rx="10" fill="#ffe3e3" stroke="#18181b" stroke-width="2"/>
+            <!-- Topete em pé de surto -->
+            <path d="M122,38 Q112,12 96,10 Q114,22 118,38" fill="#ffd43b" stroke="#18181b" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M126,38 Q128,10 144,12 Q132,24 129,38" fill="#ffd43b" stroke="#18181b" stroke-width="2.2" stroke-linejoin="round"/>
+            <!-- Cabeça -->
+            <ellipse cx="126" cy="68" rx="34" ry="32" fill="#dee2e6" stroke="#18181b" stroke-width="2.5"/>
+            <ellipse cx="126" cy="84" rx="24" ry="15" fill="#f1f3f5"/>
+            <!-- Bochechas laranjas -->
+            <circle cx="104" cy="68" r="8" fill="#ff7900" opacity="0.9"/>
+            <circle cx="148" cy="68" r="8" fill="#ff7900" opacity="0.9"/>
+            <!-- Olhos arregalados em pânico -->
+            <circle cx="112" cy="57" r="9.5" fill="#fff" stroke="#18181b" stroke-width="2"/>
+            <circle cx="140" cy="57" r="9.5" fill="#fff" stroke="#18181b" stroke-width="2"/>
+            <circle cx="112" cy="57" r="3" fill="#111"/>
+            <circle cx="140" cy="57" r="3" fill="#111"/>
+            <!-- Bico -->
+            <polygon points="120,64 132,64 126,75" fill="#fcc419" stroke="#18181b" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M122,74 Q126,79 129,74" fill="none" stroke="#18181b" stroke-width="2"/>
+            <!-- Balão -->
+            <rect x="170" y="16" width="78" height="32" rx="6" fill="#fff" stroke="#18181b" stroke-width="2"/>
+            <text x="209" y="36" text-anchor="middle" font-family="Fira Code, monospace" font-size="10.5" font-weight="700" fill="#c92a2a">DESDOBRA A×B</text>
+          </svg>
+          <div class="meme-caption">"TÔ PEDINDO ARREGO E A INTERAÇÃO DEU SIG"</div>
+        </div>
+
+        <h2>🔀 Esquema Fatorial (A × B)</h2>
+        <p class="desc">Pra não zerar o quadro da ANAVA fatorial nem travar na hora de desdobrar média com Tukey ou SNK a 5%.</p>
+        <ul class="topicos">
+          <li>SQ_A, SQ_B, SQ_AB e F_calc sem misturar GL</li>
+          <li>Tukey (5%) ou SNK (5%) + desdobramento</li>
+          <li>Faixa de CV + conclusão exata no padrão da prova</li>
+        </ul>
+      </div>
+      <a class="btn-abrir btn-fatorial" href="fatorial.html">🦜 Treinar Fatorial Antes da P2</a>
+    </section>
+
+    <!-- CARD REGRESSÃO -->
+    <section class="card-modo card-regressao">
+      <div>
+        <div class="meme-stage">
+          <svg viewBox="0 0 260 120" width="240" height="110" role="img" aria-label="Calopsita julgando quem não sabe fazer regressão">
+            <rect x="6" y="6" width="248" height="108" rx="10" fill="#e3fafc" stroke="#18181b" stroke-width="2"/>
+            <!-- Topete -->
+            <path d="M124,38 Q116,13 102,12 Q117,23 121,38" fill="#ffd43b" stroke="#18181b" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M128,38 Q132,14 146,15 Q134,25 131,38" fill="#ffd43b" stroke="#18181b" stroke-width="2.2" stroke-linejoin="round"/>
+            <!-- Cabeça -->
+            <ellipse cx="126" cy="68" rx="34" ry="32" fill="#ced4da" stroke="#18181b" stroke-width="2.5"/>
+            <!-- Bochechas laranjas -->
+            <circle cx="104" cy="68" r="8" fill="#ff7900" opacity="0.88"/>
+            <circle cx="148" cy="68" r="8" fill="#ff7900" opacity="0.88"/>
+            <!-- Olhos de quem sabe que você vai errar -->
+            <circle cx="112" cy="57" r="9" fill="#fff3bf" stroke="#18181b" stroke-width="2"/>
+            <circle cx="140" cy="57" r="9" fill="#fff3bf" stroke="#18181b" stroke-width="2"/>
+            <circle cx="112" cy="57" r="3" fill="#111"/>
+            <circle cx="140" cy="57" r="3" fill="#111"/>
+            <line x1="102" y1="53" x2="121" y2="56" stroke="#18181b" stroke-width="2.3"/>
+            <line x1="131" y1="56" x2="150" y2="53" stroke="#18181b" stroke-width="2.3"/>
+            <!-- Bico -->
+            <polygon points="120,64 132,64 126,75" fill="#fcc419" stroke="#18181b" stroke-width="2" stroke-linejoin="round"/>
+            <!-- Balão -->
+            <rect x="10" y="16" width="82" height="32" rx="6" fill="#fff" stroke="#18181b" stroke-width="2"/>
+            <text x="51" y="36" text-anchor="middle" font-family="Fira Code, monospace" font-size="10.5" font-weight="700" fill="#0b7285">CADÊ O R²?</text>
+          </svg>
+          <div class="meme-caption">"ERRA O CONTRASTE ORTOGONAL DE NOVO PRA TU VER"</div>
+        </div>
+
+        <h2>📈 Regressão Polinomial</h2>
+        <p class="desc">Pra parar de chutar se o modelo é linear ou quadrático e acertar a equação ajustada na dose original.</p>
+        <ul class="topicos">
+          <li>SQ_Linear, SQ_Quadrática e Falta de Ajuste</li>
+          <li>Equação ajustada no X real + R² (%)</li>
+          <li>Gráfico da curva + simulado cronometrado</li>
+        </ul>
+      </div>
+      <a class="btn-abrir btn-regressao" href="regressao.html">🦜 Treinar Regressão Antes da P2</a>
+    </section>
+  </main>
+
+  <footer class="creditos-footer">
+    <div>Desenvolvido por <strong>Gaby Souza</strong> 🦜</div>
+    <div class="creditos-links">
+      <a href="https://wa.me/5581985662589" target="_blank" rel="noopener noreferrer">📱 WhatsApp: (81) 98566-2589</a>
+      <a href="mailto:gabygryphon@gmail.com">✉️ E-mail: gabygryphon@gmail.com</a>
+    </div>
+  </footer>
+
+</body>
+</html>
