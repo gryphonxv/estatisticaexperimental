@@ -250,47 +250,13 @@
     transform: scale(0.97);
   }
 
-  .btn-original {
-    background: #339af0;
-    color: #fff;
-    box-shadow: 0 4px 0 #1864ab;
-  }
-
-  .btn-random {
-    background: var(--accent-panic);
-    color: #fff;
-    box-shadow: 0 4px 0 var(--accent-sombra);
-  }
-
-  .btn-simulado {
-    background: #9c36b5;
-    color: #fff;
-    box-shadow: 0 4px 0 #5f3dc4;
-  }
-
-  .btn-custom {
-    background: #f59f00;
-    color: #1a1615;
-    box-shadow: 0 4px 0 #b87700;
-  }
-
-  .btn-toggle {
-    background: #40c057;
-    color: #fff;
-    box-shadow: 0 4px 0 #2b8a3e;
-  }
-
-  .btn-pdf {
-    background: #e64980;
-    color: #fff;
-    box-shadow: 0 4px 0 #a61e4d;
-  }
-
-  .btn-reset {
-    background: #868e96;
-    color: #fff;
-    box-shadow: 0 4px 0 #495057;
-  }
+  .btn-original { background: #339af0; color: #fff; box-shadow: 0 4px 0 #1864ab; }
+  .btn-random { background: var(--accent-panic); color: #fff; box-shadow: 0 4px 0 var(--accent-sombra); }
+  .btn-simulado { background: #9c36b5; color: #fff; box-shadow: 0 4px 0 #5f3dc4; }
+  .btn-custom { background: #f59f00; color: #1a1615; box-shadow: 0 4px 0 #b87700; }
+  .btn-toggle { background: #40c057; color: #fff; box-shadow: 0 4px 0 #2b8a3e; }
+  .btn-pdf { background: #e64980; color: #fff; box-shadow: 0 4px 0 #a61e4d; }
+  .btn-reset { background: #868e96; color: #fff; box-shadow: 0 4px 0 #495057; }
 
   .editor-custom-box {
     background: var(--painel-bg);
@@ -385,25 +351,9 @@
     border-color: #e67700;
   }
 
-  .btn-salvar {
-    background: #2f9e44;
-    color: #fff;
-    box-shadow: 0 3px 0 #1b5e20;
-  }
-
-  .btn-gerar-custom {
-    background: #f59f00;
-    color: #1a1615;
-    box-shadow: 0 3px 0 #b87700;
-  }
-
-  .btn-excluir {
-    background: #c92a2a;
-    color: #fff;
-    padding: 8px 12px;
-    font-size: 0.82rem;
-    box-shadow: 0 3px 0 #7a1212;
-  }
+  .btn-salvar { background: #2f9e44; color: #fff; box-shadow: 0 3px 0 #1b5e20; }
+  .btn-gerar-custom { background: #f59f00; color: #1a1615; box-shadow: 0 3px 0 #b87700; }
+  .btn-excluir { background: #c92a2a; color: #fff; padding: 8px 12px; font-size: 0.82rem; box-shadow: 0 3px 0 #7a1212; }
 
   .caderno {
     background-color: var(--papel-caderno);
@@ -465,21 +415,9 @@
     word-break: break-word;
   }
 
-  th {
-    background-color: #e9ecef;
-    font-weight: 700;
-  }
-
-  .total-col, .total-row {
-    background-color: #f8f9fa;
-    font-weight: 700;
-  }
-
-  .cv-row-ativa {
-    background-color: #fff3bf !important;
-    font-weight: 800;
-    color: #5c4300;
-  }
+  th { background-color: #e9ecef; font-weight: 700; }
+  .total-col, .total-row { background-color: #f8f9fa; font-weight: 700; }
+  .cv-row-ativa { background-color: #fff3bf !important; font-weight: 800; color: #5c4300; }
 
   .step-section {
     margin-bottom: 32px;
@@ -519,7 +457,7 @@
     border: 2px solid var(--anta-borda);
     border-left: 7px solid var(--anta-texto);
     border-radius: 6px;
-    padding: 12px 16px;
+    padding: 14px 16px;
     margin: 12px 0 16px 0;
     color: #2b1338;
     box-shadow: 3px 3px 0px rgba(134, 46, 156, 0.12);
@@ -530,7 +468,7 @@
     font-weight: 700;
     font-size: 1.05rem;
     color: var(--anta-texto);
-    margin-bottom: 6px;
+    margin-bottom: 8px;
     display: flex;
     align-items: center;
     gap: 6px;
@@ -540,21 +478,79 @@
     margin: 6px 0 0 0;
     padding-left: 20px;
     font-family: 'Inter', sans-serif;
-    font-size: 0.9rem;
-    line-height: 1.5;
+    font-size: 0.92rem;
+    line-height: 1.7;
   }
 
   .anta-box li {
-    margin-bottom: 4px;
+    margin-bottom: 8px;
   }
 
-  .anta-box code {
-    background: rgba(134, 46, 156, 0.12);
-    color: var(--anta-texto);
-    padding: 1px 5px;
-    border-radius: 4px;
-    font-family: 'Fira Code', monospace;
-    font-weight: 600;
+  /* Tipografia Matemática Formatada */
+  .math-eq {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    font-family: 'Cambria Math', 'Times New Roman', Georgia, serif;
+    font-size: 1.05em;
+    color: #102a52;
+    background: rgba(255, 255, 255, 0.72);
+    padding: 3px 8px;
+    border-radius: 5px;
+    border: 1px solid rgba(26, 60, 110, 0.18);
+    vertical-align: middle;
+    margin: 2px 0;
+  }
+
+  .anta-box .math-eq {
+    color: #4a1263;
+    background: rgba(255, 255, 255, 0.85);
+    border-color: rgba(134, 46, 156, 0.25);
+  }
+
+  .math-var {
+    font-style: italic;
+  }
+
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    vertical-align: middle;
+    text-align: center;
+    margin: 0 3px;
+    font-size: 0.92em;
+    line-height: 1.15;
+  }
+
+  .frac > span:first-child {
+    border-bottom: 1.5px solid currentColor;
+    padding: 0 5px 2px 5px;
+  }
+
+  .frac > span:last-child {
+    padding: 2px 5px 0 5px;
+  }
+
+  .sqrt-wrap {
+    display: inline-flex;
+    align-items: stretch;
+    vertical-align: middle;
+  }
+
+  .sqrt-sign {
+    font-size: 1.15em;
+    line-height: 1;
+    padding-right: 1px;
+  }
+
+  .sqrt-body {
+    border-top: 1.4px solid currentColor;
+    padding: 1px 3px 0 2px;
+  }
+
+  .overline {
+    text-decoration: overline;
   }
 
   .conclusao-caderno {
@@ -570,13 +566,8 @@
     box-shadow: 3px 3px 0px rgba(26, 60, 110, 0.12);
   }
 
-  .conclusao-caderno p {
-    margin: 0 0 10px 0;
-  }
-
-  .conclusao-caderno p:last-child {
-    margin-bottom: 0;
-  }
+  .conclusao-caderno p { margin: 0 0 10px 0; }
+  .conclusao-caderno p:last-child { margin-bottom: 0; }
 
   .simulado-painel {
     background: #ffffff;
@@ -615,15 +606,8 @@
     background: #fdfbf7;
   }
 
-  .input-item input.ok {
-    border-color: #2b8a3e;
-    background: #ebfbee;
-  }
-
-  .input-item input.err {
-    border-color: #c92a2a;
-    background: #fff5f5;
-  }
+  .input-item input.ok { border-color: #2b8a3e; background: #ebfbee; }
+  .input-item input.err { border-color: #c92a2a; background: #fff5f5; }
 
   .sim-actions {
     display: flex;
@@ -632,21 +616,8 @@
     align-items: center;
   }
 
-  .btn-conferir {
-    background: #862e9c;
-    color: #fff;
-    padding: 9px 15px;
-    font-size: 0.85rem;
-    box-shadow: 0 3px 0 #5f3dc4;
-  }
-
-  .btn-ver-secao {
-    background: #1864ab;
-    color: #fff;
-    padding: 9px 15px;
-    font-size: 0.85rem;
-    box-shadow: 0 3px 0 #104273;
-  }
+  .btn-conferir { background: #862e9c; color: #fff; padding: 9px 15px; font-size: 0.85rem; box-shadow: 0 3px 0 #5f3dc4; }
+  .btn-ver-secao { background: #1864ab; color: #fff; padding: 9px 15px; font-size: 0.85rem; box-shadow: 0 3px 0 #104273; }
 
   .feedback-reacao {
     margin-top: 12px;
@@ -657,17 +628,8 @@
     font-size: 0.98rem;
   }
 
-  .reacao-elogio {
-    background: #d3f9d8;
-    border: 2px solid #2b8a3e;
-    color: #1b4332;
-  }
-
-  .reacao-julgamento {
-    background: #ffe3e3;
-    border: 2px solid #c92a2a;
-    color: #841919;
-  }
+  .reacao-elogio { background: #d3f9d8; border: 2px solid #2b8a3e; color: #1b4332; }
+  .reacao-julgamento { background: #ffe3e3; border: 2px solid #c92a2a; color: #841919; }
 
   .solucao-secao-revelada {
     margin-top: 14px;
@@ -676,46 +638,25 @@
   }
 
   .math-block {
-    font-family: 'Fira Code', monospace;
-    font-size: 0.92rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.94rem;
+    line-height: 1.9;
     margin: 8px 0;
-    padding-left: 10px;
+    padding-left: 12px;
     border-left: 3px solid #74c0fc;
-  }
-
-  .frac {
-    display: inline-flex;
-    flex-direction: column;
-    vertical-align: middle;
-    text-align: center;
-    margin: 0 4px;
-    font-size: 0.9em;
-  }
-
-  .frac > span:first-child {
-    border-bottom: 1.5px solid var(--tinta-azul);
-    padding: 0 4px;
-  }
-
-  .frac > span:last-child {
-    padding: 0 4px;
   }
 
   .result-highlight {
     background-color: #d3f9d8;
     color: #1b4332;
-    padding: 2px 6px;
+    padding: 2px 7px;
     border-radius: 4px;
+    font-family: 'Fira Code', monospace;
     font-weight: 700;
     border: 1px solid #8ce99a;
   }
 
-  .sig-badge {
-    font-size: 0.78rem;
-    padding: 2px 6px;
-    border-radius: 4px;
-    font-weight: bold;
-  }
+  .sig-badge { font-size: 0.78rem; padding: 2px 6px; border-radius: 4px; font-weight: bold; }
   .sig-yes { background: #ffc9c9; color: #c92a2a; }
   .sig-no { background: #e9ecef; color: #495057; }
 
@@ -743,9 +684,7 @@
   .btn-crono-zerar { background: #868e96; color: #fff; box-shadow: 0 3px 0 #495057; }
   .btn-crono-finalizar { background: #2f9e44; color: #fff; box-shadow: 0 3px 0 #1b5e20; }
 
-  .hidden {
-    display: none !important;
-  }
+  .hidden { display: none !important; }
 
   .footer-panic {
     text-align: center;
@@ -755,25 +694,12 @@
     font-size: 0.98rem;
   }
 
-  @page {
-    size: A4 portrait;
-    margin: 10mm;
-  }
+  @page { size: A4 portrait; margin: 10mm; }
 
   @media print {
-    body {
-      background: var(--papel-caderno) !important;
-      background-image: none !important;
-      color: var(--tinta-azul) !important;
-    }
-    header, .controls, .cronometro-box, .editor-custom-box, .sim-actions, .footer-panic {
-      display: none !important;
-    }
-    .container {
-      max-width: 100% !important;
-      margin: 0 !important;
-      padding: 0 !important;
-    }
+    body { background: var(--papel-caderno) !important; background-image: none !important; color: var(--tinta-azul) !important; }
+    header, .controls, .cronometro-box, .editor-custom-box, .sim-actions, .footer-panic { display: none !important; }
+    .container { max-width: 100% !important; margin: 0 !important; padding: 0 !important; }
     .caderno {
       box-shadow: none !important;
       border-radius: 0 !important;
@@ -783,13 +709,8 @@
       background-image: linear-gradient(var(--linha-caderno) 1px, transparent 1px) !important;
       background-size: 100% 28px !important;
     }
-    .caderno::before {
-      left: 38px !important;
-    }
-    .step-section, table, .enunciado-box, .anta-box, .math-block, .conclusao-caderno {
-      break-inside: avoid;
-      page-break-inside: avoid;
-    }
+    .caderno::before { left: 38px !important; }
+    .step-section, table, .enunciado-box, .anta-box, .math-block, .conclusao-caderno { break-inside: avoid; page-break-inside: avoid; }
   }
 </style>
 </head>
@@ -922,8 +843,8 @@
       </div>
 
       <div class="custom-grid-meta" id="campos-totais-extras" style="display:none;">
-        <div class="custom-field"><label for="custom-sq-total">SQ_Total informada (opcional):</label><input id="custom-sq-total" type="text" placeholder="Ex: 1498,67"></div>
-        <div class="custom-field"><label for="custom-sq-resid">SQ_Resíduo informada (opcional):</label><input id="custom-sq-resid" type="text" placeholder="Ex: 24,64"></div>
+        <div class="custom-field"><label for="custom-sq-total">SQ Total informada (opcional):</label><input id="custom-sq-total" type="text" placeholder="Ex: 1498,67"></div>
+        <div class="custom-field"><label for="custom-sq-resid">SQ Resíduo informada (opcional):</label><input id="custom-sq-resid" type="text" placeholder="Ex: 24,64"></div>
       </div>
 
       <div class="salvas-barra">
@@ -1086,6 +1007,19 @@ const Q_PRESETS = {
   }
 };
 
+/* Helpers de Formatação Matemática */
+function fracHTML(num, den) {
+  return `<span class="frac"><span>${num}</span><span>${den}</span></span>`;
+}
+
+function sqrtHTML(expr) {
+  return `<span class="sqrt-wrap"><span class="sqrt-sign">√</span><span class="sqrt-body">${expr}</span></span>`;
+}
+
+function eqHTML(conteudo) {
+  return `<span class="math-eq">${conteudo}</span>`;
+}
+
 function fmt(num, dec = 3) {
   return Number.isFinite(num) ? num.toFixed(dec).replace('.', ',') : '—';
 }
@@ -1099,40 +1033,17 @@ function parseNumBR(str) {
 
 function classificarCV(cv) {
   if (!Number.isFinite(cv)) {
-    return {
-      faixa: "Não calculável",
-      nivel: "Indeterminada",
-      descricao: "Necessário informar SQ_Resíduo / QM_Resíduo."
-    };
+    return { faixa: "Não calculável", nivel: "Indeterminada", descricao: "Necessário informar SQ Resíduo / QM Resíduo." };
   }
-  if (cv < 10) {
-    return {
-      faixa: "CV < 10%",
-      nivel: "Ótima",
-      descricao: "Excelente precisão experimental (baixa dispersão dos dados)."
-    };
-  }
-  if (cv <= 20) {
-    return {
-      faixa: "10% ≤ CV ≤ 20%",
-      nivel: "Boa",
-      descricao: "Boa precisão experimental (padrão aceito na maioria dos experimentos)."
-    };
-  }
-  if (cv <= 30) {
-    return {
-      faixa: "20% < CV ≤ 30%",
-      nivel: "Média (Regular)",
-      descricao: "Precisão experimental mediana / regular."
-    };
-  }
-  return {
-    faixa: "CV > 30%",
-    nivel: "Baixa",
-    descricao: "Baixa precisão experimental (alta variabilidade residual)."
-  };
+  if (cv < 10) return { faixa: "CV < 10%", nivel: "Ótima", descricao: "Excelente precisão experimental (baixa dispersão dos dados)." };
+  if (cv <= 20) return { faixa: "10% ≤ CV ≤ 20%", nivel: "Boa", descricao: "Boa precisão experimental (padrão aceito na maioria dos experimentos)." };
+  if (cv <= 30) return { faixa: "20% < CV ≤ 30%", nivel: "Média (Regular)", descricao: "Precisão experimental mediana / regular." };
+  return { faixa: "CV > 30%", nivel: "Baixa", descricao: "Baixa precisão experimental (alta variabilidade residual)." };
 }
 
+/* =========================================================
+   FUNÇÕES ESTATÍSTICAS EXATAS (F DE SNEDECOR & AMPLITUDE ESTUDENTIZADA q)
+   ========================================================= */
 function logGamma(z) {
   const c = [676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
   if (z < 0.5) return Math.log(Math.PI) - Math.log(Math.sin(Math.PI * z)) - logGamma(1 - z);
@@ -1191,29 +1102,108 @@ function fCrit(glNum, glDen, alpha) {
   return glDen * z / (glNum * (1 - z));
 }
 
+// CDF Normal Padrão (alta precisão)
+function normCDF(x) {
+  if (x < -8) return 0;
+  if (x > 8) return 1;
+  const t = 1 / (1 + 0.2316419 * Math.abs(x));
+  const d = 0.3989422804014327 * Math.exp(-0.5 * x * x);
+  const p = d * t * (0.319381530 + t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429))));
+  return x >= 0 ? 1 - p : p;
+}
+
+// Quadratura de Gauss-Legendre de 16 pontos em [-1, 1]
+const GL16_X = [
+  -0.9894009349916499, -0.9445750230732326, -0.8656312023878318, -0.7554044083550030,
+  -0.6178762444026438, -0.4580167776572274, -0.2816035507792589, -0.0950125098376374,
+   0.0950125098376374,  0.2816035507792589,  0.4580167776572274,  0.6178762444026438,
+   0.7554044083550030,  0.8656312023878318,  0.9445750230732326,  0.9894009349916499
+];
+const GL16_W = [
+  0.0271524594117541, 0.0622535239386479, 0.0951585116824928, 0.1246289712555339,
+  0.1495959888165767, 0.1691565193950025, 0.1826034150449236, 0.1894506104550685,
+  0.1894506104550685, 0.1826034150449236, 0.1691565193950025, 0.1495959888165767,
+  0.1246289712555339, 0.0951585116824928, 0.0622535239386479, 0.0271524594117541
+];
+
+// CDF exata da Amplitude Total Normal (P(W <= w) para k variáveis N(0,1))
+function normalRangeCDF(w, k) {
+  if (w <= 0) return 0;
+  // Integra k * phi(z) * (Phi(z + w) - Phi(z))^(k-1) de z = -7 a +7 em 4 subintervalos
+  const a = -7, b = 7, sub = 4, h = (b - a) / sub;
+  let total = 0;
+  for (let s = 0; s < sub; s++) {
+    const x0 = a + s * h, x1 = x0 + h;
+    const mid = 0.5 * (x0 + x1), half = 0.5 * h;
+    let sum = 0;
+    for (let i = 0; i < 16; i++) {
+      const z = mid + half * GL16_X[i];
+      const diff = Math.max(0, normCDF(z + w) - normCDF(z));
+      const pdf = 0.3989422804014327 * Math.exp(-0.5 * z * z);
+      sum += GL16_W[i] * k * pdf * Math.pow(diff, k - 1);
+    }
+    total += sum * half;
+  }
+  return Math.min(1, Math.max(0, total));
+}
+
+// CDF exata da Amplitude Total Estudentizada P(Q <= q | k, gl)
+function studentizedRangeCDF(q, k, gl) {
+  if (q <= 0) return 0;
+  if (gl > 120) return normalRangeCDF(q, k);
+  // Integração sobre s = sqrt(chi2 / gl), densidade f(s) proporc. s^(gl-1) * exp(-gl * s^2 / 2)
+  const halfGl = 0.5 * gl;
+  const logNorm = halfGl * Math.log(halfGl) + Math.LN2 - logGamma(halfGl);
+  const sMax = Math.min(6, 1 + 6 / Math.sqrt(gl));
+  const sub = 4, h = sMax / sub;
+  let total = 0;
+  for (let subIdx = 0; subIdx < sub; subIdx++) {
+    const s0 = subIdx * h, s1 = s0 + h;
+    const mid = 0.5 * (s0 + s1), half = 0.5 * h;
+    let sum = 0;
+    for (let i = 0; i < 16; i++) {
+      const s = mid + half * GL16_X[i];
+      if (s <= 0) continue;
+      const logFs = logNorm + (gl - 1) * Math.log(s) - halfGl * s * s;
+      if (logFs < -45) continue;
+      sum += GL16_W[i] * normalRangeCDF(q * s, k) * Math.exp(logFs);
+    }
+    total += sum * half;
+  }
+  return Math.min(1, Math.max(0, total));
+}
+
+const Q_CACHE = {};
 function qStudentizedRange5(k, gl) {
   if (k <= 1 || gl <= 0) return 0;
-  const zEff = Math.sqrt(Math.max(1.2, 2 * Math.log(Math.max(2, k)) - 0.5));
-  const glCorr = Math.sqrt((gl + 2) / Math.max(1, gl - 1.2));
-  return zEff * glCorr * 1.03;
+  const key = `${k}_${gl}`;
+  if (Q_CACHE[key] !== undefined) return Q_CACHE[key];
+  let lo = 1.0, hi = 25.0;
+  while (studentizedRangeCDF(hi, k, gl) < 0.95 && hi < 200) hi *= 2;
+  for (let iter = 0; iter < 38; iter++) {
+    const mid = 0.5 * (lo + hi);
+    if (studentizedRangeCDF(mid, k, gl) < 0.95) lo = mid;
+    else hi = mid;
+  }
+  const res = 0.5 * (lo + hi);
+  Q_CACHE[key] = res;
+  return res;
 }
 
 function aplicarTesteMedias(mediasObj, qmResid, nObsPorMedia, glResid, metodo = "TUKEY") {
   const kTotal = mediasObj.length;
   const ordenadas = [...mediasObj].sort((a, b) => b.media - a.media);
   const sYbar = Math.sqrt(qmResid / nObsPorMedia);
-  const dmsMax = qStudentizedRange5(kTotal, glResid) * sYbar;
+  const qMax = qStudentizedRange5(kTotal, glResid);
+  const dmsMax = qMax * sYbar;
 
-  // Matriz de significância par-a-par: diferente[i][j] = true se médias i e j diferem a 5%
   const diferente = Array.from({ length: kTotal }, () => Array(kTotal).fill(false));
 
   if (metodo === "SNK") {
-    // SNK (Student-Newman-Keuls): testa amplitudes p = kTotal down to 2
     for (let p = kTotal; p >= 2; p--) {
       const dmsP = qStudentizedRange5(p, glResid) * sYbar;
       for (let i = 0; i <= kTotal - p; i++) {
         const j = i + p - 1;
-        // Se um intervalo maior que contém [i, j] já foi declarado não significativo, protege
         let contidoEmNaoSig = false;
         for (let a = 0; a <= i; a++) {
           for (let b = j; b < kTotal; b++) {
@@ -1233,7 +1223,6 @@ function aplicarTesteMedias(mediasObj, qmResid, nObsPorMedia, glResid, metodo = 
       }
     }
   } else {
-    // Tukey (5%): DMS única baseada em kTotal
     for (let i = 0; i < kTotal; i++) {
       for (let j = i + 1; j < kTotal; j++) {
         const diff = Math.abs(ordenadas[i].media - ordenadas[j].media);
@@ -1242,7 +1231,6 @@ function aplicarTesteMedias(mediasObj, qmResid, nObsPorMedia, glResid, metodo = 
     }
   }
 
-  // Agrupamento por letras
   const letras = "abcdefghijklmnopqrstuvwxyz";
   const grupos = [];
   for (let i = 0; i < kTotal; i++) {
@@ -1257,7 +1245,6 @@ function aplicarTesteMedias(mediasObj, qmResid, nObsPorMedia, glResid, metodo = 
     if (!inserido) grupos.push([i]);
   }
 
-  // Remove grupos redundantes (subconjuntos estritos)
   const gruposFiltrados = grupos.filter((g, idxA) =>
     !grupos.some((g2, idxB) => idxA !== idxB && g.length < g2.length && g.every(x => g2.includes(x)))
   );
@@ -1270,11 +1257,14 @@ function aplicarTesteMedias(mediasObj, qmResid, nObsPorMedia, glResid, metodo = 
 
   const amplitudesSNK = [];
   for (let p = 2; p <= kTotal; p++) {
-    amplitudesSNK.push({ p, dms: qStudentizedRange5(p, glResid) * sYbar });
+    const qp = qStudentizedRange5(p, glResid);
+    amplitudesSNK.push({ p, q: qp, dms: qp * sYbar });
   }
 
   return {
     metodo,
+    qMax,
+    sYbar,
     dms: dmsMax,
     amplitudesSNK,
     lista: ordenadas.map((item, idx) => ({
@@ -1442,7 +1432,7 @@ function atualizarVibeUsuario() {
       <span class="badge-panic">${modoTag}</span>
     `;
     subtitulo.innerHTML = `Meta <strong>${notaFmt}</strong>, ${nome}: é na caneta, no rascunho e conferindo se a interação A×B passa do F crítico.`;
-    footer.innerHTML = `"Se eu acertar SQ_A, SQ_B e SQ_AxB já meio caminho andado." — ${nome}.`;
+    footer.innerHTML = `"Se eu acertar SQ<sub>A</sub>, SQ<sub>B</sub> e SQ<sub>A×B</sub> já é meio caminho andado." — ${nome}.`;
   } else if (nivel === "desespero") {
     statusBar.innerHTML = `
       <span class="badge-panic">🚨 Paciente: ${nome}</span>
@@ -1692,8 +1682,8 @@ function montarGradePersonalizar(base) {
     }
     tbody.innerHTML = rowsHtml;
   } else {
-    theadTr.innerHTML = `<th>Fator A</th>` +
-      Array.from({ length: J }, (_, j) => `<th>${base?.niveisB?.[j] ?? `B${j + 1}`} (Total)</th>`).join('');
+    theadTr.innerHTML = `<th>Fator A \\ Fator B</th>` +
+      Array.from({ length: J }, (_, j) => `<th><input type="text" id="cust-tot-b-${j}" class="fator-input" value="${base?.niveisB?.[j] ?? `B${j + 1}`}"></th>`).join('');
     let rowsHtml = "";
     for (let i = 0; i < I; i++) {
       const valA = base?.niveisA?.[i] ?? `A${i + 1}`;
@@ -1785,7 +1775,7 @@ function lerQuestaoPersonalizada() {
     };
   } else {
     const niveisA = Array.from({ length: I }, (_, i) => document.getElementById(`cust-tot-a-${i}`).value.trim() || `A${i + 1}`);
-    const niveisB = Array.from({ length: J }, (_, j) => `B${j + 1}`);
+    const niveisB = Array.from({ length: J }, (_, j) => document.getElementById(`cust-tot-b-${j}`)?.value.trim() || `B${j + 1}`);
     const totaisCelula = [];
     for (let i = 0; i < I; i++) {
       const linha = [];
@@ -1911,7 +1901,6 @@ function baixarPdfPautado() {
    MOTOR ESTATÍSTICO FATORIAL (A × B) EM DIC E DBC
    ========================================================= */
 function gerarTextoConclusaoPadrao(q, aSig, bSig, interSig, cvInfo, CV, F_AB, fCritAB) {
-  // Estrutura fiel ao modelo do caderno (Pimentel Gomes)
   const fraseFatorA = aSig
     ? `Existe pelo menos um contraste entre médias dos níveis do <strong>${q.fatorA}</strong> estatisticamente diferente de zero (p &lt; 0,05).`
     : `Não há contraste entre as médias dos níveis do <strong>${q.fatorA}</strong> estatisticamente diferente de zero (p &gt; 0,05).`;
@@ -2005,19 +1994,26 @@ function resolverQuestao(q) {
     : 0;
 
   let SQTotal, SQResid;
+  let avisoTotais = "";
   if (q.tipoDados === "bruto") {
     SQTotal = somaY2 - C;
     SQResid = SQTotal - SQTrat - (delineamentoAtual === "DBC" ? SQBloc : 0);
   } else {
+    const sqTratRef = Number.isFinite(q.sqTratInformado) ? q.sqTratInformado : SQTrat;
     if (Number.isFinite(q.sqResidInformado)) {
       SQResid = q.sqResidInformado;
-      SQTotal = Number.isFinite(q.sqTotalInformado) ? q.sqTotalInformado : (SQTrat + SQResid);
+      SQTotal = Number.isFinite(q.sqTotalInformado) ? q.sqTotalInformado : (sqTratRef + SQResid);
     } else if (Number.isFinite(q.sqTotalInformado)) {
       SQTotal = q.sqTotalInformado;
-      SQResid = Math.max(0.0001, SQTotal - SQTrat);
+      if (delineamentoAtual === "DIC") {
+        SQResid = Math.max(0, SQTotal - sqTratRef);
+      } else {
+        SQResid = NaN;
+        avisoTotais = "Em DBC com dados já somados em totais, é necessário informar SQ<sub>Resíduo</sub> (ou SQ<sub>Blocos</sub>) separadamente.";
+      }
     } else {
-      SQResid = 0;
-      SQTotal = SQTrat;
+      SQResid = NaN;
+      SQTotal = NaN;
     }
   }
 
@@ -2032,7 +2028,7 @@ function resolverQuestao(q) {
   const QM_A = SQ_A / GL_A;
   const QM_B = SQ_B / GL_B;
   const QM_AB = SQ_AB / GL_AB;
-  const QMResid = GLResid > 0 ? (SQResid / GLResid) : NaN;
+  const QMResid = (GLResid > 0 && Number.isFinite(SQResid)) ? (SQResid / GLResid) : NaN;
 
   const F_A = QMResid > 0 ? QM_A / QMResid : NaN;
   const F_B = QMResid > 0 ? QM_B / QMResid : NaN;
@@ -2057,14 +2053,8 @@ function resolverQuestao(q) {
     return `<span class="sig-badge sig-no">ns</span>`;
   }
 
-  const mediasA = q.niveisA.map((label, i) => ({
-    label,
-    media: totaisA[i] / (J * r)
-  }));
-  const mediasB = q.niveisB.map((label, j) => ({
-    label,
-    media: totaisB[j] / (I * r)
-  }));
+  const mediasA = q.niveisA.map((label, i) => ({ label, media: totaisA[i] / (J * r) }));
+  const mediasB = q.niveisB.map((label, j) => ({ label, media: totaisB[j] / (I * r) }));
 
   const testeA = aplicarTesteMedias(mediasA, QMResid, J * r, GLResid, testeMediasAtual);
   const testeB = aplicarTesteMedias(mediasB, QMResid, I * r, GLResid, testeMediasAtual);
@@ -2158,11 +2148,11 @@ function resolverQuestao(q) {
   const sol1 = `
     <div class="math-block">
       • <strong>Delineamento:</strong> ${delineamentoAtual} (${delineamentoAtual === "DBC" ? "Blocos Casualizados" : "Inteiramente Casualizado"})<br>
-      • <strong>I</strong> = ${I} níveis de ${q.fatorA} (${q.niveisA.join(", ")})<br>
-      • <strong>J</strong> = ${J} níveis de ${q.fatorB} (${q.niveisB.join(", ")})<br>
-      • <strong>Combinações (I × J)</strong> = ${I * J} tratamentos &nbsp;|&nbsp;
-      <strong>r</strong> = ${r} ${delineamentoAtual === "DBC" ? "blocos" : "repetições"} &nbsp;|&nbsp;
-      <strong>n</strong> = <span class="result-highlight">${n} parcelas</span>
+      • ${eqHTML(`<span class="math-var">I</span> = ${I}`)} níveis de ${q.fatorA} (${q.niveisA.join(", ")})<br>
+      • ${eqHTML(`<span class="math-var">J</span> = ${J}`)} níveis de ${q.fatorB} (${q.niveisB.join(", ")})<br>
+      • <strong>Combinações:</strong> ${eqHTML(`<span class="math-var">I</span> × <span class="math-var">J</span> = ${I * J}`)} tratamentos &nbsp;|&nbsp;
+      ${eqHTML(`<span class="math-var">r</span> = ${r}`)} ${delineamentoAtual === "DBC" ? "blocos" : "repetições"} &nbsp;|&nbsp;
+      ${eqHTML(`<span class="math-var">n</span> = ${I} × ${J} × ${r} =`)} <span class="result-highlight">${n} parcelas</span>
     </div>
   `;
 
@@ -2204,20 +2194,21 @@ function resolverQuestao(q) {
   `;
 
   const sol2 = `
+    ${avisoTotais ? `<div class="feedback-reacao reacao-julgamento" style="margin-bottom:10px;">⚠️ ${avisoTotais}</div>` : ""}
     <div class="math-block">
-      • <strong>Soma Geral (∑y)</strong> = ${fmt(somaGeral, 2)} &nbsp;|&nbsp;
-      <strong>Média Geral (Ȳ)</strong> = <span class="frac"><span>${fmt(somaGeral, 2)}</span><span>${n}</span></span> = <span class="result-highlight">${fmt(mediaGeral, 3)}</span><br>
-      • <strong>Fator de Correção (C)</strong> = <span class="frac"><span>(${fmt(somaGeral, 2)})²</span><span>${n}</span></span> = <span class="result-highlight">${fmt(C, 3)}</span><br>
-      • <strong>SQ_Tratamentos (combinações A×B)</strong> = <span class="frac"><span>∑(Total<sub>ij</sub>)²</span><span>${r}</span></span> − C = <span class="result-highlight">${fmt(SQTrat, 3)}</span><br>
-      • <strong>SQ_${q.fatorA}</strong> = <span class="frac"><span>∑(Total<sub>A</sub>)²</span><span>${J * r}</span></span> − C = <span class="result-highlight">${fmt(SQ_A, 3)}</span><br>
-      • <strong>SQ_${q.fatorB}</strong> = <span class="frac"><span>∑(Total<sub>B</sub>)²</span><span>${I * r}</span></span> − C = <span class="result-highlight">${fmt(SQ_B, 3)}</span><br>
-      • <strong>SQ_Interação (${q.fatorA} × ${q.fatorB})</strong> = SQ_Trat − SQ_A − SQ_B = <span class="result-highlight">${fmt(SQ_AB, 3)}</span><br>
-      ${delineamentoAtual === "DBC" && q.tipoDados === "bruto" ? `• <strong>SQ_Blocos</strong> = <span class="result-highlight">${fmt(SQBloc, 3)}</span><br>` : ""}
-      • <strong>SQ_Resíduo</strong> = <span class="result-highlight">${fmt(SQResid, 3)}</span> &nbsp;|&nbsp;
-      <strong>SQ_Total</strong> = <span class="result-highlight">${fmt(SQTotal, 3)}</span><br>
-      • <strong>QM_Resíduo</strong> = <span class="frac"><span>${fmt(SQResid, 3)}</span><span>${GLResid}</span></span> = <span class="result-highlight">${fmt(QMResid, 3)}</span><br>
-      • <strong>CV (%)</strong> = <span class="frac"><span>√${fmt(QMResid, 3)}</span><span>${fmt(mediaGeral, 3)}</span></span> × 100 = <span class="result-highlight">${fmt(CV, 2)}%</span>
-      → Precisão experimental: <span class="result-highlight">${cvInfo.nivel}</span> (${cvInfo.faixa})
+      • <strong>Soma Geral:</strong> ${eqHTML(`∑<span class="math-var">y</span><sub>ijk</sub> = ${fmt(somaGeral, 2)}`)} &nbsp;|&nbsp;
+      <strong>Média Geral:</strong> ${eqHTML(`<span class="overline"><span class="math-var">Y</span></span> = ${fracHTML(fmt(somaGeral, 2), n)} =`)} <span class="result-highlight">${fmt(mediaGeral, 3)}</span><br>
+      • <strong>Fator de Correção:</strong> ${eqHTML(`<span class="math-var">C</span> = ${fracHTML(`(${fmt(somaGeral, 2)})<sup>2</sup>`, n)} =`)} <span class="result-highlight">${fmt(C, 3)}</span><br>
+      • <strong>S.Q. Tratamentos:</strong> ${eqHTML(`<span class="math-var">SQ</span><sub>Trat</sub> = ${fracHTML(`∑<span class="math-var">T</span><sub>ij</sub><sup>2</sup>`, r)} − <span class="math-var">C</span> = ${fracHTML(fmt(somaCel2, 2), r)} − ${fmt(C, 3)} =`)} <span class="result-highlight">${fmt(SQTrat, 3)}</span><br>
+      • <strong>S.Q. ${q.fatorA}:</strong> ${eqHTML(`<span class="math-var">SQ</span><sub>A</sub> = ${fracHTML(`∑<span class="math-var">T</span><sub>i·</sub><sup>2</sup>`, `${J} · ${r}`)} − <span class="math-var">C</span> = ${fracHTML(fmt(somaA2, 2), J * r)} − ${fmt(C, 3)} =`)} <span class="result-highlight">${fmt(SQ_A, 3)}</span><br>
+      • <strong>S.Q. ${q.fatorB}:</strong> ${eqHTML(`<span class="math-var">SQ</span><sub>B</sub> = ${fracHTML(`∑<span class="math-var">T</span><sub>·j</sub><sup>2</sup>`, `${I} · ${r}`)} − <span class="math-var">C</span> = ${fracHTML(fmt(somaB2, 2), I * r)} − ${fmt(C, 3)} =`)} <span class="result-highlight">${fmt(SQ_B, 3)}</span><br>
+      • <strong>S.Q. Interação:</strong> ${eqHTML(`<span class="math-var">SQ</span><sub>A×B</sub> = <span class="math-var">SQ</span><sub>Trat</sub> − <span class="math-var">SQ</span><sub>A</sub> − <span class="math-var">SQ</span><sub>B</sub> = ${fmt(SQTrat, 3)} − ${fmt(SQ_A, 3)} − ${fmt(SQ_B, 3)} =`)} <span class="result-highlight">${fmt(SQ_AB, 3)}</span><br>
+      ${delineamentoAtual === "DBC" && q.tipoDados === "bruto" ? `• <strong>S.Q. Blocos:</strong> ${eqHTML(`<span class="math-var">SQ</span><sub>Blocos</sub> = ${fracHTML(`∑<span class="math-var">B</span><sub>k</sub><sup>2</sup>`, `${I} · ${J}`)} − <span class="math-var">C</span> =`)} <span class="result-highlight">${fmt(SQBloc, 3)}</span><br>` : ""}
+      • <strong>S.Q. Resíduo:</strong> ${eqHTML(`<span class="math-var">SQ</span><sub>Resíduo</sub> =`)} <span class="result-highlight">${fmt(SQResid, 3)}</span> &nbsp;|&nbsp;
+      <strong>S.Q. Total:</strong> ${eqHTML(`<span class="math-var">SQ</span><sub>Total</sub> =`)} <span class="result-highlight">${fmt(SQTotal, 3)}</span><br>
+      • <strong>Q.M. Resíduo:</strong> ${eqHTML(`<span class="math-var">QM</span><sub>Resíduo</sub> = ${fracHTML(`<span class="math-var">SQ</span><sub>Resíduo</sub>`, `<span class="math-var">GL</span><sub>Resíduo</sub>`)} = ${fracHTML(fmt(SQResid, 3), GLResid)} =`)} <span class="result-highlight">${fmt(QMResid, 3)}</span><br>
+      • <strong>Coeficiente de Variação:</strong> ${eqHTML(`<span class="math-var">CV</span> (%) = ${fracHTML(sqrtHTML(`<span class="math-var">QM</span><sub>Resíduo</sub>`), `<span class="overline"><span class="math-var">Y</span></span>`)} × 100 = ${fracHTML(sqrtHTML(fmt(QMResid, 3)), fmt(mediaGeral, 3))} × 100 =`)} <span class="result-highlight">${fmt(CV, 2)}%</span>
+      → Precisão: <span class="result-highlight">${cvInfo.nivel}</span> (${cvInfo.faixa})
     </div>
     ${tabelaFaixasCV}
   `;
@@ -2300,22 +2291,24 @@ function resolverQuestao(q) {
   let sol4 = "";
 
   if (interSig) {
+    const resDesdA = desdobrAemB[0]?.res;
+    const resDesdB = desdobrBemA[0]?.res;
     const infoDmsA = testeMediasAtual === "SNK"
-      ? desdobrAemB[0]?.res.amplitudesSNK.map(a => `p=${a.p}: ${fmt(a.dms, 2)}`).join(" | ")
-      : `DMS = ${fmt(desdobrAemB[0]?.res.dms || 0, 2)}`;
+      ? resDesdA.amplitudesSNK.map(a => `p=${a.p} (q=${fmt(a.q, 2)}): <strong>${fmt(a.dms, 2)}</strong>`).join(" | ")
+      : `${eqHTML(`<span class="math-var">DMS</span> = ${fmt(resDesdA.qMax, 2)} × ${sqrtHTML(fracHTML(fmt(QMResid, 3), r))} =`)} <span class="result-highlight">${fmt(resDesdA.dms, 2)}</span>`;
     const infoDmsB = testeMediasAtual === "SNK"
-      ? desdobrBemA[0]?.res.amplitudesSNK.map(a => `p=${a.p}: ${fmt(a.dms, 2)}`).join(" | ")
-      : `DMS = ${fmt(desdobrBemA[0]?.res.dms || 0, 2)}`;
+      ? resDesdB.amplitudesSNK.map(a => `p=${a.p} (q=${fmt(a.q, 2)}): <strong>${fmt(a.dms, 2)}</strong>`).join(" | ")
+      : `${eqHTML(`<span class="math-var">DMS</span> = ${fmt(resDesdB.qMax, 2)} × ${sqrtHTML(fracHTML(fmt(QMResid, 3), r))} =`)} <span class="result-highlight">${fmt(resDesdB.dms, 2)}</span>`;
 
     sol4 += `
       <div class="math-block">
         <strong>Interação ${q.fatorA} × ${q.fatorB} SIGNIFICATIVA a 5%!</strong><br>
-        Como os fatores atuam de forma dependente, faz-se o desdobramento aplicando o teste <strong>${nomeTeste}</strong> (r = ${r} observações por média de célula):
+        Como os fatores atuam de forma dependente, faz-se o desdobramento aplicando o teste <strong>${nomeTeste}</strong> com ${eqHTML(`<span class="math-var">r</span> = ${r}`)} observações por média de célula:
       </div>
       <div class="grid-2col">
         <div class="math-block">
-          <strong>Desdobramento de ${q.fatorA} dentro de cada nível de ${q.fatorB}</strong><br>
-          <small>(${infoDmsA})</small><br>
+          <strong>Desdobramento de ${q.fatorA} dentro de cada nível de ${q.fatorB}</strong> (${eqHTML(`<span class="math-var">k</span> = ${I}`)})<br>
+          <div style="margin:4px 0;">${infoDmsA}</div>
           ${desdobrAemB.map(d => `
             <div style="margin-top:6px;">
               <em>Em ${q.fatorB} = ${d.bLabel}:</em>
@@ -2324,8 +2317,8 @@ function resolverQuestao(q) {
           `).join("")}
         </div>
         <div class="math-block">
-          <strong>Desdobramento de ${q.fatorB} dentro de cada nível de ${q.fatorA}</strong><br>
-          <small>(${infoDmsB})</small><br>
+          <strong>Desdobramento de ${q.fatorB} dentro de cada nível de ${q.fatorA}</strong> (${eqHTML(`<span class="math-var">k</span> = ${J}`)})<br>
+          <div style="margin:4px 0;">${infoDmsB}</div>
           ${desdobrBemA.map(d => `
             <div style="margin-top:6px;">
               <em>Em ${q.fatorA} = ${d.aLabel}:</em>
@@ -2337,11 +2330,11 @@ function resolverQuestao(q) {
     `;
   } else {
     const infoDmsA = testeMediasAtual === "SNK"
-      ? testeA.amplitudesSNK.map(a => `p=${a.p}: ${fmt(a.dms, 2)}`).join(" | ")
-      : `DMS = ${fmt(testeA.dms, 2)}`;
+      ? testeA.amplitudesSNK.map(a => `p=${a.p} (q=${fmt(a.q, 2)}): <strong>${fmt(a.dms, 2)}</strong>`).join(" | ")
+      : `${eqHTML(`<span class="math-var">DMS</span> = ${fmt(testeA.qMax, 2)} × ${sqrtHTML(fracHTML(fmt(QMResid, 3), J * r))} =`)} <span class="result-highlight">${fmt(testeA.dms, 2)}</span>`;
     const infoDmsB = testeMediasAtual === "SNK"
-      ? testeB.amplitudesSNK.map(a => `p=${a.p}: ${fmt(a.dms, 2)}`).join(" | ")
-      : `DMS = ${fmt(testeB.dms, 2)}`;
+      ? testeB.amplitudesSNK.map(a => `p=${a.p} (q=${fmt(a.q, 2)}): <strong>${fmt(a.dms, 2)}</strong>`).join(" | ")
+      : `${eqHTML(`<span class="math-var">DMS</span> = ${fmt(testeB.qMax, 2)} × ${sqrtHTML(fracHTML(fmt(QMResid, 3), I * r))} =`)} <span class="result-highlight">${fmt(testeB.dms, 2)}</span>`;
 
     sol4 += `
       <div class="math-block">
@@ -2351,12 +2344,12 @@ function resolverQuestao(q) {
       <div class="grid-2col">
         <div class="math-block">
           <strong>${q.fatorA}</strong> (${aSig ? `Significativo → ${nomeTeste}` : "Não significativo (ns) — médias não diferem"}):<br>
-          <small>(n = ${J * r} obs/média | ${infoDmsA})</small><br>
+          <div style="margin:4px 0;"><small>(${J * r} obs/média)</small> ${infoDmsA}</div>
           ${testeA.lista.map(it => `• <strong>${it.label}</strong>: ${fmt(it.media, 2)} ${aSig ? `<strong>${it.letras}</strong>` : ""}`).join("<br>")}
         </div>
         <div class="math-block">
           <strong>${q.fatorB}</strong> (${bSig ? `Significativo → ${nomeTeste}` : "Não significativo (ns) — médias não diferem"}):<br>
-          <small>(n = ${I * r} obs/média | ${infoDmsB})</small><br>
+          <div style="margin:4px 0;"><small>(${I * r} obs/média)</small> ${infoDmsB}</div>
           ${testeB.lista.map(it => `• <strong>${it.label}</strong>: ${fmt(it.media, 2)} ${bSig ? `<strong>${it.letras}</strong>` : ""}`).join("<br>")}
         </div>
       </div>
@@ -2421,25 +2414,27 @@ function resolverQuestao(q) {
 
   document.getElementById('resolucao-container').innerHTML =
     montarPasso(1, `1º Passo: Estrutura Fatorial (${delineamentoAtual})`, comms.p1, caixaAnta(comms.antaIntro, [
-      `<code>I = ${I}</code> e <code>J = ${J}</code> → são <code>${I * J}</code> combinações de tratamentos.`,
-      `<code>n = I × J × r = ${n}</code> parcelas ao todo.`
+      `${eqHTML(`<span class="math-var">I</span> = ${I}`)} e ${eqHTML(`<span class="math-var">J</span> = ${J}`)} → são ${eqHTML(`<span class="math-var">I</span> × <span class="math-var">J</span> = ${I * J}`)} combinações de tratamentos.`,
+      `${eqHTML(`<span class="math-var">n</span> = <span class="math-var">I</span> × <span class="math-var">J</span> × <span class="math-var">r</span> = ${n}`)} parcelas ao todo.`
     ]), sol1, sim1, "conferirF1()") +
-    montarPasso(2, "2º Passo: Somas de Quadrados (SQ_A, SQ_B, SQ_AB), CV e Precisão", comms.p2, caixaAnta(comms.antaIntro, [
-      `<code>SQ_A = (∑T_A²) / (J·r) − C</code>; <code>SQ_B = (∑T_B²) / (I·r) − C</code>.`,
-      `<code>SQ_Trat = (∑T_ij²) / r − C</code> e <code>SQ_AB = SQ_Trat − SQ_A − SQ_B</code>.`,
-      `<code>CV (%) = (√QM_Resíduo ÷ Média Geral) × 100</code> → classifica a precisão em <strong>Ótima (&lt;10%)</strong>, <strong>Boa (10–20%)</strong>, <strong>Média (20–30%)</strong> ou <strong>Baixa (&gt;30%)</strong>.`
+    montarPasso(2, "2º Passo: Somas de Quadrados, CV e Precisão", comms.p2, caixaAnta(comms.antaIntro, [
+      `<strong>Fator de Correção:</strong> ${eqHTML(`<span class="math-var">C</span> = ${fracHTML(`(∑<span class="math-var">y</span><sub>ijk</sub>)<sup>2</sup>`, `<span class="math-var">I</span> · <span class="math-var">J</span> · <span class="math-var">r</span>`)}`)}`,
+      `<strong>Fatores Principais:</strong> ${eqHTML(`<span class="math-var">SQ</span><sub>A</sub> = ${fracHTML(`∑<span class="math-var">T</span><sub>i·</sub><sup>2</sup>`, `<span class="math-var">J</span> · <span class="math-var">r</span>`)} − <span class="math-var">C</span>`)} &nbsp;e&nbsp; ${eqHTML(`<span class="math-var">SQ</span><sub>B</sub> = ${fracHTML(`∑<span class="math-var">T</span><sub>·j</sub><sup>2</sup>`, `<span class="math-var">I</span> · <span class="math-var">r</span>`)} − <span class="math-var">C</span>`)}`,
+      `<strong>Tratamentos e Interação:</strong> ${eqHTML(`<span class="math-var">SQ</span><sub>Trat</sub> = ${fracHTML(`∑<span class="math-var">T</span><sub>ij</sub><sup>2</sup>`, `<span class="math-var">r</span>`)} − <span class="math-var">C</span>`)} &nbsp;e&nbsp; ${eqHTML(`<span class="math-var">SQ</span><sub>A×B</sub> = <span class="math-var">SQ</span><sub>Trat</sub> − <span class="math-var">SQ</span><sub>A</sub> − <span class="math-var">SQ</span><sub>B</sub>`)}`,
+      `<strong>Coeficiente de Variação:</strong> ${eqHTML(`<span class="math-var">CV</span> (%) = ${fracHTML(sqrtHTML(`<span class="math-var">QM</span><sub>Resíduo</sub>`), `<span class="overline"><span class="math-var">Y</span></span>`)} × 100`)} → classifica a precisão em <strong>Ótima (&lt;10%)</strong>, <strong>Boa (10–20%)</strong>, <strong>Média (20–30%)</strong> ou <strong>Baixa (&gt;30%)</strong>.`
     ]), sol2, sim2, "conferirF2()") +
     montarPasso(3, "3º Passo: Quadro da ANAVA Fatorial e Testes F", comms.p3, caixaAnta(comms.antaIntro, [
-      `<code>QM = SQ ÷ GL</code> e <code>F_calc = QM ÷ QM_Resíduo</code>.`,
-      `Compara cada <code>F_calc</code> com o <code>F_tab</code> correspondente aos seus GL.`
+      `${eqHTML(`<span class="math-var">QM</span> = ${fracHTML(`<span class="math-var">SQ</span>`, `<span class="math-var">GL</span>`)}`)} &nbsp;e&nbsp; ${eqHTML(`<span class="math-var">F</span><sub>calc</sub> = ${fracHTML(`<span class="math-var">QM</span><sub>FV</sub>`, `<span class="math-var">QM</span><sub>Resíduo</sub>`)}`)}`,
+      `Compara cada ${eqHTML(`<span class="math-var">F</span><sub>calc</sub>`)} com o ${eqHTML(`<span class="math-var">F</span><sub>tab</sub>`)} correspondente aos seus graus de liberdade.`
     ]), sol3, sim3, "conferirF3()") +
     montarPasso(4, `4º Passo: Teste de Comparação de Médias — ${nomeTeste}`, comms.p4, caixaAnta(comms.antaIntro, [
-      `<strong>Tukey (5%):</strong> usa uma única DMS para todas as comparações entre pares de médias.`,
-      `<strong>SNK (5%):</strong> ordena as médias e usa DMS que varia conforme o número de médias abrangidas no intervalo (<code>p = 2, 3, ..., k</code>).`,
-      `Se a interação <code>A×B</code> for significativa, desdobre um fator dentro de cada nível do outro (usando <code>r = ${r}</code> no denominador do erro padrão).`
+      `<strong>Fórmula da DMS:</strong> ${eqHTML(`<span class="math-var">DMS</span> = <span class="math-var">q</span><sub>(α; k, GL<sub>Res</sub>)</sub> · ${sqrtHTML(fracHTML(`<span class="math-var">QM</span><sub>Resíduo</sub>`, `<span class="math-var">n</span><sub>obs/média</sub>`))}`)}`,
+      `<strong>Tukey (5%):</strong> usa uma única DMS (com ${eqHTML(`<span class="math-var">k</span>`)} igual ao total de médias comparadas) para todos os pares.`,
+      `<strong>SNK (5%):</strong> ordena as médias e usa DMS decrescente conforme o número de médias abrangidas no intervalo (${eqHTML(`<span class="math-var">p</span> = <span class="math-var">k</span>, ..., 2`)}).`,
+      `Se a interação ${eqHTML(`<span class="math-var">A</span> × <span class="math-var">B</span>`)} for significativa, desdobre um fator dentro de cada nível do outro usando ${eqHTML(`<span class="math-var">n</span><sub>obs/média</sub> = <span class="math-var">r</span> = ${r}`)}.`
     ]), sol4, sim4, "conferirF4()") +
     montarPasso(5, "5º Passo: Conclusão (Modelo Padrão de Prova)", comms.p5, caixaAnta(comms.antaIntro, [
-      `<strong>Quando dá significativo (F<sub>calc</sub> ≥ F<sub>tab 5%</sub>):</strong> <em>"Existe pelo menos um contraste entre médias dos níveis do fator X estatisticamente diferente de zero."</em>`,
+      `<strong>Quando dá significativo (${eqHTML(`<span class="math-var">F</span><sub>calc</sub> ≥ <span class="math-var">F</span><sub>tab 5%</sub>`)}):</strong> <em>"Existe pelo menos um contraste entre médias dos níveis do fator X estatisticamente diferente de zero."</em>`,
       `<strong>Quando dá não significativo (ns):</strong> <em>"Não há contraste entre as médias dos níveis do fator X estatisticamente diferente de zero."</em>`,
       `<strong>Interação:</strong> se <code>ns</code> → <em>"atuam de forma independente"</em>; se <code>*</code> ou <code>**</code> → <em>"atuam de forma dependente"</em>.`
     ]), sol5, sim5, "conferirF5()");
@@ -2498,7 +2493,7 @@ function conferirF4() {
   const pares = [["f-s4-dmsa", d.testeA.dms], ["f-s4-dmsb", d.testeB.dms]];
   pares.forEach(([id, v]) => {
     const u = parseNumBR(document.getElementById(id).value);
-    const ok = Number.isFinite(u) && Math.abs(u - v) <= Math.max(0.25, Math.abs(v) * 0.08);
+    const ok = Number.isFinite(u) && Math.abs(u - v) <= Math.max(0.25, Math.abs(v) * 0.05);
     document.getElementById(id).className = ok ? "ok" : "err";
     if (ok) ac++;
   });
